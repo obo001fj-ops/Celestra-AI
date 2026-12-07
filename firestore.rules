@@ -1,0 +1,156 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny-all baseline
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() > 0 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_.-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        ('email' in request.auth.token &&
+          'email_verified' in request.auth.token &&
+          request.auth.token.email == 'obo001fj@gmail.com' &&
+          request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidGlobalControl() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['enabled', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['enabled', 'updatedBy', 'updatedAt', 'reason', 'lastCommand']) &&
+        data.enabled is bool &&
+        data.updatedBy is string &&
+        data.updatedBy.size() > 0 &&
+        data.updatedBy.size() <= 128 &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time &&
+        (!('reason' in data) || (data.reason is string && data.reason.size() <= 256)) &&
+        (!('lastCommand' in data) || (data.lastCommand is string && data.lastCommand.size() <= 64));
+    }
+
+    function isValidCreatorSession(userId) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['uid', 'active', 'activatedAt', 'expiresAt']) &&
+        data.keys().hasOnly(['uid', 'active', 'activatedAt', 'expiresAt']) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.active is bool &&
+        data.activatedAt is timestamp &&
+        data.activatedAt <= request.time &&
+        data.expiresAt is timestamp;
+    }
+
+    function isValidAdminUser(userId) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['uid', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.role in ['owner', 'admin'] &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200));
+    }
+
+    function isValidAuditLog() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['action', 'uid', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['action', 'uid', 'email', 'status', 'detail', 'createdAt']) &&
+        data.action is string &&
+        data.action.size() > 0 &&
+        data.action.size() <= 64 &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.status in ['SUCCESS', 'DENIED', 'ERROR'] &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+        (!('detail' in data) || (data.detail is string && data.detail.size() <= 500));
+    }
+
+    function isValidInstallationSync(userId, installationId) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['uid', 'installationId', 'platform', 'observedEnabled', 'lastSeenAt', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'installationId', 'platform', 'appVersion', 'observedEnabled', 'lastSeenAt', 'createdAt']) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.installationId is string &&
+        data.installationId == installationId &&
+        data.platform is string &&
+        data.platform.size() > 0 &&
+        data.platform.size() <= 40 &&
+        data.observedEnabled is bool &&
+        data.lastSeenAt is timestamp &&
+        data.lastSeenAt <= request.time &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        (!('appVersion' in data) || (data.appVersion is string && data.appVersion.size() <= 32));
+    }
+
+    // Central Global Control switch: readable by signed-in installations, writable ONLY by verified owner/admin.
+    match /system/control {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidGlobalControl();
+      allow delete: if false;
+    }
+
+    // Creator Mode sessions: strictly owned and managed by verified owner/admin.
+    match /creatorSessions/{userId} {
+      allow get: if isAdmin() && isOwner(userId);
+      allow list: if false;
+      allow create, update: if isAdmin() && isOwner(userId) && isValidId(userId) && isValidCreatorSession(userId);
+      allow delete: if isAdmin() && isOwner(userId);
+    }
+
+    // Admin registry
+    match /admins/{userId} {
+      allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) && isValidAdminUser(userId);
+      allow update: if isAdmin() && isValidId(userId) && isValidAdminUser(userId) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    // Append-only audit logs
+    match /auditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId) && isValidAuditLog() &&
+        request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Per-user synchronized installation tracking
+    match /users/{userId}/installations/{installationId} {
+      allow get: if (isOwner(userId) && isValidId(installationId)) || isAdmin();
+      allow list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && isValidId(userId) && isValidId(installationId) &&
+        isValidInstallationSync(userId, installationId);
+      allow update: if isOwner(userId) && isValidId(userId) && isValidId(installationId) &&
+        isValidInstallationSync(userId, installationId) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+  }
+}

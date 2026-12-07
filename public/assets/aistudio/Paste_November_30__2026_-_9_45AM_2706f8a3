@@ -1,0 +1,1282 @@
+# ============================================================
+# CELESTRA v14 - ETERNAL INTELLIGENCE
+# Unified AI | Adaptive Memory | Multi-Brain | Self-Healing
+# Voice Integration | Evolution Laboratory | FastAPI
+# Python 3.10+
+#
+# IMPORTANT:
+# AI models require configured API credentials.
+# Voice requires compatible STT/TTS service endpoints.
+# Learning uses feedback and stored performance data.
+# The system never silently rewrites its own source code.
+# ============================================================
+
+import os
+import re
+import json
+import time
+import uuid
+import sqlite3
+import asyncio
+import logging
+import hashlib
+import statistics
+from pathlib import Path
+from datetime import datetime, timezone
+from typing import Optional, Any
+
+import requests
+from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.responses import Response
+from pydantic import BaseModel, Field
+
+# ============================================================
+# 1. CONFIGURATION
+# ============================================================
+
+APP_NAME = "CELESTRA"
+VERSION = "14.0 ETERNAL"
+
+DATA_DIR = Path(os.getenv("CELESTRA_DATA", "./celestra_data"))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+DATABASE = DATA_DIR / "eternal_memory.db"
+
+REQUEST_TIMEOUT = int(os.getenv("CELESTRA_TIMEOUT", "35"))
+MAX_PARALLEL_MODELS = int(os.getenv("CELESTRA_MAX_MODELS", "5"))
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | CELESTRA | %(levelname)s | %(message)s"
+)
+
+log = logging.getLogger("CELESTRA")
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+# ============================================================
+# 2. DATABASE ENGINE
+# ============================================================
+
+class EternalDatabase:
+
+    def __init__(self, path):
+        self.path = str(path)
+        self.initialize()
+
+    def connect(self):
+        conn = sqlite3.connect(
+            self.path,
+            timeout=20,
+            check_same_thread=False
+        )
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    def initialize(self):
+        with self.connect() as db:
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS conversations (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT,
+                    question TEXT,
+                    answer TEXT,
+                    created_at TEXT
+                )
+            """)
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS memories (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id TEXT,
+                    content TEXT,
+                    category TEXT,
+                    importance REAL DEFAULT 0.5,
+                    created_at TEXT
+                )
+            """)
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS feedback (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    conversation_id TEXT,
+                    score REAL,
+                    comment TEXT,
+                    created_at TEXT
+                )
+            """)
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS lessons (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    lesson TEXT UNIQUE,
+                    confidence REAL DEFAULT 0.5,
+                    repetitions INTEGER DEFAULT 1,
+                    updated_at TEXT
+                )
+            """)
+
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS evolution (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    experiment TEXT,
+                    result REAL,
+                    details TEXT,
+                    created_at TEXT
+                )
+            """)
+
+            db.execute("""
+                CREATE INDEX IF NOT EXISTS memory_user_index
+                ON memories(user_id)
+            """)
+
+    def save_conversation(self, user_id, question, answer):
+        conversation_id = str(uuid.uuid4())
+
+        with self.connect() as db:
+            db.execute("""
+                INSERT INTO conversations
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                conversation_id,
+                user_id,
+                question,
+                answer,
+                utc_now()
+            ))
+
+        return conversation_id
+
+    def save_memory(
+        self,
+        user_id,
+        content,
+        category="general",
+        importance=0.5
+    ):
+        if not content or len(content) > 3000:
+            return
+
+        with self.connect() as db:
+            db.execute("""
+                INSERT INTO memories
+                (user_id, content, category, importance, created_at)
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                user_id,
+                content,
+                category,
+                importance,
+                utc_now()
+            ))
+
+    def get_memories(self, user_id, limit=15):
+        with self.connect() as db:
+            rows = db.execute("""
+                SELECT content, category, importance
+                FROM memories
+                WHERE user_id = ?
+                ORDER BY importance DESC, id DESC
+                LIMIT ?
+            """, (user_id, limit)).fetchall()
+
+        return [dict(row) for row in rows]
+
+    def add_feedback(self, conversation_id, score, comment):
+        with self.connect() as db:
+            db.execute("""
+                INSERT INTO feedback
+                (conversation_id, score, comment, created_at)
+                VALUES (?, ?, ?, ?)
+            """, (
+                conversation_id,
+                score,
+                comment,
+                utc_now()
+            ))
+
+    def learn_lesson(self, lesson, confidence=0.6):
+        lesson = lesson.strip()[:1000]
+
+        if not lesson:
+            return
+
+        with self.connect() as db:
+            db.execute("""
+                INSERT INTO lessons
+                (lesson, confidence, repetitions, updated_at)
+                VALUES (?, ?, 1, ?)
+                ON CONFLICT(lesson) DO UPDATE SET
+                confidence = MIN(1.0, confidence + 0.05),
+                repetitions = repetitions + 1,
+                updated_at = excluded.updated_at
+            """, (lesson, confidence, utc_now()))
+
+    def get_lessons(self, limit=20):
+        with self.connect() as db:
+            rows = db.execute("""
+                SELECT lesson, confidence, repetitions
+                FROM lessons
+                ORDER BY confidence DESC, repetitions DESC
+                LIMIT ?
+            """, (limit,)).fetchall()
+
+        return [dict(row) for row in rows]
+
+    def record_experiment(self, name, result, details):
+        with self.connect() as db:
+            db.execute("""
+                INSERT INTO evolution
+                (experiment, result, details, created_at)
+                VALUES (?, ?, ?, ?)
+            """, (
+                name,
+                result,
+                json.dumps(details),
+                utc_now()
+            ))
+
+    def statistics(self):
+        with self.connect() as db:
+            return {
+                "conversations": db.execute(
+                    "SELECT COUNT(*) FROM conversations"
+                ).fetchone()[0],
+
+                "memories": db.execute(
+                    "SELECT COUNT(*) FROM memories"
+                ).fetchone()[0],
+
+                "feedback_entries": db.execute(
+                    "SELECT COUNT(*) FROM feedback"
+                ).fetchone()[0],
+
+                "learned_lessons": db.execute(
+                    "SELECT COUNT(*) FROM lessons"
+                ).fetchone()[0],
+
+                "experiments": db.execute(
+                    "SELECT COUNT(*) FROM evolution"
+                ).fetchone()[0]
+            }
+
+
+DB = EternalDatabase(DATABASE)
+
+
+# ============================================================
+# 3. MULTI-BRAIN CONFIGURATION
+# ============================================================
+
+def load_providers():
+
+    raw = os.getenv("CELESTRA_PROVIDERS", "")
+
+    if raw:
+        try:
+            configs = json.loads(raw)
+            providers = []
+
+            for item in configs:
+                api_key = os.getenv(
+                    item.get("api_key_env", ""),
+                    item.get("api_key", "")
+                )
+
+                if not item.get("base_url") or not item.get("model"):
+                    continue
+
+                providers.append({
+                    "name": item.get("name", "AI"),
+                    "base_url": item["base_url"].rstrip("/"),
+                    "api_key": api_key,
+                    "model": item["model"]
+                })
+
+            return providers
+
+        except Exception as exc:
+            log.error("Provider configuration error: %s", exc)
+
+    # Default OpenAI-compatible provider.
+    key = os.getenv("OPENAI_API_KEY")
+
+    if key:
+        return [{
+            "name": "Primary Brain",
+            "base_url": os.getenv(
+                "OPENAI_BASE_URL",
+                "https://api.openai.com/v1"
+            ).rstrip("/"),
+            "api_key": key,
+            "model": os.getenv(
+                "OPENAI_MODEL",
+                "gpt-4o-mini"
+            )
+        }]
+
+    return []
+
+
+PROVIDERS = load_providers()
+
+
+# ============================================================
+# 4. ETERNAL MEMORY INTELLIGENCE
+# ============================================================
+
+class EternalMemory:
+
+    def __init__(self, database):
+        self.db = database
+
+    def remember(self, user_id, text, category="general"):
+        self.db.save_memory(
+            user_id,
+            text,
+            category,
+            importance=0.7
+        )
+
+    def recall(self, user_id):
+        memories = self.db.get_memories(user_id)
+
+        return "\n".join(
+            f"- {item['content']}"
+            for item in memories
+        )
+
+    def lessons(self):
+        return self.db.get_lessons()
+
+
+MEMORY = EternalMemory(DB)
+
+
+# ============================================================
+# 5. AI BRAIN ENGINE
+# ============================================================
+
+class AIBrain:
+
+    def __init__(self):
+        self.semaphore = asyncio.Semaphore(
+            MAX_PARALLEL_MODELS
+        )
+
+    def request_model(self, provider, messages):
+
+        headers = {
+            "Content-Type": "application/json"
+        }
+
+        if provider["api_key"]:
+            headers["Authorization"] = (
+                "Bearer " + provider["api_key"]
+            )
+
+        payload = {
+            "model": provider["model"],
+            "messages": messages,
+            "temperature": 0.65
+        }
+
+        response = requests.post(
+            provider["base_url"] + "/chat/completions",
+            headers=headers,
+            json=payload,
+            timeout=REQUEST_TIMEOUT
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        return data["choices"][0]["message"]["content"]
+
+    async def think(self, provider, messages):
+
+        async with self.semaphore:
+
+            for attempt in range(3):
+
+                try:
+                    start = time.time()
+
+                    answer = await asyncio.to_thread(
+                        self.request_model,
+                        provider,
+                        messages
+                    )
+
+                    return {
+                        "name": provider["name"],
+                        "answer": answer,
+                        "latency": round(
+                            time.time() - start, 2
+                        ),
+                        "success": True
+                    }
+
+                except Exception as exc:
+
+                    log.warning(
+                        "%s attempt %s failed: %s",
+                        provider["name"],
+                        attempt + 1,
+                        exc
+                    )
+
+                    if attempt < 2:
+                        await asyncio.sleep(0.5 * (attempt + 1))
+
+            return {
+                "name": provider["name"],
+                "answer": "",
+                "latency": 0,
+                "success": False
+            }
+
+    async def process(self, messages):
+
+        if not PROVIDERS:
+            raise HTTPException(
+                status_code=503,
+                detail="No AI provider configured. Add an API key."
+            )
+
+        tasks = [
+            self.think(provider, messages)
+            for provider in PROVIDERS
+        ]
+
+        return await asyncio.gather(*tasks)
+
+
+BRAIN = AIBrain()
+
+
+# ============================================================
+# 6. INTELLIGENT RESPONSE SYNTHESIS
+# ============================================================
+
+class ResponseSynthesizer:
+
+    @staticmethod
+    def similarity(first, second):
+
+        a = set(re.findall(r"\w+", first.lower()))
+        b = set(re.findall(r"\w+", second.lower()))
+
+        if not a or not b:
+            return 0
+
+        return len(a & b) / max(1, len(a | b))
+
+    @staticmethod
+    def confidence(results):
+
+        successful = [
+            result for result in results
+            if result["success"]
+        ]
+
+        if not successful:
+            return 0
+
+        if len(successful) == 1:
+            return 0.5
+
+        similarities = []
+
+        for i in range(len(successful)):
+            for j in range(i + 1, len(successful)):
+                similarities.append(
+                    ResponseSynthesizer.similarity(
+                        successful[i]["answer"],
+                        successful[j]["answer"]
+                    )
+                )
+
+        return round(
+            statistics.mean(similarities),
+            3
+        ) if similarities else 0.5
+
+    @staticmethod
+    def build_prompt(results):
+
+        successful = [
+            item for item in results
+            if item["success"]
+        ]
+
+        evidence = []
+
+        for item in successful:
+            evidence.append(
+                f"MODEL: {item['name']}\n"
+                f"RESPONSE:\n{item['answer'][:6000]}"
+            )
+
+        return """
+You are CELESTRA's final reasoning and synthesis engine.
+
+Analyze the supplied AI responses.
+
+Instructions:
+1. Identify shared conclusions.
+2. Identify disagreements.
+3. Detect unsupported assumptions.
+4. Do not invent evidence or sources.
+5. Correct obvious reasoning errors.
+6. Preserve important uncertainty.
+7. Produce one coherent, natural answer.
+8. Do not expose internal orchestration details.
+9. If evidence is insufficient, say so.
+10. Answer the user's actual question.
+
+MODEL RESPONSES:
+
+""" + "\n\n".join(evidence)
+
+
+SYNTHESIZER = ResponseSynthesizer()
+
+
+# ============================================================
+# 7. CELESTRA PERSONALITY AND REASONING
+# ============================================================
+
+SYSTEM_PROMPT = """
+You are CELESTRA, an advanced conversational AI assistant.
+
+PERSONALITY:
+- Natural, intelligent and composed.
+- Helpful without unnecessary repetition.
+- Conversational rather than robotic.
+- Clear and direct.
+- Honest about uncertainty.
+- Adapt your communication to the user's needs.
+
+INTELLIGENCE:
+- Reason carefully before answering.
+- Distinguish facts from assumptions.
+- Never fabricate research or verification.
+- Explain complicated concepts clearly.
+- Maintain conversation context.
+- Respect user preferences and corrections.
+
+VOICE:
+- Use natural spoken-language phrasing.
+- Avoid unnecessary headings when preparing speech.
+- Use punctuation to support natural speech rhythm.
+
+IDENTITY:
+You are CELESTRA.
+"""
+
+
+# ============================================================
+# 8. ETERNAL SELF-IMPROVEMENT ENGINE
+# ============================================================
+
+class EternalEvolution:
+
+    def __init__(self, database):
+        self.db = database
+        self.version = VERSION
+
+    def evaluate(self, answer):
+
+        score = 0.0
+
+        if len(answer.strip()) > 30:
+            score += 0.25
+
+        if len(answer.strip()) > 100:
+            score += 0.20
+
+        if not answer.startswith("I cannot"):
+            score += 0.10
+
+        if not re.search(
+            r"(undefined|traceback|internal server error)",
+            answer,
+            re.I
+        ):
+            score += 0.20
+
+        if answer.strip():
+            score += 0.25
+
+        return min(1.0, score)
+
+    def learn_from_feedback(
+        self,
+        score,
+        comment
+    ):
+
+        if score >= 4:
+            lesson = (
+                "Maintain response approach: " +
+                comment
+            )
+            self.db.learn_lesson(lesson, 0.65)
+
+        elif score <= 2:
+            lesson = (
+                "Improve response approach: " +
+                comment
+            )
+            self.db.learn_lesson(lesson, 0.7)
+
+    def propose_improvement(self):
+
+        lessons = self.db.get_lessons()
+
+        return {
+            "version": self.version,
+            "learned_lessons": lessons,
+            "automatic_code_changes": False,
+            "message": (
+                "Improvements are recorded and evaluated. "
+                "Source changes require testing and approval."
+            )
+        }
+
+    def record_experiment(
+        self,
+        name,
+        result,
+        details
+    ):
+
+        self.db.record_experiment(
+            name,
+            result,
+            details
+        )
+
+    def status(self):
+
+        return {
+            "engine": "ETERNAL",
+            "version": self.version,
+            "database": "connected",
+            "statistics": self.db.statistics()
+        }
+
+
+EVOLUTION = EternalEvolution(DB)
+
+
+# ============================================================
+# 9. MAIN CELESTRA INTELLIGENCE
+# ============================================================
+
+class CelestraIntelligence:
+
+    async def chat(
+        self,
+        question,
+        user_id,
+        history=None
+    ):
+
+        if not question.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Question cannot be empty."
+            )
+
+        history = history or []
+
+        memories = MEMORY.recall(user_id)
+
+        lessons = MEMORY.lessons()
+
+        lesson_text = "\n".join(
+            item["lesson"] for item in lessons[:10]
+        )
+
+        system = SYSTEM_PROMPT + """
+
+RELEVANT USER MEMORY:
+""" + memories + """
+
+LEARNED RESPONSE GUIDANCE:
+""" + lesson_text
+
+        messages = [
+            {
+                "role": "system",
+                "content": system
+            }
+        ]
+
+        # Only accept valid conversational roles.
+        for item in history[-12:]:
+
+            role = item.get("role")
+
+            if role not in ("user", "assistant"):
+                continue
+
+            content = str(item.get("content", ""))[:5000]
+
+            if content:
+                messages.append({
+                    "role": role,
+                    "content": content
+                })
+
+        messages.append({
+            "role": "user",
+            "content": question
+        })
+
+        results = await BRAIN.process(messages)
+
+        successful = [
+            result for result in results
+            if result["success"]
+        ]
+
+        if not successful:
+            raise HTTPException(
+                status_code=502,
+                detail="All configured AI providers failed."
+            )
+
+        agreement = SYNTHESIZER.confidence(results)
+
+        if len(successful) == 1:
+
+            final_answer = successful[0]["answer"]
+
+        else:
+
+            synthesis_messages = [
+                {
+                    "role": "system",
+                    "content": SYSTEM_PROMPT
+                },
+                {
+                    "role": "user",
+                    "content": SYNTHESIZER.build_prompt(results)
+                    + "\n\nORIGINAL QUESTION:\n"
+                    + question
+                }
+            ]
+
+            # Use the first successful provider as synthesizer.
+            synthesizer = next(
+                provider for provider in PROVIDERS
+                if provider["name"] == successful[0]["name"]
+            )
+
+            try:
+                final_answer = await asyncio.to_thread(
+                    BRAIN.request_model,
+                    synthesizer,
+                    synthesis_messages
+                )
+            except Exception as exc:
+                log.warning("Synthesis failed: %s", exc)
+
+                final_answer = successful[0]["answer"]
+
+        conversation_id = DB.save_conversation(
+            user_id,
+            question,
+            final_answer
+        )
+
+        score = EVOLUTION.evaluate(final_answer)
+
+        return {
+            "id": conversation_id,
+            "answer": final_answer,
+            "quality_score": score,
+            "model_count": len(successful),
+            "model_failures": len(results) - len(successful),
+            "agreement_indicator": agreement,
+            "latency_seconds": round(
+                sum(x["latency"] for x in successful),
+                2
+            ),
+            "version": VERSION
+        }
+
+
+CELESTRA = CelestraIntelligence()
+
+
+# ============================================================
+# 10. VOICE ENGINE
+# ============================================================
+
+class VoiceEngine:
+
+    def __init__(self):
+
+        self.stt_url = os.getenv("CELESTRA_STT_URL", "")
+        self.tts_url = os.getenv("CELESTRA_TTS_URL", "")
+        self.api_key = os.getenv("CELESTRA_VOICE_API_KEY", "")
+
+    def headers(self):
+
+        result = {}
+
+        if self.api_key:
+            result["Authorization"] = (
+                "Bearer " + self.api_key
+            )
+
+        return result
+
+    async def transcribe(self, audio_bytes, filename):
+
+        if not self.stt_url:
+            raise HTTPException(
+                status_code=503,
+                detail="Configure CELESTRA_STT_URL first."
+            )
+
+        def perform():
+
+            response = requests.post(
+                self.stt_url,
+                headers=self.headers(),
+                files={
+                    "file": (
+                        filename,
+                        audio_bytes,
+                        "application/octet-stream"
+                    )
+                },
+                data={
+                    "model": os.getenv(
+                        "CELESTRA_STT_MODEL",
+                        "whisper-1"
+                    )
+                },
+                timeout=90
+            )
+
+            response.raise_for_status()
+
+            return response.json()["text"]
+
+        try:
+            return await asyncio.to_thread(perform)
+
+        except Exception as exc:
+            log.error("STT failure: %s", exc)
+            raise HTTPException(
+                status_code=502,
+                detail="Speech recognition failed."
+            )
+
+    async def speak(self, text):
+
+        if not self.tts_url:
+            raise HTTPException(
+                status_code=503,
+                detail="Configure CELESTRA_TTS_URL first."
+            )
+
+        def perform():
+
+            response = requests.post(
+                self.tts_url,
+                headers=self.headers(),
+                json={
+                    "model": os.getenv(
+                        "CELESTRA_TTS_MODEL",
+                        "kokoro"
+                    ),
+                    "voice": os.getenv(
+                        "CELESTRA_VOICE",
+                        "af_heart"
+                    ),
+                    "input": text,
+                    "response_format": "mp3"
+                },
+                timeout=90
+            )
+
+            response.raise_for_status()
+
+            return response.content
+
+        try:
+            return await asyncio.to_thread(perform)
+
+        except Exception as exc:
+            log.error("TTS failure: %s", exc)
+            raise HTTPException(
+                status_code=502,
+                detail="Voice generation failed."
+            )
+
+
+VOICE = VoiceEngine()
+
+
+# ============================================================
+# 11. REQUEST MODELS
+# ============================================================
+
+class ChatRequest(BaseModel):
+
+    question: str = Field(
+        min_length=1,
+        max_length=12000
+    )
+
+    user_id: str = Field(
+        default="default",
+        max_length=100
+    )
+
+    history: list = Field(default_factory=list)
+
+
+class FeedbackRequest(BaseModel):
+
+    conversation_id: str
+
+    score: int = Field(
+        ge=1,
+        le=5
+    )
+
+    comment: str = Field(
+        default="",
+        max_length=2000
+    )
+
+
+class MemoryRequest(BaseModel):
+
+    user_id: str = "default"
+
+    content: str = Field(
+        min_length=1,
+        max_length=3000
+    )
+
+    category: str = "general"
+
+
+class ExperimentRequest(BaseModel):
+
+    name: str
+
+    result: float = Field(
+        ge=0,
+        le=1
+    )
+
+    details: dict = Field(default_factory=dict)
+
+
+# ============================================================
+# 12. FASTAPI APPLICATION
+# ============================================================
+
+app = FastAPI(
+    title="CELESTRA ETERNAL",
+    description="CELESTRA v14 Intelligent AI System",
+    version=VERSION
+)
+
+
+@app.get("/")
+async def home():
+
+    return {
+        "name": APP_NAME,
+        "version": VERSION,
+        "status": "online",
+        "intelligence": "ETERNAL"
+    }
+
+
+@app.get("/health")
+async def health():
+
+    return {
+        "status": "healthy",
+        "database": DB.statistics(),
+        "providers_configured": len(PROVIDERS),
+        "voice_stt": bool(VOICE.stt_url),
+        "voice_tts": bool(VOICE.tts_url),
+        "timestamp": utc_now()
+    }
+
+
+# ============================================================
+# 13. CHAT ENDPOINT
+# ============================================================
+
+@app.post("/api/chat")
+async def chat(request: ChatRequest):
+
+    return await CELESTRA.chat(
+        request.question,
+        request.user_id,
+        request.history
+    )
+
+
+# ============================================================
+# 14. FEEDBACK AND LEARNING
+# ============================================================
+
+@app.post("/api/feedback")
+async def feedback(request: FeedbackRequest):
+
+    DB.add_feedback(
+        request.conversation_id,
+        request.score,
+        request.comment
+    )
+
+    EVOLUTION.learn_from_feedback(
+        request.score,
+        request.comment
+    )
+
+    return {
+        "success": True,
+        "message": "Feedback stored for future improvement."
+    }
+
+
+# ============================================================
+# 15. MEMORY ENDPOINTS
+# ============================================================
+
+@app.post("/api/memory")
+async def create_memory(request: MemoryRequest):
+
+    MEMORY.remember(
+        request.user_id,
+        request.content,
+        request.category
+    )
+
+    return {
+        "success": True,
+        "message": "Memory stored."
+    }
+
+
+@app.get("/api/memory/{user_id}")
+async def get_memory(user_id: str):
+
+    return {
+        "memories": DB.get_memories(user_id)
+    }
+
+
+@app.delete("/api/memory/{user_id}")
+async def delete_memory(user_id: str):
+
+    with DB.connect() as db:
+        db.execute(
+            "DELETE FROM memories WHERE user_id = ?",
+            (user_id,)
+        )
+
+    return {
+        "success": True,
+        "message": "User memories deleted."
+    }
+
+
+# ============================================================
+# 16. VOICE ENDPOINTS
+# ============================================================
+
+@app.post("/api/voice/transcribe")
+async def transcribe_audio(
+    file: UploadFile = File(...)
+):
+
+    audio = await file.read()
+
+    if not audio or len(audio) > 25 * 1024 * 1024:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid or oversized audio file."
+        )
+
+    text = await VOICE.transcribe(
+        audio,
+        file.filename or "audio.wav"
+    )
+
+    return {
+        "text": text
+    }
+
+
+@app.post("/api/voice/speak")
+async def speak_text(request: dict):
+
+    text = str(request.get("text", ""))
+
+    if not text or len(text) > 10000:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid speech text."
+        )
+
+    audio = await VOICE.speak(text)
+
+    return Response(
+        content=audio,
+        media_type="audio/mpeg"
+    )
+
+
+@app.post("/api/voice/chat")
+async def voice_chat(
+    file: UploadFile = File(...),
+    user_id: str = "default"
+):
+
+    audio = await file.read()
+
+    if not audio or len(audio) > 25 * 1024 * 1024:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid or oversized audio."
+        )
+
+    question = await VOICE.transcribe(
+        audio,
+        file.filename or "audio.wav"
+    )
+
+    result = await CELESTRA.chat(
+        question,
+        user_id
+    )
+
+    spoken_audio = await VOICE.speak(
+        result["answer"]
+    )
+
+    return {
+        "question": question,
+        "answer": result["answer"],
+        "conversation_id": result["id"],
+        "audio_base64": __import__("base64").b64encode(
+            spoken_audio
+        ).decode("ascii")
+    }
+
+
+# ============================================================
+# 17. EVOLUTION LABORATORY
+# ============================================================
+
+@app.get("/api/evolution/status")
+async def evolution_status():
+
+    return EVOLUTION.status()
+
+
+@app.get("/api/evolution/proposals")
+async def evolution_proposals():
+
+    return EVOLUTION.propose_improvement()
+
+
+@app.post("/api/evolution/experiment")
+async def evolution_experiment(
+    request: ExperimentRequest
+):
+
+    EVOLUTION.record_experiment(
+        request.name,
+        request.result,
+        request.details
+    )
+
+    return {
+        "success": True,
+        "experiment": request.name,
+        "recorded_result": request.result,
+        "message": "Experiment recorded."
+    }
+
+
+# ============================================================
+# 18. PERFORMANCE MONITOR
+# ============================================================
+
+@app.get("/api/system")
+async def system_status():
+
+    return {
+        "name": APP_NAME,
+        "version": VERSION,
+        "providers": [
+            provider["name"]
+            for provider in PROVIDERS
+        ],
+        "provider_count": len(PROVIDERS),
+        "memory_database": DB.statistics(),
+        "voice": {
+            "stt_available": bool(VOICE.stt_url),
+            "tts_available": bool(VOICE.tts_url)
+        },
+        "evolution": "active",
+        "automatic_source_rewriting": False
+    }
+
+
+# ============================================================
+# 19. STARTUP
+# ============================================================
+
+@app.on_event("startup")
+async def startup():
+
+    log.info("=" * 55)
+    log.info("CELESTRA v14 ETERNAL STARTING")
+    log.info("Persistent memory initialized")
+    log.info("Evolution laboratory initialized")
+    log.info("AI providers configured: %s", len(PROVIDERS))
+    log.info("Voice STT configured: %s", bool(VOICE.stt_url))
+    log.info("Voice TTS configured: %s", bool(VOICE.tts_url))
+    log.info("ETERNAL INTELLIGENCE ONLINE")
+    log.info("=" * 55)
+
+
+# ============================================================
+# 20. SERVER
+# ============================================================
+
+if __name__ == "__main__":
+
+    import uvicorn
+
+    uvicorn.run(
+        app,
+        host=os.getenv("HOST", "0.0.0.0"),
+        port=int(os.getenv("PORT", "8000")),
+        workers=1
+    )

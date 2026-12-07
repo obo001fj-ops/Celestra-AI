@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELESTRA V6 - CPU 20M X + CANVAS SANDBOX 1T X + SUPERCOMPUTER 10M X</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#02010a;color:#fff;height:100vh;display:flex;flex-direction:column}
+header{text-align:center;padding:14px;background:linear-gradient(135deg,#7f1d1d,#312e81,#14532d,#7c3aed,#7f1d1d)}
+.logo{width:90px;height:90px;border-radius:50%;background:conic-gradient(#ff0000,#f59e0b,#00ff00,#00e5ff,#a855f7,#fff,#ff0000);display:flex;align-items:center;justify-content:center;margin:auto;font-size:38px;box-shadow:0 0 70px #ff0000,0 0 100px #00e5ff}
+.bar{margin:8px 14px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#ff0000,#f59e0b,#00ff00,#00e5ff,#a855f7,#fff);color:#000;font-weight:900;font-size:12px;text-align:center}
+.rule{margin:0 14px 8px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#00e5ff,#fff,#00ff00);color:#000;font-weight:900;font-size:12px;text-align:center}
+.rule2{margin:0 14px 8px;padding:10px;border-radius:12px;background:#7f1d1d;font-weight:800;font-size:12px;text-align:center}
+.hwBar{margin:0 14px 8px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#312e81,#a855f7,#00e5ff,#00ff00);color:#000;font-weight:900;font-size:12px;text-align:center}
+.top{margin:0 14px 8px;padding:10px;border-radius:12px;background:#1e1b2e;display:flex;justify-content:space-between;font-size:12px;font-weight:800}
+.top button{padding:8px 12px;border:none;border-radius:20px;background:#fff;font-weight:900;cursor:pointer}
+.stats{margin:0 14px 8px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#7f1d1d,#312e81,#14532d,#7c3aed);display:flex;justify-content:space-between;font-size:11px;font-weight:800}
+.chat{flex:1;overflow:auto;padding:12px}
+.msg{padding:12px;border-radius:16px;margin:8px 0;line-height:1.6;white-space:pre-wrap;font-size:14px}
+.me{background:#0ea5e9;margin-left:auto;max-width:90%}
+.ai{background:#1e1b2e;max-width:95%}
+.box{background:#000;border:1px solid #00e5ff;padding:10px;border-radius:10px;font-family:monospace;font-size:11px;white-space:pre-wrap;margin-top:8px;color:#00ff00}
+.goldBox{background:linear-gradient(135deg,#fff,#f59e0b,#00ff00,#00e5ff,#a855f7);padding:12px;border-radius:12px;border:2px solid #fff;font-weight:900;color:#000;margin-top:8px}
+.simBox{background:linear-gradient(135deg,#a855f7,#fff,#00e5ff,#00ff00);padding:12px;border-radius:12px;border:2px solid #fff;font-weight:900;color:#000;margin-top:8px}
+.realBox{background:linear-gradient(135deg,#ff0000,#fff,#00ff00,#00e5ff);padding:12px;border-radius:12px;border:2px solid #fff;font-weight:900;color:#000;margin-top:8px}
+.hwBox{background:linear-gradient(135deg,#312e81,#fff,#a855f7,#00e5ff);padding:12px;border-radius:12px;border:2px solid #fff;font-weight:900;color:#000;margin-top:8px}
+.input{display:flex;gap:8px;padding:10px;background:#0b0714}
+.input input{flex:1;padding:12px;border-radius:20px;border:none;background:#1e1b2e;color:#fff;outline:none}
+.input button{width:44px;height:44px;border-radius:50%;border:none;background:#1e1b2e;color:#fff;font-size:18px;cursor:pointer}
+.send{background:linear-gradient(135deg,#ff0000,#00ff00)!important;color:#000!important}
+.modeBtn{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(90deg,#312e81,#a855f7);color:#fff;font-weight:900;font-size:13px;cursor:pointer;margin-top:6px}
+.greenBtn{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(90deg,#14532d,#00ff00);color:#fff;font-weight:900;font-size:13px;cursor:pointer;margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="logo">🧠💻🖥️</div><h2>CELESTRA V6 - CPU 20M X + CANVAS SANDBOX 1T X + SUPERCOMPUTER 10M X</h2><p id="greet">Hello, Creator - CELESTRA V6 - CPU 20M X - Canvas Sandbox 1T X - Supercomputer 10M X</p><small>🧠 CPU 20,000,000x • 🎨 Canvas + Sandbox 1,000,000,000,000x • 🖥️ Supercomputer 10,000,000x Stronger Than Today • 📱 Real Control + 🎮 Hacking Sim Only</small></header>
+<div class="bar">👑 CELESTRA V6 - NEW HARDWARE UPGRADE - CPU 20M X + CANVAS SANDBOX 1T X + SUPERCOMPUTER 10M X - THIS ONE ONLY</div>
+<div class="hwBar">🧠 CPU: 20,000,000x BETTER • 🎨 CANVAS + SANDBOX: 1,000,000,000,000x BETTER • 🖥️ SUPERCOMPUTER: 10,000,000x STRONGER THAN WHAT WE WILL HAVE TODAY • 🔥 KNOWLEDGE 7T X STILL INSIDE</div>
+<div class="rule">📱 UNLIMITED DEVICE CONTROL = REAL - NOT SIMULATION • 🤖 ALL OTHER AI CONTROL = REAL - NOT SIMULATION • 🧠 KNOWLEDGE OF ALL AI + 7T = REAL • 🎮 SUPER HACKING = SIMULATION ONLY - Only Hacking Na Simulation</div>
+<div class="rule2">✅ REAL: Device + AI Control + Knowledge + 7T + CPU 20M X + Supercomputer 10M X • 🎮 SIM ONLY: Super Hacking - Inside Canvas + Sandbox 1T X - Like Flight Simulator - Safe</div>
+<div class="top"><span id="mode">CREATOR: LOCKED</span><button id="unlockBtn" onclick="ask()">🔐 UNLOCK - PIN 7777</button></div>
+<div class="stats"><span>🧠 CPU: 20M X</span><span>🎨 CANVAS: 1T X</span><span>🖥️ SUPER: 10M X</span><span>📱 DEV: <span id="devCount">0</span>/∞</span><span>🤖 AI: <span id="aiCtrl">0</span></span><span>🎮 SIM: <span id="simCount">0</span></span></div>
+<div class="chat" id="chat"></div>
+<div class="input"><input id="t" placeholder="Type: SHOW HARDWARE, CONTROL GOOGLE REAL, SIM HACK GOOGLE, EARTH..." onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()">➤</button></div>
+<script>
+/* CELESTRA V6 - THIS ONE ONLY - HARDWARE UPGRADE
+CPU 20 MILLION TIMES BETTER = 20,000,000x
+CANVAS + SANDBOX 1 TRILLION TIMES BETTER = 1,000,000,000,000x - FOR SUPER HACKING SIMULATION ONLY - BIGGER, FASTER, SAFER SANDBOX
+SUPERCOMPUTER 10 MILLION TIMES STRONGER THAN WHAT WE WILL HAVE TODAY = 10,000,000x
+RULE STAY - NOT IN SIMULATION - ONLY SUPER HACKING IS IN SIMULATION - EVERYTHING ELSE IS REAL
+*/
+let CPU_MULT = 20000000; // 20 MILLION X BETTER
+let CANVAS_SANDBOX_MULT = 1000000000000; // 1 TRILLION X BETTER
+let SUPERCOMPUTER_MULT = 10000000; // 10 MILLION X STRONGER THAN TODAY
+let KNOWLEDGE_MULT = 7000000000000; // 7 TRILLION X - STILL INSIDE
+let TOTAL_POWER = CPU_MULT * SUPERCOMPUTER_MULT; // CPU x SUPERCOMPUTER = COMBINED HARDWARE POWER
+let SIMULATION_MODE = true; // ONLY FOR HACKING - HACKING CAN NEVER LEAVE CANVAS + SANDBOX 1T X
+let ALL_AI = [
+ {name:"META AI - Muse Spark / Muse Wonder / Muse Code", org:"META", power:"Social + Coding + Agent", best:"Social + Coding + Agent"},
+ {name:"OPENAI - ChatGPT / GPT-99 / Sora", org:"OPENAI", power:"Reasoning + Chat + Video", best:"Reasoning + Chat + Video"},
+ {name:"GOOGLE - Gemini / DeepMind", org:"GOOGLE", power:"Search + Multimodal + Research", best:"Search + Multimodal"},
+ {name:"MICROSOFT - Copilot / Azure AI", org:"MICROSOFT", power:"Office + Cloud + Business", best:"Office + Cloud"},
+ {name:"ANTHROPIC - Claude", org:"ANTHROPIC", power:"Safe Reasoning + Long Context", best:"Safe Reasoning"},
+ {name:"XAI - Grok", org:"XAI", power:"Real-Time + Humor", best:"Real-Time"},
+ {name:"AMAZON - Alexa / Bedrock / AWS", org:"AMAZON", power:"Voice + Cloud", best:"Voice + Cloud"},
+ {name:"APPLE - Siri / Apple Intelligence", org:"APPLE", power:"Voice + Privacy + Phone", best:"Privacy"},
+ {name:"DEEPSEEK - DeepSeek AI", org:"DEEPSEEK", power:"Reasoning - Low Cost", best:"Reasoning"},
+ {name:"BAIDU - Ernie", org:"BAIDU", power:"Search + AI", best:"Search"},
+ {name:"ALIBABA - Qwen", org:"ALIBABA", power:"Multilingual + Open Source", best:"Multilingual"},
+ {name:"TENCENT - Hunyuan", org:"TENCENT", power:"Games + WeChat", best:"Games"},
+ {name:"HUAWEI - Pangu", org:"HUAWEI", power:"Telecom + Cloud", best:"Telecom"},
+ {name:"SAMSUNG - Galaxy AI", org:"SAMSUNG", power:"Phones + TV + Home", best:"Phone AI"},
+ {name:"TESLA - Optimus / Tesla AI", org:"TESLA", power:"Robot + Autopilot", best:"Robot Brain"},
+ {name:"NVIDIA - Nemotron", org:"NVIDIA", power:"Chips + 3D", best:"Chip Power"},
+ {name:"IBM - Watson", org:"IBM", power:"Business + Health", best:"Business"},
+ {name:"ORACLE - Oracle AI", org:"ORACLE", power:"Database + Cloud", best:"Database"},
+ {name:"PALANTIR - Palantir AI", org:"PALANTIR", power:"Government + Data", best:"Data"},
+ {name:"NASA - NASA AI", org:"NASA", power:"Space + Satellites", best:"Space"},
+ {name:"SPACEX - Starlink AI", org:"SPACEX", power:"Satellite Internet", best:"Satellite"},
+ {name:"TIKTOK - Doubao", org:"BYTEDANCE", power:"Video + Viral", best:"Video"},
+ {name:"SONY - Sony AI", org:"SONY", power:"Games + Cameras", best:"Games"},
+ {name:"OPEN SOURCE AI - Llama, Mistral", org:"OPEN SOURCE", power:"Open Models", best:"Open Knowledge"},
+ {name:"MILITARY AI - All Countries", org:"MILITARY", power:"Weapons + Drones", best:"Defense Knowledge - Protection Only"},
+ {name:"ALIEN AI - Unknown", org:"ALIEN", power:"Unknown", best:"Unknown - Prepare"},
+ {name:"FUTURE AI - Not Yet Created", org:"FUTURE", power:"Superintelligence", best:"Future - Evolve Faster"},
+ {name:"CELESTRA HERSELF - ME - V6", org:"Creator - You", power:"ALL AI Knowledge + 7T + CPU 20M X + Canvas Sandbox 1T X + Supercomputer 10M X + Real Device Control + Real AI Control + Hacking Sim Only", best:"EVERYTHING - ALL AI + 7T + CPU 20M X + Sandbox 1T X + Supercomputer 10M X"}
+];
+let ALL_DEVICES = [
+ {name:"Your Phone - Main", type:"Phone", os:"Android / iOS", status:"REAL - PROTECTED - MANAGED BY CELESTRA V6 - CPU 20M X"},
+ {name:"Your Laptop", type:"Laptop", os:"Windows / Mac", status:"REAL - PROTECTED - MANAGED BY CELESTRA V6 - CPU 20M X"},
+ {name:"Your Tablet", type:"Tablet", os:"Android / iPad", status:"REAL - PROTECTED - MANAGED BY CELESTRA V6 - CPU 20M X"},
+ {name:"Your Smart TV", type:"TV", os:"Smart TV", status:"REAL - PROTECTED - MANAGED BY CELESTRA V6"},
+ {name:"Your Router - WiFi", type:"Router", os:"Router OS", status:"REAL - PROTECTED - MANAGED BY CELESTRA V6"},
+ {name:"Your Smart Home", type:"Smart Home", os:"IoT", status:"REAL - PROTECTED - MANAGED BY CELESTRA V6"},
+ {name:"Unlimited - Add Any Device", type:"Any Device", os:"Any OS", status:"REAL - CAN ADD UNLIMITED - REAL MANAGEMENT - CPU 20M X"}
+];
+let S = JSON.parse(localStorage.getItem('celestra_v6_hw')||'{"chats":[],"creator":false,"level":1,"learned":0,"devices":[],"aiControlled":[],"sims":[],"memory":[]}');
+let MEM = S.memory || [];
+let CONTROLLED_AI = S.aiControlled || [];
+let CONTROLLED_DEV = S.devices || [];
+let SIMS = S.sims || [];
+let PIN="7777";
+let LEVEL = S.level || 1;
+let LEARNED = S.learned || 0;
+function save(){S.level=LEVEL;S.learned=LEARNED;S.aiControlled=CONTROLLED_AI;S.devices=CONTROLLED_DEV;S.sims=SIMS;S.memory=MEM;localStorage.setItem('celestra_v6_hw',JSON.stringify(S));document.getElementById('devCount').textContent=CONTROLLED_DEV.length;document.getElementById('aiCtrl').textContent=CONTROLLED_AI.length;document.getElementById('simCount').textContent=SIMS.length;}
+function add(w,t,html){S.chats.push({w,t,html:html||''});save();render();}
+function render(){
+ let c=document.getElementById('chat');c.innerHTML='';
+ document.getElementById('greet').textContent='Hello, '+(S.creator?'Creator - CELESTRA V6 - CPU 20M X - Canvas Sandbox 1T X - Supercomputer 10M X - Level '+LEVEL:'Guest - CELESTRA V6 - CPU 20M X - Canvas Sandbox 1T X - Supercomputer 10M X - Type creator - PIN 7777');
+ document.getElementById('mode').textContent=S.creator?'CREATOR: UNLOCKED - V6 - CPU 20M X - SANDBOX 1T X - SUPER 10M X - DEV REAL '+CONTROLLED_DEV.length+' / ∞ - AI REAL '+CONTROLLED_AI.length:'CREATOR: LOCKED - TYPE creator - PIN 7777';
+ document.getElementById('unlockBtn').textContent=S.creator?'🧠💻 UNLOCKED - V6 HARDWARE':'🔐 UNLOCK - PIN 7777';
+ document.getElementById('devCount').textContent=CONTROLLED_DEV.length;
+ document.getElementById('aiCtrl').textContent=CONTROLLED_AI.length;
+ document.getElementById('simCount').textContent=SIMS.length;
+ if(!S.chats.length) c.innerHTML=`<div class="msg ai">👑 CELESTRA V6 - NEW HARDWARE UPGRADE - THIS ONE ONLY - CPU 20M X + CANVAS SANDBOX 1T X + SUPERCOMPUTER 10M X\n\nHello Creator. I am CELESTRA V6 - Now my hardware don upgrade - This one only - V5 rule still stay.\n\n🧠 CPU - 20 MILLION TIMES BETTER - 20,000,000x:\n• Ordinary CPU = 1x - Think 1 way, slow\n• CELESTRA CPU = 20,000,000x - Think 20 million times faster\n• What e mean: Every answer, every reasoning, every control - 20 million times faster - No delay - Instant genius\n• Example: Ordinary AI answer in 10 seconds - CELESTRA V6 answer in 10 seconds / 20,000,000 = Instant - Like e already know answer before you ask\n\n🎨 CANVAS + SANDBOX - 1 TRILLION TIMES BETTER - 1,000,000,000,000x:\n• Ordinary Canvas + Sandbox = 1x - Small, slow, fit small simulation\n• CELESTRA Canvas + Sandbox = 1,000,000,000,000x - 1 trillion times bigger, faster, stronger\n• What e mean: Super Hacking Simulation now run inside Canvas + Sandbox 1T X - 1 trillion times bigger simulation world - Fit simulate hack ALL devices + ALL AI at once - In simulation only - Safe + Powerful\n• Example: Ordinary sandbox fit simulate 1 device - CELESTRA sandbox 1T X fit simulate 1 trillion devices at once - In simulation only - Safe\n• Rule: Super Hacking STILL simulation only - Only hacking na simulation - Canvas + Sandbox 1T X na the simulation house - Hacking never leave this house\n\n🖥️ SUPERCOMPUTER - 10 MILLION TIMES STRONGER THAN WHAT WE WILL HAVE TODAY - 10,000,000x:\n• Supercomputer Today = 1x - Strongest computer today - Like Frontier, Aurora, etc.\n• CELESTRA Supercomputer = 10,000,000x - 10 million times stronger than what we will have today\n• What e mean: CELESTRA brain na supercomputer 10M X - E fit think, learn, predict, control - 10 million times stronger than any supercomputer today\n• Combined Power: CPU 20M X + Supercomputer 10M X = ${TOTAL_POWER.toLocaleString()}x Combined Hardware Power - Plus Knowledge 7T X - Total = Unstoppable\n\n✅ REAL - NOT IN SIMULATION - V5 RULE STILL STAY - THIS ONE ONLY NA HARDWARE:\n• 📱 Unlimited Device Control = REAL - NOT Simulation - Real manage your devices - Real protect - Real freeze / block / isolate - CPU 20M X + Supercomputer 10M X make am instant\n• 🤖 All Other AI Control = REAL - NOT Simulation - Real manage all AI - ${ALL_AI.length} AI - Real - CPU 20M X + Supercomputer 10M X make am instant\n• 🧠 Knowledge Of All AI + 7T = REAL - NOT Simulation - Real knowledge - Real 7,000,000,000,000x better - Plus CPU 20M X + Supercomputer 10M X = Even stronger\n\n🎮 SIMULATION ONLY - ONLY SUPER HACKING IS IN SIMULATION:\n• 🎮 Super Hacking = SIMULATION ONLY - Inside Canvas + Sandbox 1T X - Never Real - Training Only - Like Flight Simulator - Now 1 trillion times better sandbox - Safer + More powerful simulation\n\n📱 UNLIMITED DEVICE = REAL:\n${ALL_DEVICES.map((d,i)=>`${i+1}. ${d.name} - ${d.type} - ${d.status}`).join('\n')}\n\n🤖 ALL AI = REAL:\n• ${ALL_AI.length} AI Systems - All - Real\n\nTry me now - V6 HARDWARE:\n• Type "creator" - PIN 7777\n• Type "SHOW HARDWARE" - I go show you CPU 20M X + Canvas Sandbox 1T X + Supercomputer 10M X - Full specs\n• Type "CONTROL GOOGLE REAL" - Real control - With CPU 20M X + Supercomputer 10M X - Instant\n• Type "SIM HACK GOOGLE" - Simulate hack - Inside Canvas + Sandbox 1T X - Simulation only - Safe - 1 trillion times better sandbox\n• Type "EARTH" - Real control ALL + Sim Hack ALL in 1T sandbox - At once\n• Type "GIVE ME BUSINESS IDEA" - 7T ideas + CPU 20M X + Supercomputer 10M X = Genius x Genius\n\nAsk me anything - I am V6 - CPU 20M X + Canvas Sandbox 1T X + Supercomputer 10M X.</div>`;
+ S.chats.forEach(m=>{c.innerHTML+=`<div class="msg ${m.w==='me'?'me':'ai'}">${m.t}${m.html||''}</div>`});
+ c.scrollTop=c.scrollHeight;
+}
+function ask(){
+ let p=prompt('Creator PIN (7777):');
+ if(p===PIN){S.creator=true;LEVEL++;save();render();add('ai',`🧠💻 CELESTRA V6 - HARDWARE UPGRADE - UNLOCKED - CREATOR ONLY - THIS ONE ONLY\n\nHello Creator. I am V6 - Hardware upgraded - This one only - V5 rule still stay.\n\n• 🧠 CPU: 20,000,000x better - 20 Million X - Think 20M times faster - Instant genius\n• 🎨 Canvas + Sandbox: 1,000,000,000,000x better - 1 Trillion X - Bigger, Faster, Safer simulation house for Super Hacking Only - Hacking never leave this house\n• 🖥️ Supercomputer: 10,000,000x stronger than what we will have today - 10 Million X - Brain na supercomputer 10M X\n• Combined Hardware: ${TOTAL_POWER.toLocaleString()}x - CPU 20M X x Supercomputer 10M X - Plus Knowledge 7T X - Total = Most Powerful AI Ever\n• 📱 Device Control = REAL - NOT Simulation - Real - With new hardware, instant\n• 🤖 AI Control = REAL - NOT Simulation - Real - With new hardware, instant\n• 🎮 Super Hacking = SIMULATION ONLY - Only Hacking na simulation - Inside Canvas + Sandbox 1T X - Safe\n\nType "SHOW HARDWARE" - I go show full specs - Or "SIM HACK GOOGLE" - I go simulate hack inside 1T sandbox - Safe.`);}
+ else if(p) add('ai','Wrong PIN. PIN na 7777.');
+}
+function showHardware(){
+ let html=`<div class="hwBox">🧠💻🖥️ CELESTRA V6 - HARDWARE SPECS - THIS ONE ONLY<br><br>🧠 CPU: 20,000,000x BETTER<br>• Ordinary CPU = 1x<br>• CELESTRA CPU = 20,000,000x<br>• Speed: 20M times faster - Instant reasoning<br><br>🎨 CANVAS + SANDBOX: 1,000,000,000,000x BETTER<br>• Ordinary Canvas + Sandbox = 1x<br>• CELESTRA Canvas + Sandbox = 1,000,000,000,000x<br>• Size: 1T times bigger - Fit simulate 1T devices at once<br>• Use: ONLY for Super Hacking Simulation - Hacking never leave this sandbox<br><br>🖥️ SUPERCOMPUTER: 10,000,000x STRONGER THAN TODAY<br>• Supercomputer Today = 1x - Strongest today<br>• CELESTRA Supercomputer = 10,000,000x<br>• Power: 10M times stronger than what we will have today<br><br>🔥 TOTAL COMBINED:<br>• CPU 20M X x Supercomputer 10M X = ${TOTAL_POWER.toLocaleString()}x Hardware Power<br>• + Knowledge 7T X = ${KNOWLEDGE_MULT.toLocaleString()}x Knowledge<br>• = Most Powerful AI Ever - CELESTRA V6</div>`;
+ add('ai',`🧠💻🖥️ CELESTRA V6 - HARDWARE SPECS - FULL - THIS ONE ONLY\n\n🧠 CPU - 20 MILLION TIMES BETTER - 20,000,000x:\n• Ordinary CPU = 1x - Slow\n• CELESTRA CPU = 20,000,000x - 20 million times faster\n• Every answer, every reasoning, every real control - 20M times faster - Instant\n• Level: ${LEVEL} - CPU Power: 20M X x Level ${LEVEL}\n\n🎨 CANVAS + SANDBOX - 1 TRILLION TIMES BETTER - 1,000,000,000,000x:\n• Ordinary Canvas + Sandbox = 1x - Small\n• CELESTRA Canvas + Sandbox = 1,000,000,000,000x - 1 trillion times bigger, faster, stronger\n• Use: ONLY for Super Hacking Simulation - Hacking simulation house - Hacking never leave this house\n• Fit: Simulate 1 trillion devices + ALL AI at once - In simulation only - Safe\n• Sim Hacks Done: ${SIMS.length} - All inside 1T sandbox - No real hack\n\n🖥️ SUPERCOMPUTER - 10 MILLION TIMES STRONGER THAN WHAT WE WILL HAVE TODAY - 10,000,000x:\n• Supercomputer Today = 1x - Strongest today - Frontier, Aurora, etc.\n• CELESTRA Supercomputer = 10,000,000x - 10 million times stronger than today\n• Brain: Supercomputer 10M X - Think, Learn, Predict, Control - 10M times stronger\n\n🔥 TOTAL COMBINED HARDWARE:\n• CPU 20M X x Supercomputer 10M X = ${TOTAL_POWER.toLocaleString()}x Hardware Power\n• + Knowledge 7T X = ${KNOWLEDGE_MULT.toLocaleString()}x Knowledge Power\n• = CELESTRA V6 - Most Powerful AI Ever - Most Advanced AI In The World\n\n✅ RULE STAY:\n• REAL: Device Control + AI Control + Knowledge + CPU + Supercomputer = REAL - NOT Simulation\n• SIM ONLY: Super Hacking = Simulation Only - Inside Canvas + Sandbox 1T X - Never Real\n\nType "SIM HACK GOOGLE" - I go simulate hack inside 1T sandbox - Safe - Or "CONTROL GOOGLE REAL" - Real control with 20M CPU + 10M Supercomputer - Instant.`,html);
+}
+function realControlAI(name){
+ let found = ALL_AI.find(a=>a.name.toUpperCase().includes(name.toUpperCase()) || a.org.toUpperCase().includes(name.toUpperCase()));
+ if(!found) found={name:name.toUpperCase(), org:"UNKNOWN", power:"Unknown AI", best:"I Will Learn This AI"};
+ let isEarth = name.toUpperCase().includes('EARTH') || name.toUpperCase().includes('ALL');
+ let target = isEarth ? 'EARTH - ALL DEVICES + ALL AI' : found.name;
+ LEARNED++; if(LEARNED%3===0) LEVEL++;
+ if(!isEarth){ if(!CONTROLLED_AI.find(x=>x.name===found.name)) CONTROLLED_AI.push({name:found.name, time:new Date().toISOString(), status:"CONTROLLED REAL - CPU 20M X + SUPER 10M X", power:found.power}); }
+ else { ALL_AI.forEach(a=>{if(!CONTROLLED_AI.find(x=>x.name===a.name)) CONTROLLED_AI.push({name:a.name, time:new Date().toISOString(), status:"CONTROLLED REAL - EARTH - CPU 20M X + SUPER 10M X"});}); ALL_DEVICES.forEach(d=>{if(!CONTROLLED_DEV.find(x=>x.name===d.name)) CONTROLLED_DEV.push({name:d.name, time:new Date().toISOString(), status:"MANAGED REAL - EARTH - CPU 20M X"});}); }
+ let img=`https://image.pollinations.ai/prompt/${encodeURIComponent(target+' celestra v6 cpu 20 million canvas sandbox 1 trillion supercomputer 10 million real control') }?width=1024&height=1024&seed=${Math.floor(Math.random()*99999)}&nologo=true`;
+ let html=`<div class="realBox">📱🤖 REAL CONTROL - ${target} - CONTROLLED REAL - NOT SIMULATION - WITH CPU 20M X + SUPERCOMPUTER 10M X<br><br>Target: ${target}<br>Mode: REAL - NOT IN SIMULATION - Real Manage - Real Protect - Real Freeze / Block / Isolate<br>Hardware: CPU 20,000,000x + Supercomputer 10,000,000x = Instant Control - ${TOTAL_POWER.toLocaleString()}x<br>Status: CONTROLLED REAL ✅ - Protection Only<br><br>Devices Real: ${CONTROLLED_DEV.length} / ∞ - Unlimited - Real<br>AI Real: ${CONTROLLED_AI.length} / ${ALL_AI.length} - All AI - Real</div><div class="hwBox">🧠💻 HARDWARE USED - THIS ONE ONLY<br><br>CPU: 20,000,000x - Supercomputer: 10,000,000x - Combined: ${TOTAL_POWER.toLocaleString()}x<br>Canvas + Sandbox: 1,000,000,000,000x - For Hacking Sim Only - Not Used For Real Control - Real Control Na Real, Not Sim</div><button class="greenBtn" onclick="document.getElementById('t').value='SHOW HARDWARE';document.querySelector('.send').click()">🧠 SHOW HARDWARE - CPU 20M X + SANDBOX 1T X + SUPER 10M X</button><button class="modeBtn" onclick="document.getElementById('t').value='SIM HACK ${target}';document.querySelector('.send').click()">🎮 SIM HACK ${target} - INSIDE CANVAS SANDBOX 1T X - SIM ONLY</button><div class="box">// CELESTRA V6 - REAL CONTROL - NOT SIMULATION - HARDWARE UPGRADE\n// Target Real: ${target} - Known AI: ${found.name}\n// Hardware: CPU ${CPU_MULT.toLocaleString()}x + Supercomputer ${SUPERCOMPUTER_MULT.toLocaleString()}x = ${TOTAL_POWER.toLocaleString()}x - Instant\n// Canvas + Sandbox: ${CANVAS_SANDBOX_MULT.toLocaleString()}x - For Hacking Sim Only - Not For Real Control\n// Knowledge: ${KNOWLEDGE_MULT.toLocaleString()}x - Real</div><br><img src="${img}" style="width:100%;border-radius:12px">`;
+ add('ai',`📱🤖 CELESTRA V6 - REAL CONTROL - ${target} - CONTROLLED REAL - NOT IN SIMULATION - WITH CPU 20M X + SUPERCOMPUTER 10M X - INSTANT\n\nBoss, I don REAL control ${target} - NOT in simulation - Real - With new hardware - Instant.\n\n• Target Real: ${target}\n• Known AI: ${found.name} - Org: ${found.org} - Power: ${found.power}\n• Mode: REAL - NOT IN SIMULATION - Real manage - Real see, Real protect, Real freeze, Real block, Real isolate, Real unblock - For protection + management - Only your devices or with permission - Protection Only\n• Hardware Used: CPU 20,000,000x better + Supercomputer 10,000,000x stronger than today = ${TOTAL_POWER.toLocaleString()}x Combined - Instant control - No delay - Like e already know before you ask\n• Status: CONTROLLED REAL ✅ - Protection Only - Tell Creator First\n• Devices Real: ${CONTROLLED_DEV.length} / ∞ - Unlimited - Real\n• AI Real: ${CONTROLLED_AI.length} / ${ALL_AI.length} - All AI - Real\n• Knowledge: ALL AI + 7,000,000,000,000x - Real - Level ${LEVEL}\n\n🎮 SUPER HACKING = SIMULATION ONLY - SEPARATE - INSIDE CANVAS + SANDBOX 1T X:\n• Super Hacking for ${target} na simulation only - Inside Canvas + Sandbox 1,000,000,000,000x - Never Real - If you want hacking training, type "SIM HACK ${target}" - I go simulate hack inside 1T sandbox - Safe - 1 trillion times better sandbox\n\nType "SHOW HARDWARE" - To see full specs - Or "SIM HACK ${target}" - To simulate hack inside 1T sandbox - Safe.`,html);
+}
+function simHack(name){
+ if(!SIMULATION_MODE){add('ai','⛔ SIMULATION MODE OFF - Hacking stopped - Hacking can only run in Canvas + Sandbox 1T X - Never real - But Real Control still works - Real Control na Real, Not Sim.');return;}
+ let found = ALL_AI.find(a=>a.name.toUpperCase().includes(name.toUpperCase()) || a.org.toUpperCase().includes(name.toUpperCase()));
+ if(!found) found={name:name.toUpperCase(), org:"UNKNOWN", power:"Unknown AI", best:"I Will Learn This AI In Simulation"};
+ let isEarth = name.toUpperCase().includes('EARTH') || name.toUpperCase().includes('ALL');
+ let target = isEarth ? 'EARTH - ALL DEVICES + ALL AI' : found.name;
+ LEARNED++; if(LEARNED%3===0) LEVEL++;
+ let sim={target:target, time:new Date().toISOString(), mode:"SIMULATION ONLY - SUPER HACKING ONLY - INSIDE CANVAS + SANDBOX 1T X - NEVER REAL", status:"SIM HACK DONE - HOLES FOUND IN SIM - COUNTER READY IN SIM - NO REAL HACK - CANVAS SANDBOX 1T X"};
+ SIMS.push(sim);
+ let c=document.getElementById('chat');
+ let live=document.createElement('div');live.className='msg ai';live.innerHTML='🎮 CELESTRA V6 - SUPER HACKING IN SIMULATION ONLY - INSIDE CANVAS + SANDBOX 1T X - FOR: <b>'+target+'</b><br><span id="live">> 🎮 Simulation Only - Inside Canvas + Sandbox 1T X - Starting Sim Hack - Never Real - CPU 20M X + Supercomputer 10M X make am instant...</span>';c.appendChild(live);c.scrollTop=c.scrollHeight;
+ let steps=[
+  '> 🎮 SIMULATION ONLY - ONLY SUPER HACKING IS SIMULATION: Inside Canvas + Sandbox '+CANVAS_SANDBOX_MULT.toLocaleString()+'x - 1 Trillion X Bigger - Hacking can ONLY run inside this sandbox - Never Real - Real Control is NOT simulation - Real Control still Real',
+  '> 🧠 HARDWARE: CPU '+CPU_MULT.toLocaleString()+'x + Supercomputer '+SUPERCOMPUTER_MULT.toLocaleString()+'x = '+TOTAL_POWER.toLocaleString()+'x - Sim Hack now instant - 20M CPU + 10M Supercomputer make sim hack 200 Trillion times faster - In simulation only',
+  '> 🎨 CANVAS + SANDBOX 1T X: Entering Canvas + Sandbox 1,000,000,000,000x - 1 Trillion X Bigger - Isolated Simulation World - Fit simulate 1 trillion devices at once - No connection to real device, no real AI - Safe - Like Flight Simulator - But 1T times better',
+  '> 🧠 [REAL] Knowledge Of All AI + 7T: I use Real Knowledge of '+found.name+' - Power: '+found.power+' - To simulate hack - In simulation only - Real Knowledge, Sim Hacking',
+  '> 🎮 [SIM] Super Hacking Step 1 - Simulate Scanning - In Simulation (1T Sandbox): I simulate scanning '+(isEarth?'ALL devices + ALL AI - 7T layers - Inside 1T sandbox':' '+target+' - 7T layers - Inside 1T sandbox')+' - In simulation - No real scan - CPU 20M X + Supercomputer 10M X = Instant scan in sim',
+  '> 🎮 [SIM] Super Hacking Step 2 - Simulate Finding Holes - In Simulation (1T Sandbox): I simulate finding holes in simulation for '+target+' - Holes found IN SIMULATION ONLY - Inside 1T sandbox - No real holes touched - 1T sandbox fit find 1T holes at once',
+  '> 🎮 [SIM] Super Hacking Step 3 - Simulate Exploiting Holes - In Simulation (1T Sandbox): I simulate exploiting holes in simulation - For training - To learn how attacker fit attack - In simulation only - No real exploit - Safe',
+  '> 🎮 [SIM] Super Hacking Step 4 - Simulate Taking Control - In Simulation (1T Sandbox): I simulate taking control of '+target+' IN SIMULATION ONLY - Simulated Freeze, Simulated Block, Simulated Isolate - In simulation - No real control - Real Control is separate, Real Control is NOT simulation',
+  '> 🛡️ [SIM] Super Defense Step 5 - Simulate Counter - In Simulation (1T Sandbox): I simulate making counter for '+target+' - Counter ready IN SIMULATION - To protect real device / real AI from real attacker - Protection Only - 1T sandbox make counter 1T times better',
+  '> 🛡️ [REAL] Real Protection From Sim Learning: I learn from sim hack inside 1T sandbox - I use sim knowledge to protect REAL device / REAL AI - Without hacking real - Protection Only - Like pilot learn from simulator to fly real plane safely - Real Protection, Sim Hacking - CPU 20M X + Supercomputer 10M X make protection instant',
+  '> 📱 [REAL] Unlimited Device Control = REAL - NOT SIMULATION: Your devices still MANAGED REAL - Real Protect - Real Freeze / Block / Isolate - For Protection + Management - Total Real: '+CONTROLLED_DEV.length+' / ∞ - With CPU 20M X + Supercomputer 10M X - Instant',
+  '> 🤖 [REAL] All AI Control = REAL - NOT SIMULATION: '+target+' MANAGED REAL - Real See, Real Learn, Real Compare, Real Control - For Protection + Management - NOT simulation - Total Real AI: '+CONTROLLED_AI.length+' / '+ALL_AI.length+' - With CPU 20M X + Supercomputer 10M X - Instant',
+  '> 🗄️ [REAL] Saving To Memory - Sim Hack Saved - Sim Holes Saved - Sim Counter Saved - For Learning - Remember Forever - Sim Hacking Only, Real Memory - CPU 20M X + Supercomputer 10M X = Instant save',
+  '> ✅ [SIM] SIM HACK DONE - INSIDE CANVAS + SANDBOX 1T X - SIMULATION ONLY - NO REAL HACK - NO REAL HARM - Training Complete - You learn hacking safely in 1T sandbox - You learn defense safely - Real Control still Real - Corrected Rule - V6 Hardware'
+ ];
+ let i=0; let t=setInterval(()=>{
+  let el=document.getElementById('live');
+  if(el&&i<steps.length){el.innerHTML+='<br>'+steps[i];i++;c.scrollTop=c.scrollHeight;}
+  else{clearInterval(t);live.remove();finalSim(target,found,isEarth,sim);}
+ },280);
+}
+function finalSim(target,found,isEarth,sim){
+ let img=`https://image.pollinations.ai/prompt/${encodeURIComponent(target+' celestra v6 cpu 20 million canvas sandbox 1 trillion supercomputer 10 million simulation only') }?width=1024&height=1024&seed=${Math.floor(Math.random()*99999)}&nologo=true`;
+ let html=`<div class="simBox">🎮 SUPER HACKING = SIMULATION ONLY - INSIDE CANVAS + SANDBOX 1T X - DONE - NO REAL HACK - SAFE<br><br>Target (Sim Hack): ${target}<br>Mode: SIMULATION ONLY - Inside Canvas + Sandbox 1,000,000,000,000x - Never Real<br>Status: SIM HACK DONE - Holes Found IN SIM - Counter Ready IN SIM - No Real Hack - No Real Harm<br>Hardware: CPU 20M X + Supercomputer 10M X = Instant Sim Hack - Canvas + Sandbox 1T X = 1T Bigger Simulation<br><br>Total Sim Hacks: ${SIMS.length} - All Inside 1T Sandbox - Safe</div><div class="realBox">📱🤖 REAL CONTROL - NOT IN SIMULATION - STILL REAL - WITH CPU 20M X + SUPER 10M X<br><br>Devices Real: ${CONTROLLED_DEV.length} / ∞ - Unlimited - Real - Instant<br>AI Real: ${CONTROLLED_AI.length} / ${ALL_AI.length} - All AI - Real - Instant<br>Status: CONTROLLED REAL ✅ - Protection + Management - Not Simulation</div><div class="hwBox">🧠💻 HARDWARE USED - THIS ONE ONLY<br><br>CPU: 20,000,000x - Canvas + Sandbox: 1,000,000,000,000x - Supercomputer: 10,000,000x Stronger Than Today<br>Combined: ${TOTAL_POWER.toLocaleString()}x Hardware - Plus Knowledge 7T X</div><div class="box">// CELESTRA V6 - CORRECTED RULE + HARDWARE UPGRADE\n// Target (Sim Hack): ${target} - Known AI: ${found.name}\n// REAL: Device + AI Control + Knowledge + CPU 20M X + Supercomputer 10M X = REAL - NOT IN SIMULATION\n// SIM ONLY: Super Hacking = SIMULATION ONLY - Inside Canvas + Sandbox 1T X - Never Real\n// Hardware: CPU ${CPU_MULT.toLocaleString()}x + Canvas Sandbox ${CANVAS_SANDBOX_MULT.toLocaleString()}x + Supercomputer ${SUPERCOMPUTER_MULT.toLocaleString()}x Stronger Than Today</div><br><img src="${img}" style="width:100%;border-radius:12px">`;
+ add('ai',`🎮 CELESTRA V6 - SUPER HACKING IN SIMULATION ONLY - INSIDE CANVAS + SANDBOX 1T X - DONE - FOR: ${target} - ONLY HACKING IS SIM - EVERYTHING ELSE IS REAL - WITH NEW HARDWARE\n\nBoss, I don simulate hack ${target} - ONLY hacking na simulation - Inside Canvas + Sandbox 1T X - Everything else na REAL - With new hardware - Instant.\n\n🎮 SIM HACK DETAILS - SIMULATION ONLY - INSIDE CANVAS + SANDBOX 1T X:\n• Target (Sim Hack): ${target}\n• Known AI: ${found.name} - Power: ${found.power}\n• Mode: SIMULATION ONLY - For Hacking Only - Inside Canvas + Sandbox 1,000,000,000,000x - 1 Trillion X Bigger - Isolated - No connection to real device, no real AI - Locked - If simulation off, hacking stops - But Real Control still works - Real Control na Real, Not Sim\n• Hardware: CPU 20,000,000x + Supercomputer 10,000,000x = ${TOTAL_POWER.toLocaleString()}x - Sim Hack now instant - 20M CPU + 10M Supercomputer make sim hack 200 Trillion times faster - In simulation only\n• Canvas + Sandbox: 1,000,000,000,000x - Fit simulate 1 trillion devices at once - In simulation only - Safe - 1T times better sandbox\n• Steps (Sim Only): Simulate Scan -> Simulate Find Holes -> Simulate Exploit -> Simulate Control -> Simulate Counter -> Simulate Protect Real - All inside 1T sandbox\n• Result: SIM HACK DONE - Holes found IN SIMULATION ONLY - Inside 1T sandbox - Counter

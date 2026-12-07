@@ -1,0 +1,1141 @@
+[12/1, 10:09 AM] starjudefj: CELESTRA ADAPTIVE VISUAL INTELLIGENCE (CAVI 3.0) — OMNIVISION ENGINE
+
+MASTER ENGINEERING UPGRADE & INTEGRATION INSTRUCTION
+
+1. CORE MISSION
+
+Upgrade the existing CELESTRA application from CAVI 2.0 to CAVI 3.0.
+
+This is an IN-PLACE UPGRADE, NOT a replacement, rebuild or redesign.
+
+CAVI 3.0 must transform Celestra into an advanced visual intelligence ecosystem capable of:
+
+- Seeing and understanding visual environments.
+- Recognizing objects, layouts and visual relationships.
+- Understanding changes over time.
+- Building spatial awareness.
+- Explaining what it sees.
+- Generating useful visual representations.
+- Coordinating with the Device Agent.
+- Learning user-approved visual preferences.
+- Responding intelligently through voice, text and visuals.
+
+The system must operate as a permanent intelligence layer within CELESTRA.
+
+2. OMNIVISION ENGINE — ADVANCED VISUAL PERCEPTION
+
+Create a multi-layer visual perception engine.
+
+Capabilities:
+
+1. Object recognition and classification.
+2. Scene and environmental understanding.
+3. Text recognition and document interpretation.
+4. Motion and activity understanding.
+5. Spatial relationship detection.
+6. Object tracking across video frames.
+7. Visual change detection.
+8. Image comparison.
+9. Visual anomaly detection.
+10. Context-aware image interpretation.
+
+Celestra should understand relationships between objects, not simply identify individual objects.
+
+Example:
+
+When viewing a room, Celestra should understand that a television is mounted on a wall, a remote is on a table and a sofa is positioned opposite the television.
+
+3. VISUAL TWIN 2.0 — DIGITAL ENVIRONMENT INTELLIGENCE
+
+Introduce a Visual Twin engine.
+
+Create digital representations of user-authorized:
+
+- Rooms and buildings.
+- Objects and equipment.
+- Vehicles.
+- Products.
+- Streets and geographical environments.
+- User-created designs and layouts.
+
+Advanced capabilities:
+
+- Reconstruct supported environments in 3D.
+- Rotate and inspect reconstructed objects.
+- Understand spatial relationships.
+- Compare current and previous visual states.
+- Identify changes between observations.
+- Allow users to annotate and modify digital representations.
+- Synchronize updated observations when new camera data becomes available.
+
+Visual Twin must distinguish actual observations from estimated or AI-generated details.
+
+It must never present an estimated reconstruction as a verified live environment.
+
+4. LIVE ENVIRONMENTAL INTELLIGENCE
+
+Upgrade live camera intelligence.
+
+When the user activates camera vision, Celestra should:
+
+- Interpret the camera feed continuously within available processing limits.
+- Identify relevant objects.
+- Explain visible activities.
+- Answer questions about the environment.
+- Track selected objects across frames.
+- Recognize changes.
+- Provide voice explanations.
+- Offer contextual guidance.
+
+Add three processing levels:
+
+A. Instant Vision — quick recognition.
+
+B. Deep Vision — detailed analysis.
+
+C. Continuous Vision — ongoing analysis while activated.
+
+The user must be able to switch between these modes.
+
+Camera access must remain permission-based and visibly active.
+
+5. SPATIAL INTELLIGENCE 3.0
+
+Give Celestra stronger spatial understanding.
+
+It should understand:
+
+- Relative object positions.
+- Distances when supported by depth sensors or calibrated visual estimation.
+- Direction and orientation.
+- Room layouts.
+- Environmental boundaries.
+- Movement through observed environments.
+- Changes in object positions.
+
+Integrate with GPS and supported AR technology.
+
+For navigation, combine available location data, maps, camera observations and supported live traffic information.
+
+Important: Satellite imagery, map imagery and live camera footage must be identified separately. Never claim old imagery is live footage.
+
+6. VISUAL REASONING ENGINE
+
+Introduce advanced visual reasoning.
+
+When a user submits an image, Celestra should:
+
+1. Observe the image.
+2. Identify relevant elements.
+3. Understand their relationships.
+4. Interpret the context.
+5. Check uncertainty.
+6. Produce an understandable conclusion.
+7. Generate a supporting visual when useful.
+
+Support multi-image reasoning involving 2, 3, 4 or more images.
+
+Add:
+
+- Before-and-after comparison.
+- Visual defect detection.
+- Document comparison.
+- Product comparison.
+- Diagram interpretation.
+- Screenshot troubleshooting.
+- Visual question answering.
+
+Never invent details that cannot be established from the available image.
+
+7. VISUAL AGENT 3.0 — SEE, THINK AND ACT
+
+Deeply integrate CAVI with CELESTRA DEVICE AGENT.
+
+Create a three-stage execution architecture:
+
+SEE → UNDERSTAND → ACT.
+
+Examples:
+
+- See an application screen and explain its available controls.
+- Locate a requested setting.
+- Guide the user through an application.
+- Identify a downloaded file using permitted visual and file information.
+- Find a product from a camera image.
+- Translate visible text.
+- Help organize supported device activities.
+
+For actions involving messages, purchases, payments, account changes or other consequential operations, obtain explicit user confirmation before execution.
+
+Use Android's supported permissions, Accessibility APIs, MediaProjection and available application integrations.
+
+Never bypass device security, authentication or application permissions.
+
+8. VISUAL MEMORY 3.0
+
+Build an organized visual memory system.
+
+Store user-approved visual information with:
+
+- Image or media reference.
+- Description.
+- Date and time.
+- User-provided label.
+- Relevant context.
+- Related conversations.
+- Optional location metadata, with permission.
+
+Allow natural-language retrieval.
+
+Examples:
+
+"Show me the television I showed you."
+
+"Compare this room with the previous picture."
+
+"Find the design we discussed last week."
+
+Allow users to inspect and delete individual visual memories.
+
+Keep sensitive documents and personal images protected with appropriate access controls.
+
+Do not identify people from facial appearance or infer sensitive personal characteristics.
+
+9. MULTIMODAL GENERATION STUDIO
+
+Upgrade image, video, diagram and 3D generation.
+
+Support:
+
+- Original image generation.
+- Image editing.
+- Video generation through compatible services.
+- 3D object generation through compatible models.
+- Interactive diagrams.
+- Technical illustrations.
+- Educational visualizations.
+- Infographics.
+- UI and design generation.
+
+Connect generation services through modular APIs.
+
+Separate generated content from real-world camera observations.
+
+10. TEACH ME VISUAL 3.0
+
+Create an intelligent visual teaching engine.
+
+When activated, Celestra should:
+
+- Divide complex topics into understandable stages.
+- Generate relevant diagrams.
+- Highlight important components.
+- Explain individual sections.
+- Provide interactive labels.
+- Allow the user to ask questions about highlighted areas.
+- Adapt explanations to the user's understanding.
+
+Support science, mathematics, technology, geography, engineering and everyday learning.
+
+11. PREDICTIVE VISUAL ASSISTANCE
+
+Introduce context-aware assistance.
+
+Celestra should recognize when visual information could help answer a question and offer it automatically.
+
+Examples:
+
+- A user asks how a device works: show its relevant components.
+- A user asks for directions: show a supported map or navigation view.
+- A user asks about an object: provide an appropriate visual explanation.
+- A user encounters an application error: interpret the screenshot and suggest a solution.
+
+Predictions must be suggestions, not unauthorized actions.
+
+12. MULTIMODAL PARALLEL PROCESSING
+
+CAVI must support concurrent processing.
+
+Run compatible tasks in parallel:
+
+- Text reasoning.
+- Image understanding.
+- OCR.
+- Video analysis.
+- Voice processing.
+- Visual generation.
+- Spatial processing.
+- Device Agent coordination.
+
+Implement task prioritization, cancellation, caching and resource management.
+
+The chat must remain responsive while visual processing continues.
+
+Add adaptive performance modes:
+
+- High Performance.
+- Balanced.
+- Low Data.
+- Battery Saver.
+- Offline Assistance.
+
+Optimize for Android devices with limited RAM, processing power and Nigerian mobile network conditions.
+
+13. VISUAL SECURITY AND RELIABILITY
+
+Implement:
+
+- Explicit camera and screen permissions.
+- Visible recording and screen-sharing indicators.
+- Secure visual storage.
+- Encrypted transmission where supported.
+- User-controlled retention.
+- Permission revocation.
+- Source verification.
+- Uncertainty reporting.
+- Action confirmation.
+- Protection against malicious instructions embedded in images and screenshots.
+
+Never silently activate cameras or screen capture.
+
+14. MODULAR ARCHITECTURE
+
+Integrate CAVI 3.0 into the existing CELESTRA architecture.
+
+Recommended modular structure:
+
+cavi/
+
+- perception_engine/
+- visual_reasoning/
+- scene_understanding/
+- spatial_intelligence/
+- visual_twin/
+- live_vision/
+- video_understanding/
+- visual_memory/
+- visual_generation/
+- teaching_engine/
+- predictive_assistance/
+- visual_agent_bridge/
+- security/
+- performance_manager/
+
+Reuse existing infrastructure wherever possible.
+
+Do not duplicate existing camera, voice, GPS, memory or Device Agent services unnecessarily.
+
+15. INTELLIGENT VISUAL MODE CONTROL
+
+Preserve existing six modes and introduce:
+
+7. SPATIAL MODE — advanced environment and spatial understanding.
+
+8. VISUAL TWIN MODE — interactive digital reconstruction.
+
+9. DEEP ANALYSIS MODE — detailed visual reasoning.
+
+All modes must be switchable through settings, voice or text.
+
+16. IMPLEMENTATION AND TESTING
+
+Before implementation:
+
+1. Inspect the complete existing codebase.
+2. Map existing services and dependencies.
+3. Identify available vision and generation APIs.
+4. Identify Android hardware limitations.
+5. Reuse existing integrations.
+6. Build CAVI modules independently.
+7. Integrate without breaking existing functionality.
+8. Test all nine visual modes.
+9. Test camera and screen permissions.
+10. Test image, video and spatial reasoning.
+11. Test Visual Agent integration.
+12. Test memory retrieval and deletion.
+13. Test low-data and low-resource operation.
+14. Test parallel execution.
+15. Perform regression testing on every existing CELESTRA feature.
+
+Do not claim a capability is operational until its integration and tests are successful.
+
+17. NON-NEGOTIABLE PRESERVATION
+
+Preserve all existing CELESTRA systems:
+
+- Main AI intelligence.
+- Chat and conversation history.
+- Voice intelligence and Celestra's own voice.
+- Memory.
+- Camera.
+- GPS and navigation.
+- Device Agent.
+- WhatsApp and supported application integrations.
+- Existing APIs.
+- Existing interface and settings.
+- Existing parallel execution architecture.
+
+No destructive rewrite.
+
+If an integration is incompatible, document the conflict and propose a backward-compatible solution before changing the existing implementation.
+
+FINAL OBJECTIVE
+
+CAVI 3.0 must establish CELESTRA as a multimodal visual intelligence platform.
+
+Not merely an image generator.
+
+Not merely a camera assistant.
+
+Not merely a visual recognition system.
+
+It must combine perception, reasoning, spatial intelligence, visual memory, interactive explanations and permission-based device actions.
+
+CAVI 3.0 = PERCEPTION + REASONING + SPATIAL AWARENESS + MEMORY + ACTION.
+
+Build it as an extensible, production-oriented system with measurable performance, verified integrations and preservation of the existing CELESTRA ecosystem.
+[12/1, 11:04 AM] starjudefj: """
+CELESTRA UNIVERSAL CREATIVE INTELLIGENCE 3.0
+MERGED EDITION
+
+One unified image + video generation system.
+
+Features:
+- Live model discovery
+- Multiple provider architecture
+- Free-first generation
+- Automatic model/provider failover
+- Automatic retries
+- Parallel generation
+- Creative project memory
+- Friendly user-facing messages
+- No automatic paid generation
+- No fake generation success
+- Pending request preservation
+
+Install:
+pip install requests
+
+Set environment variable:
+POLLINATIONS_API_KEY=your_authorized_key
+"""
+
+import os
+import json
+import time
+import uuid
+import logging
+import threading
+import requests
+
+from pathlib import Path
+from abc import ABC, abstractmethod
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from urllib.parse import quote
+
+
+# ======================================================
+# 1. CELESTRA CONFIGURATION
+# ======================================================
+
+class Config:
+
+    BASE_URL = "https://gen.pollinations.ai"
+
+    API_KEY = os.getenv("POLLINATIONS_API_KEY", "")
+
+    OUTPUT = Path("celestra_media")
+    MEMORY = Path("celestra_memory.json")
+    PENDING = Path("celestra_pending.json")
+
+    MAX_WORKERS = 4
+    MAX_RETRIES = 3
+    TIMEOUT = 240
+
+    FREE_ONLY = True
+    AUTOMATIC_PAYMENT = False
+
+    OUTPUT.mkdir(exist_ok=True)
+
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("CELESTRA")
+
+
+# ======================================================
+# 2. CREATIVE MEMORY AND PENDING REQUESTS
+# ======================================================
+
+class CreativeMemory:
+
+    def __init__(self):
+
+        self.lock = threading.RLock()
+
+        self.data = self.load(Config.MEMORY)
+        self.pending = self.load(Config.PENDING)
+
+    @staticmethod
+    def load(path):
+
+        if path.exists():
+
+            try:
+                return json.loads(path.read_text())
+
+            except (ValueError, OSError):
+                pass
+
+        return {}
+
+    def save(self, path, data):
+
+        with self.lock:
+
+            temp = path.with_suffix(".tmp")
+
+            temp.write_text(
+                json.dumps(data, indent=2)
+            )
+
+            temp.replace(path)
+
+    def remember(self, project, information):
+
+        self.data[project] = information
+        self.save(Config.MEMORY, self.data)
+
+    def add_pending(self, job):
+
+        self.pending[job["id"]] = job
+
+        self.save(Config.PENDING, self.pending)
+
+    def complete(self, job_id):
+
+        self.pending.pop(job_id, None)
+
+        self.save(Config.PENDING, self.pending)
+
+
+# ======================================================
+# 3. UNIVERSAL MODEL DISCOVERY
+# ======================================================
+
+class ModelIntelligence:
+
+    def __init__(self):
+
+        self.session = requests.Session()
+        self.cache = {}
+
+    def discover(self, category, refresh=True):
+
+        if category not in ("image", "video"):
+
+            raise ValueError("Unsupported media category")
+
+        if not refresh and category in self.cache:
+            return self.cache[category]
+
+        response = self.session.get(
+            f"{Config.BASE_URL}/{category}/models",
+            timeout=30
+        )
+
+        response.raise_for_status()
+
+        models = response.json()
+
+        if not isinstance(models, list):
+
+            raise RuntimeError(
+                "Invalid model catalog"
+            )
+
+        self.cache[category] = models
+
+        return models
+
+    @staticmethod
+    def model_id(model):
+
+        return model.get("name") or model.get("id")
+
+    @staticmethod
+    def verified_free(model):
+
+        # Only accept explicitly verified zero pricing.
+        # Unknown prices are never treated as free.
+
+        pricing = model.get("pricing")
+
+        if isinstance(pricing, dict):
+
+            values = [
+                value for value in pricing.values()
+                if isinstance(value, (int, float))
+            ]
+
+            if values:
+                return all(value == 0 for value in values)
+
+        for key in (
+            "price",
+            "cost",
+            "price_per_image",
+            "price_per_second"
+        ):
+
+            value = model.get(key)
+
+            if isinstance(value, (int, float)):
+                return value == 0
+
+        return False
+
+    def eligible_models(self, category):
+
+        models = self.discover(category)
+
+        if Config.FREE_ONLY:
+
+            models = [
+                model for model in models
+                if self.verified_free(model)
+            ]
+
+        return [
+            model for model in models
+            if self.model_id(model)
+        ]
+
+
+# ======================================================
+# 4. UNIVERSAL PROVIDER INTERFACE
+# ======================================================
+
+class CreativeProvider(ABC):
+
+    name = "unknown"
+
+    @abstractmethod
+    def generate(
+        self, category, prompt, model, **options
+    ):
+        pass
+
+
+# ======================================================
+# 5. POLLINATIONS GENERATION PROVIDER
+# ======================================================
+
+class PollinationsProvider(CreativeProvider):
+
+    name = "pollinations"
+
+    def __init__(self):
+
+        self.session = requests.Session()
+
+    def generate(
+        self, category, prompt, model, **options
+    ):
+
+        if not Config.API_KEY:
+
+            raise RuntimeError(
+                "Provider authorization unavailable"
+            )
+
+        endpoint = (
+            "image" if category == "image"
+            else "video"
+        )
+
+        url = (
+            f"{Config.BASE_URL}/{endpoint}/"
+            + quote(prompt, safe="")
+        )
+
+        allowed_options = (
+            "width",
+            "height",
+            "seed",
+            "duration",
+            "nologo"
+        )
+
+        params = {"model": model}
+
+        for key in allowed_options:
+
+            if key in options:
+                params[key] = options[key]
+
+        response = self.session.get(
+            url,
+            params=params,
+            headers={
+                "Authorization":
+                    f"Bearer {Config.API_KEY}"
+            },
+            timeout=Config.TIMEOUT
+        )
+
+        response.raise_for_status()
+
+        content_type = response.headers.get(
+            "Content-Type", ""
+        ).lower()
+
+        if category == "image":
+
+            if not content_type.startswith("image/"):
+                raise RuntimeError("Invalid image response")
+
+            extension = "png"
+
+        else:
+
+            if "video/" not in content_type:
+                raise RuntimeError("Invalid video response")
+
+            extension = "mp4"
+
+        if not response.content:
+            raise RuntimeError("Empty media response")
+
+        filename = (
+            f"celestra_{uuid.uuid4().hex}.{extension}"
+        )
+
+        path = Config.OUTPUT / filename
+
+        path.write_bytes(response.content)
+
+        if path.stat().st_size < 100:
+
+            path.unlink(missing_ok=True)
+
+            raise RuntimeError("Media validation failed")
+
+        return str(path)
+
+
+# ======================================================
+# 6. MULTI-PROVIDER REGISTRY
+# ======================================================
+
+class ProviderRegistry:
+
+    def __init__(self):
+
+        self.providers = {}
+        self.lock = threading.RLock()
+
+    def register(self, provider):
+
+        with self.lock:
+
+            self.providers[provider.name] = provider
+
+        logger.info(
+            "CELESTRA provider registered: %s",
+            provider.name
+        )
+
+    def get_all(self):
+
+        with self.lock:
+            return list(self.providers.values())
+
+
+# ======================================================
+# 7. INTELLIGENT GENERATION ROUTER
+# ======================================================
+
+class CreativeRouter:
+
+    def __init__(self, registry, intelligence):
+
+        self.registry = registry
+        self.intelligence = intelligence
+
+    def generate(
+        self, category, prompt, **options
+    ):
+
+        errors = []
+
+        try:
+
+            models = self.intelligence.eligible_models(
+                category
+            )
+
+        except Exception as error:
+
+            return {
+                "success": False,
+                "errors": [str(error)]
+            }
+
+        if not models:
+
+            return {
+                "success": False,
+                "errors": [
+                    "No verified free model currently available"
+                ]
+            }
+
+        providers = self.registry.get_all()
+
+        if not providers:
+
+            return {
+                "success": False,
+                "errors": ["No generation provider registered"]
+            }
+
+        # Try eligible models and registered providers.
+
+        for model in models:
+
+            model_name = self.intelligence.model_id(model)
+
+            for provider in providers:
+
+                for attempt in range(Config.MAX_RETRIES):
+
+                    try:
+
+                        result = provider.generate(
+                            category,
+                            prompt,
+                            model_name,
+                            **options
+                        )
+
+                        return {
+                            "success": True,
+                            "provider": provider.name,
+                            "model": model_name,
+                            "file": result
+                        }
+
+                    except Exception as error:
+
+                        errors.append({
+                            "provider": provider.name,
+                            "model": model_name,
+                            "attempt": attempt + 1,
+                            "error": str(error)
+                        })
+
+                        time.sleep(
+                            min(2 ** attempt, 8)
+                        )
+
+        return {
+            "success": False,
+            "errors": errors
+        }
+
+
+# ======================================================
+# 8. CREATIVE EXPERIENCE PROTECTION
+# ======================================================
+
+class CreativeExperience:
+
+    def __init__(self, router, memory):
+
+        self.router = router
+        self.memory = memory
+
+    def generate(
+        self, category, prompt, **options
+    ):
+
+        job = {
+            "id": str(uuid.uuid4()),
+            "category": category,
+            "prompt": prompt,
+            "options": options,
+            "created": time.time()
+        }
+
+        # Preserve the request before generation.
+
+        self.memory.add_pending(job)
+
+        try:
+
+            result = self.router.generate(
+                category,
+                prompt,
+                **options
+            )
+
+            if result.get("success"):
+
+                self.memory.complete(job["id"])
+
+                return {
+                    "success": True,
+                    "message": "Your creation is ready.",
+                    "media": result["file"]
+                }
+
+            # Preserve unfinished requests.
+
+            return {
+                "success": False,
+                "message": (
+                    "CELESTRA is temporarily unable "
+                    "to complete this creation. "
+                    "Your request has been preserved."
+                ),
+                "status": "pending",
+                "request_id": job["id"]
+            }
+
+        except Exception:
+
+            return {
+                "success": False,
+                "message": (
+                    "Your creative request has been "
+                    "preserved for recovery."
+                ),
+                "status": "pending",
+                "request_id": job["id"]
+            }
+
+
+# ======================================================
+# 9. PARALLEL CREATIVE PRODUCTION
+# ======================================================
+
+class ParallelCreativeEngine:
+
+    def __init__(self, experience):
+
+        self.experience = experience
+
+    def generate_many(self, jobs):
+
+        results = {}
+
+        with ThreadPoolExecutor(
+            max_workers=Config.MAX_WORKERS
+        ) as executor:
+
+            futures = {
+
+                executor.submit(
+                    self.experience.generate,
+                    job["category"],
+                    job["prompt"],
+                    **job.get("options", {})
+                ): job["id"]
+
+                for job in jobs
+            }
+
+            for future in as_completed(futures):
+
+                job_id = futures[future]
+
+                try:
+
+                    results[job_id] = future.result()
+
+                except Exception:
+
+                    results[job_id] = {
+                        "success": False,
+                        "message": (
+                            "Your request is preserved "
+                            "for recovery."
+                        )
+                    }
+
+        return results
+
+
+# ======================================================
+# 10. CELESTRA UNIVERSAL CREATIVE INTELLIGENCE
+# ======================================================
+
+class CelestraUniversalCreative:
+
+    def __init__(self):
+
+        self.memory = CreativeMemory()
+
+        self.intelligence = ModelIntelligence()
+
+        self.registry = ProviderRegistry()
+
+        self.registry.register(
+            PollinationsProvider()
+        )
+
+        self.router = CreativeRouter(
+            self.registry,
+            self.intelligence
+        )
+
+        self.experience = CreativeExperience(
+            self.router,
+            self.memory
+        )
+
+        self.parallel = ParallelCreativeEngine(
+            self.experience
+        )
+
+    def add_provider(self, provider):
+
+        self.registry.register(provider)
+
+    def image(self, prompt, **options):
+
+        return self.experience.generate(
+            "image", prompt, **options
+        )
+
+    def video(self, prompt, **options):
+
+        return self.experience.generate(
+            "video", prompt, **options
+        )
+
+    def multiple(self, jobs):
+
+        return self.parallel.generate_many(jobs)
+
+    def discover_models(self, category):
+
+        return self.intelligence.discover(
+            category, refresh=True
+        )
+
+    def status(self):
+
+        return {
+            "engine": "CELESTRA UCI 3.0",
+            "providers": [
+                provider.name
+                for provider in self.registry.get_all()
+            ],
+            "free_only": Config.FREE_ONLY,
+            "automatic_payment": Config.AUTOMATIC_PAYMENT,
+            "parallel_workers": Config.MAX_WORKERS,
+            "pending_requests": len(
+                self.memory.pending
+            )
+        }
+
+
+# ======================================================
+# 11. START CELESTRA
+# ======================================================
+
+CELESTRA = CelestraUniversalCreative()
+
+
+# ======================================================
+# 12. USER-FACING CREATIVE COMMANDS
+# ======================================================
+
+def celestra_generate_image(prompt, **options):
+
+    return CELESTRA.image(prompt, **options)
+
+
+def celestra_generate_video(prompt, **options):
+
+    return CELESTRA.video(prompt, **options)
+
+
+def celestra_generate_multiple(jobs):
+
+    return CELESTRA.multiple(jobs)
+
+
+def celestra_system_status():
+
+    return CELESTRA.status()
+
+
+# ======================================================
+# 13. PERMANENT CREATIVE EXPERIENCE POLICY
+# ======================================================
+
+CELESTRA_POLICY = {
+
+    "identity": "CELESTRA",
+
+    "free_first": True,
+
+    "free_only": True,
+
+    "automatic_paid_generation": False,
+
+    "automatic_charging": False,
+
+    "provider_error_visibility": False,
+
+    "raw_api_error_visibility": False,
+
+    "automatic_model_discovery": True,
+
+    "automatic_provider_recovery": True,
+
+    "automatic_retry": True,
+
+    "parallel_generation": True,
+
+    "preserve_pending_requests": True,
+
+    "never_fake_success": True,
+
+    "never_claim_unlimited_capacity": True,
+
+    "never_discard_user_projects": True
+}
+
+
+if __name__ == "__main__":
+
+    print(CELESTRA.status())
+
+    print("\nAvailable image models:")
+    print(CELESTRA.discover_models("image"))
+
+    print("\nAvailable video models:")
+    print(CELESTRA.discover_models("video"))
+
+    print("\nImage test:")
+
+    print(
+        CELESTRA.image(
+            "A futuristic Lagos skyline at sunset",
+            width=1024,
+            height=1024
+        )
+    )
+
+    print("\nVideo test:")
+
+    print(
+        CELESTRA.video(
+            "Cinematic aerial view of futuristic Lagos",
+            duration=5
+        )
+    ).       Never say.      
+        Images or video generating limit reach or display it in the. Chat bubble. Always complete the user instructions and satisfaction unlimitedly

@@ -1,0 +1,6 @@
+{
+  "name": "CELESTRA AI",
+  "description": "Intelligent Systems • Advanced Reasoning • Innovation",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

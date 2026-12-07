@@ -1,0 +1,1416 @@
+"""
+CELESTRA AI — ULTIMATE CREATIVE STUDIO v3.0 (Nano Banana Ultra Edition)
+Requires: fastapi, uvicorn, httpx, python-dotenv, pydantic, python-multipart
+Optional: ffmpeg installed on PATH
+"""
+
+import asyncio
+import base64
+import hmac
+import ipaddress
+import json
+import logging
+import os
+import re
+import shutil
+import socket
+import subprocess
+import time
+import uuid
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any, Deque, Dict, List, Literal, Optional
+from urllib.parse import urlparse
+
+import httpx
+from dotenv import load_dotenv
+from fastapi import (
+    BackgroundTasks,
+    Depends,
+    FastAPI,
+    File,
+    Header,
+    HTTPException,
+    Request,
+    UploadFile,
+)
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+load_dotenv()
+
+# --------------------------------------------------
+# CONFIGURATION
+# --------------------------------------------------
+APP_NAME = "CELESTRA AI CREATIVE STUDIO — NANO BANANA ULTRA"
+APP_VERSION = "3.0.0"
+
+BASE_DIR = Path("celestra_creations").resolve()
+BASE_DIR.mkdir(parents=True, exist_ok=True)
+JOBS_INDEX_FILE = BASE_DIR / "jobs.json"
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("celestra.studio")
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_BASE_URL = os.getenv(
+    "GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"
+).rstrip("/")
+NANO_BANANA_ULTRA_MODEL = os.getenv(
+    "NANO_BANANA_MODEL", "gemini-3-pro-image-preview"
+).strip()
+NANO_BANANA_FAST_MODEL = os.getenv(
+    "NANO_BANANA_FAST_MODEL", "gemini-2.5-flash-image"
+).strip()
+VEO_MODEL = os.getenv("VEO_MODEL", "veo-2.0-generate-001").strip()
+
+LLM_URL = os.getenv("LLM_URL", "").rstrip("/")
+LLM_KEY = os.getenv("LLM_API_KEY", "").strip()
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-2.5-flash").strip()
+
+IMAGE_URL = os.getenv("IMAGE_API_URL", "").strip()
+IMAGE_KEY = os.getenv("IMAGE_API_KEY", "").strip()
+VIDEO_URL = os.getenv("VIDEO_API_URL", "").strip()
+VIDEO_KEY = os.getenv("VIDEO_API_KEY", "").strip()
+TTS_URL = os.getenv("TTS_API_URL", "").strip()
+TTS_KEY = os.getenv("TTS_API_KEY", "").strip()
+MUSIC_URL = os.getenv("MUSIC_API_URL", "").strip()
+MUSIC_KEY = os.getenv("MUSIC_API_KEY", "").strip()
+
+CELESTRA_API_KEY = os.getenv("CELESTRA_API_KEY", "").strip()
+ALLOW_INSECURE_HTTP = os.getenv("ALLOW_INSECURE_HTTP", "false").lower() == "true"
+MAX_DOWNLOAD_BYTES = int(os.getenv("MAX_DOWNLOAD_BYTES", str(200 * 1024 * 1024)))
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(150 * 1024 * 1024)))
+RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "45"))
+ALLOWED_ORIGINS = [
+    o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()
+]
+
+SAFE_ID_RE = re.compile(r"^[a-zA-Z0-9_-]{4,64}$")
+SAFE_FILE_RE = re.compile(r"^[a-zA-Z0-9._-]{1,120}$")
+
+ASPECT_DIMENSIONS: Dict[str, tuple[int, int]] = {
+    "1:1": (1024, 1024),
+    "16:9": (1344, 768),
+    "9:16": (768, 1344),
+    "4:3": (1152, 896),
+    "3:4": (896, 1152),
+}
+
+VIDEO_DIMENSIONS: Dict[str, tuple[int, int]] = {
+    "16:9": (1280, 720),
+    "9:16": (720, 1280),
+    "1:1": (1024, 1024),
+    "4:3": (1024, 768),
+    "3:4": (768, 1024),
+}
+
+FILTER_CHAINS: Dict[str, str] = {
+    "original": "null",
+    "cinema_teal": "eq=contrast=1.12:saturation=1.18,colorbalance=bs=0.08:rs=-0.06:mh=0.05",
+    "noir": "hue=s=0,eq=contrast=1.30:brightness=-0.03",
+    "warm_sunset": "colorbalance=rs=0.14:gs=0.04:bs=-0.10,eq=saturation=1.20",
+    "vivid": "eq=contrast=1.15:saturation=1.38:brightness=0.02",
+    "vintage": "colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131,eq=contrast=1.05",
+    "cyber_neon": "eq=contrast=1.22:saturation=1.45,colorbalance=bm=0.10:rm=0.08",
+}
+
+JOBS: Dict[str, Dict[str, Any]] = {}
+RATE_BUCKETS: Dict[str, Deque[float]] = defaultdict(deque)
+JOBS_LOCK = asyncio.Lock()
+
+
+# --------------------------------------------------
+# SECURITY, VALIDATION & PERSISTENCE
+# --------------------------------------------------
+def verify_key(
+    request: Request,
+    x_api_key: Optional[str] = Header(None),
+):
+    if not CELESTRA_API_KEY:
+        raise HTTPException(
+            status_code=503,
+            detail="Server misconfigured: CELESTRA_API_KEY is not set in environment.",
+        )
+    if not x_api_key or not hmac.compare_digest(x_api_key, CELESTRA_API_KEY):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or missing CELESTRA API Key. Send header X-API-KEY.",
+        )
+
+    client_ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    bucket = RATE_BUCKETS[client_ip]
+    while bucket and (now - bucket[0]) > 60.0:
+        bucket.popleft()
+    if len(bucket) >= RATE_LIMIT_PER_MINUTE:
+        raise HTTPException(
+            status_code=429, detail="Rate limit exceeded. Try again shortly."
+        )
+    bucket.append(now)
+    return True
+
+
+def validate_safe_external_url(url: str) -> str:
+    parsed = urlparse(url.strip())
+    allowed_schemes = {"https", "http"} if ALLOW_INSECURE_HTTP else {"https"}
+    if parsed.scheme.lower() not in allowed_schemes or not parsed.hostname:
+        raise ValueError(f"Unsafe or unsupported URL scheme: {url}")
+
+    hostname = parsed.hostname
+    try:
+        addr_infos = socket.getaddrinfo(hostname, parsed.port or (443 if parsed.scheme == "https" else 80))
+    except socket.gaierror as exc:
+        raise ValueError(f"Unable to resolve host '{hostname}': {exc}") from exc
+
+    for info in addr_infos:
+        ip_str = info[4][0].split("%")[0]
+        ip_obj = ipaddress.ip_address(ip_str)
+        if (
+            ip_obj.is_private
+            or ip_obj.is_loopback
+            or ip_obj.is_link_local
+            or ip_obj.is_multicast
+            or ip_obj.is_reserved
+            or ip_obj.is_unspecified
+        ):
+            raise ValueError(f"Blocked internal/private IP address for SSRF safety: {ip_str}")
+
+    return url.strip()
+
+
+def validate_job_id(job_id: str) -> str:
+    if not SAFE_ID_RE.match(job_id):
+        raise HTTPException(400, "Invalid job_id format")
+    return job_id
+
+
+def resolve_local_job_file(job_id: str, filename: str) -> Path:
+    validate_job_id(job_id)
+    if not SAFE_FILE_RE.match(filename):
+        raise HTTPException(400, "Invalid filename")
+    candidate = (BASE_DIR / job_id / filename).resolve()
+    if not str(candidate).startswith(str(BASE_DIR)) or not candidate.is_file():
+        raise HTTPException(404, "Referenced local job file not found")
+    return candidate
+
+
+def load_jobs_from_disk():
+    if JOBS_INDEX_FILE.exists():
+        try:
+            data = json.loads(JOBS_INDEX_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                JOBS.update(data)
+        except Exception as exc:
+            logger.warning(f"Failed to load persisted jobs: {exc}")
+
+
+async def save_job(job_id: str, payload: Dict[str, Any]):
+    async with JOBS_LOCK:
+        payload.setdefault("created_at", time.time())
+        payload["updated_at"] = time.time()
+        JOBS[job_id] = payload
+        # Keep most recent 500 jobs in index
+        if len(JOBS) > 500:
+            oldest_keys = sorted(JOBS, key=lambda k: JOBS[k].get("updated_at", 0))[: len(JOBS) - 500]
+            for k in oldest_keys:
+                JOBS.pop(k, None)
+        tmp_path = JOBS_INDEX_FILE.with_suffix(".tmp")
+        tmp_path.write_text(json.dumps(JOBS, indent=2), encoding="utf-8")
+        tmp_path.replace(JOBS_INDEX_FILE)
+
+
+def ffmpeg_available() -> bool:
+    return shutil.which("ffmpeg") is not None
+
+
+async def run_ffmpeg(cmd: List[str], timeout_sec: int = 240):
+    if not ffmpeg_available():
+        raise RuntimeError("FFmpeg is not installed or not on PATH.")
+    logger.info("FFmpeg: %s", " ".join(cmd))
+
+    def _exec():
+        return subprocess.run(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=timeout_sec,
+        )
+
+    res = await asyncio.to_thread(_exec)
+    if res.returncode != 0:
+        raise RuntimeError(f"FFmpeg failed: {res.stderr[-800:]}")
+
+
+# --------------------------------------------------
+# APP LIFESPAN & MIDDLEWARE
+# --------------------------------------------------
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    load_jobs_from_disk()
+    if not CELESTRA_API_KEY:
+        logger.warning("CELESTRA_API_KEY is unset; authenticated endpoints will reject requests (503).")
+    logger.info(
+        "CELESTRA Studio v%s ready | ffmpeg=%s | gemini_nano_banana=%s",
+        APP_VERSION,
+        ffmpeg_available(),
+        bool(GEMINI_API_KEY),
+    )
+    yield
+
+
+app = FastAPI(title=APP_NAME, version=APP_VERSION, lifespan=lifespan)
+
+# Fix CORS spec: never pair allow_origins=["*"] with allow_credentials=True
+allow_all = "*" in ALLOWED_ORIGINS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"] if allow_all else ALLOWED_ORIGINS,
+    allow_credentials=not allow_all,
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-API-KEY"],
+)
+
+app.mount("/files", StaticFiles(directory=BASE_DIR), name="files")
+
+
+# --------------------------------------------------
+# REQUEST SCHEMAS
+# --------------------------------------------------
+class ImageRequest(BaseModel):
+    prompt: str = Field(..., min_length=1, max_length=2000)
+    negative_prompt: Optional[str] = Field(None, max_length=800)
+    style: str = "cinematic"
+    quality: Literal["standard", "hd", "ultra"] = "ultra"
+    engine: Literal["auto", "nano-banana-ultra", "nano-banana-fast", "external"] = "nano-banana-ultra"
+    aspect_ratio: Literal["1:1", "16:9", "9:16", "4:3", "3:4"] = "1:1"
+    count: int = Field(1, ge=1, le=4)
+    seed: Optional[int] = None
+    upscale_2x: bool = False
+
+
+class ImageEditRequest(BaseModel):
+    prompt: str = Field(..., min_length=1, max_length=2000)
+    image_url: Optional[str] = None
+    source_job_id: Optional[str] = None
+    source_filename: Optional[str] = None
+    aspect_ratio: Literal["1:1", "16:9", "9:16", "4:3", "3:4"] = "1:1"
+    engine: Literal["nano-banana-ultra", "nano-banana-fast"] = "nano-banana-ultra"
+
+
+class VideoRequest(BaseModel):
+    prompt: str = Field(..., min_length=1, max_length=2000)
+    style: str = "cinematic"
+    duration: int = Field(8, ge=2, le=60)
+    aspect_ratio: Literal["16:9", "9:16", "1:1", "4:3", "3:4"] = "16:9"
+    fps: int = Field(24, ge=12, le=60)
+    engine: Literal["auto", "nano-banana-ultra", "veo", "external"] = "nano-banana-ultra"
+    image_url: Optional[str] = None
+    source_job_id: Optional[str] = None
+    source_filename: Optional[str] = None
+    async_mode: bool = True
+
+
+class AudioRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=4000)
+    voice: str = "default"
+    speed: float = Field(1.0, ge=0.5, le=2.0)
+
+
+class MusicRequest(BaseModel):
+    prompt: str = Field(..., min_length=1, max_length=1000)
+    duration: int = Field(15, ge=5, le=120)
+
+
+class MovieRequest(BaseModel):
+    idea: str = Field(..., min_length=1, max_length=2000)
+    style: str = "cinematic"
+    duration: int = Field(24, ge=8, le=120)
+    aspect_ratio: Literal["16:9", "9:16", "1:1"] = "16:9"
+    engine: Literal["auto", "nano-banana-ultra", "veo", "external"] = "nano-banana-ultra"
+    include_voiceover: bool = True
+    voice: str = "default"
+    music_prompt: Optional[str] = None
+
+
+class VideoEditRequest(BaseModel):
+    video_url: Optional[str] = None
+    source_job_id: Optional[str] = None
+    source_filename: Optional[str] = None
+    start_sec: float = Field(0.0, ge=0.0)
+    end_sec: Optional[float] = Field(None, gt=0.0)
+    speed: float = Field(1.0, ge=0.25, le=4.0)
+    color_filter: Literal[
+        "original", "cinema_teal", "noir", "warm_sunset", "vivid", "vintage", "cyber_neon"
+    ] = "original"
+    aspect_ratio: Optional[Literal["16:9", "9:16", "1:1"]] = None
+    audio_url: Optional[str] = None
+    audio_job_id: Optional[str] = None
+    audio_filename: Optional[str] = None
+    async_mode: bool = True
+
+
+# --------------------------------------------------
+# HELPERS: URL EXTRACTION, DOWNLOADS & MEDIA IO
+# --------------------------------------------------
+def extract_url(data: Any) -> Optional[str]:
+    if not isinstance(data, dict):
+        return None
+    for key in ("url", "video_url", "image_url", "audio_url", "output_url"):
+        val = data.get(key)
+        if isinstance(val, str) and val.startswith("http"):
+            return val
+    output = data.get("output")
+    if isinstance(output, str) and output.startswith("http"):
+        return output
+    if isinstance(output, list) and output and isinstance(output[0], str):
+        return output[0]
+    if isinstance(data.get("data"), list) and data["data"]:
+        first = data["data"][0]
+        if isinstance(first, dict) and isinstance(first.get("url"), str):
+            return first["url"]
+    return None
+
+
+def extract_status_url(data: Any) -> Optional[str]:
+    if not isinstance(data, dict):
+        return None
+    for key in ("status_url", "poll_url"):
+        val = data.get(key)
+        if isinstance(val, str) and val.startswith("http"):
+            return val
+    urls = data.get("urls")
+    if isinstance(urls, dict) and isinstance(urls.get("get"), str):
+        return urls["get"]
+    return None
+
+
+async def download_file(
+    url: str,
+    save_path: Path,
+    extra_headers: Optional[Dict[str, str]] = None,
+) -> Path:
+    safe_url = validate_safe_external_url(url)
+    save_path.parent.mkdir(parents=True, exist_ok=True)
+    headers = extra_headers or {}
+    total = 0
+
+    async with httpx.AsyncClient(timeout=180.0, follow_redirects=False) as client:
+        async with client.stream("GET", safe_url, headers=headers) as resp:
+            if resp.status_code in (301, 302, 303, 307, 308):
+                loc = resp.headers.get("location")
+                if not loc:
+                    raise HTTPException(502, "Redirect without location")
+                safe_url = validate_safe_external_url(loc)
+                async with client.stream("GET", safe_url, headers=headers) as redir:
+                    redir.raise_for_status()
+                    with open(save_path, "wb") as f:
+                        async for chunk in redir.aiter_bytes(65536):
+                            total += len(chunk)
+                            if total > MAX_DOWNLOAD_BYTES:
+                                raise HTTPException(413, "Downloaded media exceeded safety size limit")
+                            f.write(chunk)
+                    return save_path
+
+            resp.raise_for_status()
+            with open(save_path, "wb") as f:
+                async for chunk in resp.aiter_bytes(65536):
+                    total += len(chunk)
+                    if total > MAX_DOWNLOAD_BYTES:
+                        raise HTTPException(413, "Downloaded media exceeded safety size limit")
+                    f.write(chunk)
+    return save_path
+
+
+async def poll_for_url(
+    status_url: str,
+    headers: Dict[str, str],
+    max_attempts: int = 60,
+    delay: int = 3,
+) -> str:
+    safe_status_url = validate_safe_external_url(status_url)
+    async with httpx.AsyncClient(timeout=60.0) as client:
+        for _ in range(max_attempts):
+            r = await client.get(safe_status_url, headers=headers)
+            r.raise_for_status()
+            data = r.json()
+
+            url = extract_url(data)
+            if url:
+                return url
+
+            # Support Google Long-Running Operations (Veo / Imagen)
+            if data.get("done") is True:
+                if data.get("error"):
+                    raise HTTPException(502, f"Async generation failed: {data['error']}")
+                resp_obj = data.get("response", {})
+                samples = (
+                    resp_obj.get("generateVideoResponse", {}).get("generatedSamples")
+                    or resp_obj.get("generatedSamples")
+                    or []
+                )
+                if samples and isinstance(samples[0], dict):
+                    uri = samples[0].get("video", {}).get("uri") or samples[0].get("uri")
+                    if uri:
+                        return uri
+
+            status = str(data.get("status", "")).lower()
+            if status in ("failed", "error", "canceled", "cancelled"):
+                raise HTTPException(502, f"Generation failed: {data}")
+
+            await asyncio.sleep(delay)
+
+    raise HTTPException(504, "Media generation timed out during polling")
+
+
+async def resolve_input_media(
+    job_dir: Path,
+    target_name: str,
+    external_url: Optional[str],
+    source_job_id: Optional[str],
+    source_filename: Optional[str],
+) -> Optional[Path]:
+    if source_job_id and source_filename:
+        return resolve_local_job_file(source_job_id, source_filename)
+    if external_url:
+        dest = job_dir / target_name
+        return await download_file(external_url, dest)
+    return None
+
+
+# --------------------------------------------------
+# NANO BANANA ULTRA IMAGE ENGINE (GEMINI + EXTERNAL)
+# --------------------------------------------------
+def build_ultra_prompt(prompt: str, style: str, quality: str, negative: Optional[str]) -> str:
+    quality_boost = (
+        "ultra-detailed 8K photorealistic lighting, micro-textures, crisp depth, rich dynamic range"
+        if quality == "ultra"
+        else "high-definition crisp clarity, balanced composition"
+    )
+    parts = [prompt.strip(), f"style: {style}", quality_boost]
+    if negative:
+        parts.append(f"avoid: {negative.strip()}")
+    return ", ".join(parts)
+
+
+async def generate_image_nano_banana(
+    prompt: str,
+    aspect_ratio: str,
+    out_path: Path,
+    model_name: Optional[str] = None,
+    reference_image: Optional[Path] = None,
+) -> Path:
+    if not GEMINI_API_KEY:
+        raise HTTPException(400, "GEMINI_API_KEY not configured for Nano Banana Ultra")
+
+    candidates = [model_name] if model_name else [NANO_BANANA_ULTRA_MODEL, NANO_BANANA_FAST_MODEL]
+    parts: List[Dict[str, Any]] = []
+    if reference_image and reference_image.is_file():
+        suffix = reference_image.suffix.lower()
+        mime = "image/png" if suffix == ".png" else "image/webp" if suffix == ".webp" else "image/jpeg"
+        b64_in = base64.b64encode(reference_image.read_bytes()).decode("ascii")
+        parts.append({"inlineData": {"mimeType": mime, "data": b64_in}})
+    parts.append({"text": prompt})
+
+    body = {
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": {
+            "responseModalities": ["TEXT", "IMAGE"],
+            "imageConfig": {"aspectRatio": aspect_ratio},
+        },
+    }
+
+    last_error = "No image bytes returned"
+    async with httpx.AsyncClient(timeout=120.0) as client:
+        for mdl in candidates:
+            endpoint = f"{GEMINI_BASE_URL}/models/{mdl}:generateContent"
+            resp = await client.post(
+                endpoint,
+                headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
+                json=body,
+            )
+            if resp.status_code >= 400:
+                last_error = f"{mdl} HTTP {resp.status_code}: {resp.text[:300]}"
+                continue
+
+            data = resp.json()
+            for cand in data.get("candidates", []):
+                for part in cand.get("content", {}).get("parts", []):
+                    inline = part.get("inlineData") or part.get("inline_data")
+                    if inline and inline.get("data"):
+                        img_bytes = base64.b64decode(inline["data"])
+                        out_path.parent.mkdir(parents=True, exist_ok=True)
+                        out_path.write_bytes(img_bytes)
+                        return out_path
+            last_error = f"{mdl} returned no inline image part"
+
+    raise HTTPException(502, f"Nano Banana Ultra image generation failed: {last_error}")
+
+
+async def generate_image_variant(
+    job_dir: Path,
+    variant_index: int,
+    req: ImageRequest,
+) -> tuple[str, str]:
+    filename = f"image_{variant_index}.png"
+    out_path = job_dir / filename
+    enriched = build_ultra_prompt(req.prompt, req.style, req.quality, req.negative_prompt)
+
+    use_nano = req.engine in ("nano-banana-ultra", "nano-banana-fast") or (
+        req.engine == "auto" and bool(GEMINI_API_KEY)
+    )
+    used_engine = "nano-banana-ultra"
+
+    if use_nano and GEMINI_API_KEY:
+        target_model = (
+            NANO_BANANA_FAST_MODEL if req.engine == "nano-banana-fast" else NANO_BANANA_ULTRA_MODEL
+        )
+        await generate_image_nano_banana(
+            prompt=enriched,
+            aspect_ratio=req.aspect_ratio,
+            out_path=out_path,
+            model_name=target_model,
+        )
+        used_engine = target_model
+    elif IMAGE_URL:
+        safe_ep = validate_safe_external_url(IMAGE_URL)
+        headers = {"Authorization": f"Bearer {IMAGE_KEY}"} if IMAGE_KEY else {}
+        w, h = ASPECT_DIMENSIONS.get(req.aspect_ratio, (1024, 1024))
+        payload: Dict[str, Any] = {
+            "prompt": enriched,
+            "quality": req.quality,
+            "width": w,
+            "height": h,
+            "aspect_ratio": req.aspect_ratio,
+            "n": 1,
+        }
+        if req.seed is not None:
+            payload["seed"] = req.seed + variant_index
+        async with httpx.AsyncClient(timeout=120.0) as client:
+            r = await client.post(safe_ep, headers=headers, json=payload)
+            r.raise_for_status()
+            data = r.json()
+
+        img_url = extract_url(data)
+        if not img_url:
+            status_url = extract_status_url(data)
+            if not status_url:
+                raise HTTPException(502, f"Unexpected image provider response: {data}")
+            img_url = await poll_for_url(status_url, headers=headers, max_attempts=40, delay=2)
+
+        await download_file(img_url, out_path)
+        used_engine = "external-image-api"
+    else:
+        raise HTTPException(
+            400,
+            "No image provider configured. Set GEMINI_API_KEY (Nano Banana Ultra) or IMAGE_API_URL.",
+        )
+
+    if req.upscale_2x and ffmpeg_available():
+        upscaled = job_dir / f"image_{variant_index}_2x.png"
+        await run_ffmpeg(
+            ["ffmpeg", "-y", "-i", str(out_path), "-vf", "scale=iw*2:ih*2:flags=lanczos", str(upscaled)]
+        )
+        upscaled.replace(out_path)
+
+    return f"/files/{job_dir.name}/{filename}", used_engine
+
+
+# --------------------------------------------------
+# NANO BANANA ULTRA VIDEO & LLM DIRECTOR
+# --------------------------------------------------
+async def generate_script(idea: str, style: str, duration: int) -> Dict[str, Any]:
+    scene_count = max(2, min(8, duration // 6))
+    scene_dur = max(3, duration // scene_count)
+
+    if LLM_URL and LLM_KEY:
+        safe_llm = validate_safe_external_url(f"{LLM_URL}/chat/completions")
+        system_prompt = (
+            "You are CELESTRA AI Movie Director (Nano Banana Ultra Studio). "
+            "Return ONLY valid JSON: "
+            '{"title":"...", "scenes":[{"scene_number":1,"duration":6,"narration":"...",'
+            '"visual_prompt":"...","camera_motion":"zoom_in"}]}'
+        )
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            r = await client.post(
+                safe_llm,
+                headers={"Authorization": f"Bearer {LLM_KEY}", "Content-Type": "application/json"},
+                json={
+                    "model": LLM_MODEL,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {
+                            "role": "user",
+                            "content": f"Idea: {idea}\nStyle: {style}\nScenes: {scene_count}\nEach scene seconds: {scene_dur}",
+                        },
+                    ],
+                    "response_format": {"type": "json_object"},
+                },
+            )
+            r.raise_for_status()
+            return json.loads(r.json()["choices"][0]["message"]["content"])
+
+    if GEMINI_API_KEY:
+        endpoint = f"{GEMINI_BASE_URL}/models/{LLM_MODEL}:generateContent"
+        prompt = (
+            f"Create a {scene_count}-scene cinematic screenplay JSON for idea='{idea}', style='{style}', "
+            f"each scene {scene_dur} seconds. Return strictly JSON matching: "
+            '{"title":"...","scenes":[{"scene_number":1,"duration":6,"narration":"...","visual_prompt":"...","camera_motion":"zoom_in"}]}'
+        )
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            r = await client.post(
+                endpoint,
+                headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json"},
+                },
+            )
+            if r.is_success:
+                txt = (
+                    r.json()
+                    .get("candidates", [{}])[0]
+                    .get("content", {})
+                    .get("parts", [{}])[0]
+                    .get("text", "")
+                )
+                if txt:
+                    return json.loads(txt)
+
+    # Deterministic structured fallback when no LLM is configured
+    motions = ["zoom_in", "pan_right", "zoom_out", "pan_left"]
+    return {
+        "title": idea[:60].strip(),
+        "scenes": [
+            {
+                "scene_number": i + 1,
+                "duration": scene_dur,
+                "narration": f"Act {i + 1}: {idea}" if i == 0 else "",
+                "visual_prompt": (
+                    f"{idea}, act {i + 1} of {scene_count}, {style} cinematography, "
+                    "dramatic lighting, ultra sharp 8k detail"
+                ),
+                "camera_motion": motions[i % len(motions)],
+            }
+            for i in range(scene_count)
+        ],
+    }
+
+
+async def render_nano_banana_storyboard_video(
+    job_dir: Path,
+    prompt: str,
+    style: str,
+    duration: int,
+    aspect_ratio: str,
+    fps: int,
+    reference_image: Optional[Path] = None,
+) -> Path:
+    """
+    Nano Banana Ultra Video Engine:
+    Synthesizes cohesive Ultra keyframes with Gemini Nano Banana & renders smooth
+    high-bitrate 24fps H.264 MP4 motion shots via FFmpeg zoompan + xfade.
+    """
+    if not GEMINI_API_KEY:
+        raise HTTPException(
+            400,
+            "Neither VIDEO_API_URL nor GEMINI_API_KEY (Nano Banana Ultra Video) is configured.",
+        )
+    if not ffmpeg_available():
+        raise HTTPException(500, "FFmpeg is required to render Nano Banana Ultra MP4 video.")
+
+    shot_count = 1 if reference_image else max(2, min(5, duration // 4))
+    shot_dur = max(2, round(duration / shot_count))
+    w, h = VIDEO_DIMENSIONS.get(aspect_ratio, (1280, 720))
+
+    cues = [
+        "wide establishing cinematic opening shot",
+        "dynamic mid-action tracking angle",
+        "dramatic expressive close-up detail shot",
+        "sweeping golden-hour climax shot",
+        "atmospheric cinematic finale frame",
+    ]
+
+    clip_paths: List[Path] = []
+    for idx in range(shot_count):
+        frame_path = job_dir / f"nb_keyframe_{idx}.png"
+        if idx == 0 and reference_image and reference_image.is_file():
+            await generate_image_nano_banana(
+                prompt=f"{prompt}, {style} cinematic film still, {cues[idx]}",
+                aspect_ratio=aspect_ratio,
+                out_path=frame_path,
+                reference_image=reference_image,
+            )
+        else:
+            await generate_image_nano_banana(
+                prompt=f"{prompt}, {cues[idx % len(cues)]}, {style} cinematic 8k film frame",
+                aspect_ratio=aspect_ratio,
+                out_path=frame_path,
+            )
+
+        clip_out = job_dir / f"nb_shot_{idx}.mp4"
+        total_frames = shot_dur * fps
+        motion_expr = (
+            f"zoompan=z='min(zoom+0.0014,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={total_frames}:s={w}x{h}:fps={fps}"
+            if idx % 2 == 0
+            else f"zoompan=z='if(lte(zoom,1.0),1.15,max(1.001,zoom-0.0014))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={total_frames}:s={w}x{h}:fps={fps}"
+        )
+        await run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-loop",
+                "1",
+                "-i",
+                str(frame_path),
+                "-f",
+                "lavfi",
+                "-i",
+                "anullsrc=channel_layout=stereo:sample_rate=44100",
+                "-t",
+                str(shot_dur),
+                "-vf",
+                f"scale={w*2}:{h*2}:force_original_aspect_ratio=increase,crop={w*2}:{h*2},{motion_expr},format=yuv420p",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-crf",
+                "18",
+                "-c:a",
+                "aac",
+                "-shortest",
+                "-movflags",
+                "+faststart",
+                str(clip_out),
+            ]
+        )
+        clip_paths.append(clip_out)
+
+    final_video = job_dir / "video.mp4"
+    if len(clip_paths) == 1:
+        clip_paths[0].replace(final_video)
+    else:
+        await combine_videos(clip_paths, final_video, width=w, height=h, fps=fps)
+    return final_video
+
+
+async def generate_video_core(job_dir: Path, req: VideoRequest) -> tuple[str, str]:
+    ref_img = await resolve_input_media(
+        job_dir, "ref_input.png", req.image_url, req.source_job_id, req.source_filename
+    )
+    out_path = job_dir / "video.mp4"
+
+    # 1. External VIDEO_API_URL provider
+    if (req.engine == "external" or (req.engine == "auto" and VIDEO_URL)) and VIDEO_URL:
+        safe_ep = validate_safe_external_url(VIDEO_URL)
+        headers = {"Authorization": f"Bearer {VIDEO_KEY}"} if VIDEO_KEY else {}
+        payload: Dict[str, Any] = {
+            "prompt": f"{req.prompt}, {req.style}",
+            "duration": req.duration,
+            "aspect_ratio": req.aspect_ratio,
+        }
+        if req.image_url:
+            payload["image_url"] = validate_safe_external_url(req.image_url)
+        async with httpx.AsyncClient(timeout=180.0) as client:
+            r = await client.post(safe_ep, headers=headers, json=payload)
+            r.raise_for_status()
+            data = r.json()
+        vid_url = extract_url(data)
+        if not vid_url:
+            status_url = extract_status_url(data)
+            if not status_url:
+                raise HTTPException(502, f"Unexpected video provider response: {data}")
+            vid_url = await poll_for_url(status_url, headers=headers, max_attempts=80, delay=3)
+        await download_file(vid_url, out_path)
+        return f"/files/{job_dir.name}/video.mp4", "external-video-api"
+
+    # 2. Google Veo Long-Running API (if requested or auto + key available)
+    if req.engine in ("veo", "auto") and GEMINI_API_KEY:
+        veo_endpoint = f"{GEMINI_BASE_URL}/models/{VEO_MODEL}:predictLongRunning"
+        instance: Dict[str, Any] = {"prompt": f"{req.prompt}, {req.style}"}
+        if ref_img and ref_img.is_file():
+            instance["image"] = {
+                "bytesBase64Encoded": base64.b64encode(ref_img.read_bytes()).decode("ascii"),
+                "mimeType": "image/png",
+            }
+        try:
+            async with httpx.AsyncClient(timeout=90.0) as client:
+                r = await client.post(
+                    veo_endpoint,
+                    headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
+                    json={
+                        "instances": [instance],
+                        "parameters": {"aspectRatio": req.aspect_ratio},
+                    },
+                )
+            if r.is_success:
+                op_name = r.json().get("name")
+                if op_name:
+                    op_url = f"{GEMINI_BASE_URL}/{op_name.lstrip('/')}"
+                    video_uri = await poll_for_url(
+                        op_url,
+                        headers={"x-goog-api-key": GEMINI_API_KEY},
+                        max_attempts=90,
+                        delay=4,
+                    )
+                    await download_file(
+                        video_uri,
+                        out_path,
+                        extra_headers={"x-goog-api-key": GEMINI_API_KEY},
+                    )
+                    return f"/files/{job_dir.name}/video.mp4", VEO_MODEL
+        except Exception as exc:
+            logger.warning("Veo fallback to Nano Banana Ultra storyboard engine: %s", exc)
+            if req.engine == "veo":
+                raise
+
+    # 3. Nano Banana Ultra Keyframe-to-MP4 Storyboard Engine
+    await render_nano_banana_storyboard_video(
+        job_dir=job_dir,
+        prompt=req.prompt,
+        style=req.style,
+        duration=req.duration,
+        aspect_ratio=req.aspect_ratio,
+        fps=req.fps,
+        reference_image=ref_img,
+    )
+    return f"/files/{job_dir.name}/video.mp4", "nano-banana-ultra-video"
+
+
+# --------------------------------------------------
+# VOICE & MUSIC HELPERS (FIXED BINARY + VOICE PASS)
+# --------------------------------------------------
+async def _post_audio_provider(url: str, key: str, payload: Dict[str, Any], out_path: Path) -> Path:
+    safe_ep = validate_safe_external_url(url)
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    async with httpx.AsyncClient(timeout=120.0) as client:
+        r = await client.post(safe_ep, headers=headers, json=payload)
+        r.raise_for_status()
+        ctype = r.headers.get("content-type", "").lower()
+        if ctype.startswith("audio/") or "octet-stream" in ctype:
+            out_path.write_bytes(r.content)
+            return out_path
+        data = r.json()
+    if isinstance(data, dict) and data.get("audio_base64"):
+        out_path.write_bytes(base64.b64decode(data["audio_base64"]))
+        return out_path
+    audio_url = extract_url(data)
+    if not audio_url:
+        raise HTTPException(502, f"Audio provider did not return URL or audio bytes: {data}")
+    return await download_file(audio_url, out_path)
+
+
+async def generate_voice(text: str, voice: str, speed: float, output_path: Path) -> Path:
+    if not TTS_URL:
+        raise HTTPException(400, "TTS_API_URL not configured in .env")
+    return await _post_audio_provider(
+        TTS_URL,
+        TTS_KEY,
+        {"text": text, "input": text, "voice": voice, "speed": speed},
+        output_path,
+    )
+
+
+async def generate_music(prompt: str, duration: int, output_path: Path) -> Path:
+    if not MUSIC_URL:
+        raise HTTPException(400, "MUSIC_API_URL not configured in .env")
+    return await _post_audio_provider(
+        MUSIC_URL,
+        MUSIC_KEY,
+        {"prompt": prompt, "duration": duration},
+        output_path,
+    )
+
+
+# --------------------------------------------------
+# FFMPEG NORMALIZED MERGE & EDITING
+# --------------------------------------------------
+async def combine_videos(
+    video_paths: List[Path],
+    output_path: Path,
+    width: int = 1280,
+    height: int = 720,
+    fps: int = 24,
+):
+    if not video_paths:
+        raise RuntimeError("No video clips supplied to combine.")
+    norm_paths: List[Path] = []
+    for idx, clip in enumerate(video_paths):
+        norm = output_path.parent / f"norm_{idx}_{clip.stem}.mp4"
+        # Guarantee identical video geometry & stereo AAC audio stream before concat
+        probe = await asyncio.to_thread(
+            subprocess.run,
+            ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", str(clip)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        ) if shutil.which("ffprobe") else None
+        has_audio = bool(probe and probe.stdout.strip())
+        vf = f"scale={width}:{height}:force_original_aspect_ratio=decrease,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,fps={fps},format=yuv420p"
+        if has_audio:
+            await run_ffmpeg([
+                "ffmpeg", "-y", "-i", str(clip),
+                "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+                "-c:a", "aac", "-ar", "44100", "-ac", "2", str(norm),
+            ])
+        else:
+            await run_ffmpeg([
+                "ffmpeg", "-y", "-i", str(clip),
+                "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+                "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+                "-c:a", "aac", "-ar", "44100", "-ac", "2", "-shortest", str(norm),
+            ])
+        norm_paths.append(norm)
+
+    list_file = output_path.parent / "concat_list.txt"
+    with open(list_file, "w", encoding="utf-8") as f:
+        for vp in norm_paths:
+            escaped = str(vp.resolve()).replace("'", "'\\''")
+            f.write(f"file '{escaped}'\n")
+
+    await run_ffmpeg([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+        "-i", str(list_file), "-c", "copy", "-movflags", "+faststart", str(output_path),
+    ])
+
+
+# --------------------------------------------------
+# BACKGROUND WORKER PIPELINES
+# --------------------------------------------------
+async def run_video_job(job_id: str, job_dir: Path, req: VideoRequest):
+    try:
+        await save_job(job_id, {
+            "status": "processing",
+            "type": "video",
+            "progress": 15,
+            "prompt": req.prompt,
+        })
+        rel_url, used_engine = await generate_video_core(job_dir, req)
+        await save_job(job_id, {
+            "status": "completed",
+            "type": "video",
+            "progress": 100,
+            "engine": used_engine,
+            "aspect_ratio": req.aspect_ratio,
+            "video_url": rel_url,
+        })
+    except Exception as exc:
+        logger.exception("Video job %s failed", job_id)
+        await save_job(job_id, {"status": "failed", "type": "video", "progress": 0, "error": str(exc)})
+
+
+async def run_movie_job(job_id: str, job_dir: Path, req: MovieRequest):
+    try:
+        await save_job(job_id, {
+            "status": "processing",
+            "type": "movie",
+            "progress": 10,
+            "step": "writing_script",
+        })
+        script = await generate_script(req.idea, req.style, req.duration)
+        scenes = script.get("scenes", [])
+        if not scenes:
+            raise RuntimeError("Script generator produced no scenes.")
+
+        sem = asyncio.Semaphore(2)
+        scene_clips: List[Optional[Path]] = [None] * len(scenes)
+
+        async def _build_scene(idx: int, sc: Dict[str, Any]):
+            async with sem:
+                sc_dir = job_dir / f"scene_{idx+1}"
+                sc_dir.mkdir(parents=True, exist_ok=True)
+                sc_dur = max(3, min(12, int(sc.get("duration", 5))))
+                sc_req = VideoRequest(
+                    prompt=sc.get("visual_prompt") or req.idea,
+                    style=req.style,
+                    duration=sc_dur,
+                    aspect_ratio=req.aspect_ratio,
+                    engine=req.engine,
+                    async_mode=False,
+                )
+                await generate_video_core(sc_dir, sc_req)
+                clip_path = sc_dir / "video.mp4"
+
+                narration = str(sc.get("narration", "")).strip()
+                if req.include_voiceover and TTS_URL and narration:
+                    vo_path = sc_dir / "vo.mp3"
+                    await generate_voice(narration, req.voice, 1.0, vo_path)
+                    voiced_clip = sc_dir / "video_vo.mp4"
+                    await run_ffmpeg([
+                        "ffmpeg", "-y", "-i", str(clip_path), "-i", str(vo_path),
+                        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
+                        "-shortest", str(voiced_clip),
+                    ])
+                    clip_path = voiced_clip
+                scene_clips[idx] = clip_path
+
+        await save_job(job_id, {
+            "status": "processing",
+            "type": "movie",
+            "progress": 35,
+            "step": f"rendering_{len(scenes)}_scenes",
+            "script": script,
+        })
+        await asyncio.gather(*[_build_scene(i, s) for i, s in enumerate(scenes)])
+
+        valid_clips = [c for c in scene_clips if c and c.exists()]
+        if not valid_clips:
+            raise RuntimeError("All movie scene renders failed.")
+
+        await save_job(job_id, {
+            "status": "processing",
+            "type": "movie",
+            "progress": 85,
+            "step": "mastering_final_movie",
+        })
+        w, h = VIDEO_DIMENSIONS.get(req.aspect_ratio, (1280, 720))
+        final_movie = job_dir / "final_movie.mp4"
+        await combine_videos(valid_clips, final_movie, width=w, height=h, fps=24)
+
+        if req.music_prompt and MUSIC_URL:
+            music_path = job_dir / "score.mp3"
+            await generate_music(req.music_prompt, req.duration, music_path)
+            scored_movie = job_dir / "final_movie_scored.mp4"
+            await run_ffmpeg([
+                "ffmpeg", "-y", "-i", str(final_movie), "-i", str(music_path),
+                "-filter_complex", "[0:a]volume=1.0[a0];[1:a]volume=0.25[a1];[a0][a1]amix=inputs=2:duration=first[aout]",
+                "-map", "0:v:0", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac",
+                str(scored_movie),
+            ])
+            scored_movie.replace(final_movie)
+
+        await save_job(job_id, {
+            "status": "completed",
+            "type": "movie",
+            "progress": 100,
+            "title": script.get("title", req.idea[:48]),
+            "movie_url": f"/files/{job_id}/final_movie.mp4",
+            "scenes_count": len(valid_clips),
+        })
+    except Exception as exc:
+        logger.exception("Movie job %s failed", job_id)
+        await save_job(job_id, {"status": "failed", "type": "movie", "progress": 0, "error": str(exc)})
+
+
+async def run_edit_job(job_id: str, job_dir: Path, req: VideoEditRequest):
+    try:
+        await save_job(job_id, {"status": "processing", "type": "edit", "progress": 20})
+        src_video = await resolve_input_media(
+            job_dir, "source.mp4", req.video_url, req.source_job_id, req.source_filename
+        )
+        if not src_video:
+            raise HTTPException(400, "Provide video_url or (source_job_id + source_filename)")
+
+        bg_audio = await resolve_input_media(
+            job_dir, "overlay_audio.mp3", req.audio_url, req.audio_job_id, req.audio_filename
+        )
+
+        out_video = job_dir / "edited.mp4"
+        vf_parts = [FILTER_CHAINS.get(req.color_filter, "null")]
+        if abs(req.speed - 1.0) > 0.01:
+            vf_parts.append(f"setpts={1.0 / req.speed:.4f}*PTS")
+        if req.aspect_ratio and req.aspect_ratio in VIDEO_DIMENSIONS:
+            tw, th = VIDEO_DIMENSIONS[req.aspect_ratio]
+            vf_parts.append(
+                f"scale={tw}:{th}:force_original_aspect_ratio=decrease,pad={tw}:{th}:(ow-iw)/2:(oh-ih)/2"
+            )
+        vf_parts.append("format=yuv420p")
+        vf_expr = ",".join(vf_parts)
+
+        cmd = ["ffmpeg", "-y"]
+        if req.start_sec > 0:
+            cmd.extend(["-ss", f"{req.start_sec:.2f}"])
+        if req.end_sec and req.end_sec > req.start_sec:
+            cmd.extend(["-to", f"{req.end_sec:.2f}"])
+        cmd.extend(["-i", str(src_video)])
+        if bg_audio:
+            cmd.extend(["-i", str(bg_audio)])
+        cmd.extend(["-vf", vf_expr, "-c:v", "libx264", "-preset", "fast", "-crf", "19"])
+        if bg_audio:
+            cmd.extend(["-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-shortest"])
+        else:
+            cmd.extend(["-c:a", "aac"])
+        cmd.extend(["-movflags", "+faststart", str(out_video)])
+
+        await run_ffmpeg(cmd)
+        await save_job(job_id, {
+            "status": "completed",
+            "type": "edit",
+            "progress": 100,
+            "video_url": f"/files/{job_id}/edited.mp4",
+        })
+    except Exception as exc:
+        logger.exception("Edit job %s failed", job_id)
+        await save_job(job_id, {"status": "failed", "type": "edit", "progress": 0, "error": str(exc)})
+
+
+# --------------------------------------------------
+# API ROUTES
+# --------------------------------------------------
+@app.get("/")
+def home():
+    return {
+        "name": APP_NAME,
+        "version": APP_VERSION,
+        "status": "online",
+        "capabilities": [
+            "nano-banana-ultra-images",
+            "nano-banana-ultra-image-edit",
+            "nano-banana-ultra-videos",
+            "veo-videos",
+            "movies",
+            "audio",
+            "music",
+            "editing",
+        ],
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "ffmpeg": ffmpeg_available(),
+        "providers": {
+            "gemini_nano_banana": bool(GEMINI_API_KEY),
+            "image_api": bool(IMAGE_URL),
+            "video_api": bool(VIDEO_URL),
+            "tts_api": bool(TTS_URL),
+            "music_api": bool(MUSIC_URL),
+            "llm_director": bool((LLM_URL and LLM_KEY) or GEMINI_API_KEY),
+        },
+        "models": {
+            "nano_banana_ultra": NANO_BANANA_ULTRA_MODEL,
+            "nano_banana_fast": NANO_BANANA_FAST_MODEL,
+            "veo": VEO_MODEL,
+        },
+    }
+
+
+@app.post("/upload", dependencies=[Depends(verify_key)])
+async def upload_media(file: UploadFile = File(...)):
+    job_id = f"up_{uuid.uuid4().hex[:10]}"
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+    raw_name = Path(file.filename or "upload.bin").name
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]", "_", raw_name)[:80] or "upload.bin"
+    dest = job_dir / safe_name
+
+    total = 0
+    with open(dest, "wb") as out:
+        while True:
+            chunk = await file.read(65536)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > MAX_UPLOAD_BYTES:
+                dest.unlink(missing_ok=True)
+                raise HTTPException(413, "Uploaded file exceeds size limit")
+            out.write(chunk)
+
+    await save_job(job_id, {
+        "status": "completed",
+        "type": "upload",
+        "filename": safe_name,
+        "file_url": f"/files/{job_id}/{safe_name}",
+        "bytes": total,
+    })
+    return {"job_id": job_id, "filename": safe_name, "file_url": f"/files/{job_id}/{safe_name}"}
+
+
+@app.post("/generate/image", dependencies=[Depends(verify_key)])
+async def create_image(request: ImageRequest):
+    job_id = str(uuid.uuid4())[:10]
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+
+    tasks = [generate_image_variant(job_dir, i, request) for i in range(request.count)]
+    results = await asyncio.gather(*tasks)
+    urls = [u for u, _ in results]
+    used_engine = results[0][1]
+
+    payload = {
+        "status": "completed",
+        "type": "image",
+        "progress": 100,
+        "job_id": job_id,
+        "engine": used_engine,
+        "aspect_ratio": request.aspect_ratio,
+        "image_url": urls[0],
+        "images": urls,
+    }
+    await save_job(job_id, payload)
+    return payload
+
+
+@app.post("/generate/image/edit", dependencies=[Depends(verify_key)])
+async def edit_image(request: ImageEditRequest):
+    if not GEMINI_API_KEY:
+        raise HTTPException(400, "GEMINI_API_KEY is required for Nano Banana Ultra image editing")
+    job_id = str(uuid.uuid4())[:10]
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+
+    ref_path = await resolve_input_media(
+        job_dir, "source.png", request.image_url, request.source_job_id, request.source_filename
+    )
+    if not ref_path:
+        raise HTTPException(400, "Provide image_url or (source_job_id + source_filename)")
+
+    out_path = job_dir / "edited.png"
+    target_model = (
+        NANO_BANANA_FAST_MODEL if request.engine == "nano-banana-fast" else NANO_BANANA_ULTRA_MODEL
+    )
+    await generate_image_nano_banana(
+        prompt=f"Edit this image precisely: {request.prompt}",
+        aspect_ratio=request.aspect_ratio,
+        out_path=out_path,
+        model_name=target_model,
+        reference_image=ref_path,
+    )
+    payload = {
+        "status": "completed",
+        "type": "image_edit",
+        "progress": 100,
+        "job_id": job_id,
+        "engine": target_model,
+        "image_url": f"/files/{job_id}/edited.png",
+    }
+    await save_job(job_id, payload)
+    return payload
+
+
+@app.post("/generate/video", dependencies=[Depends(verify_key)])
+async def create_video(request: VideoRequest, background_tasks: BackgroundTasks):
+    job_id = str(uuid.uuid4())[:10]
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+
+    if request.async_mode:
+        await save_job(job_id, {"status": "queued", "type": "video", "progress": 5, "job_id": job_id})
+        background_tasks.add_task(run_video_job, job_id, job_dir, request)
+        return {"job_id": job_id, "status": "queued", "poll_url": f"/job/{job_id}"}
+
+    rel_url, used_engine = await generate_video_core(job_dir, request)
+    payload = {
+        "status": "completed",
+        "type": "video",
+        "progress": 100,
+        "job_id": job_id,
+        "engine": used_engine,
+        "video_url": rel_url,
+    }
+    await save_job(job_id, payload)
+    return payload
+
+
+@app.post("/generate/audio", dependencies=[Depends(verify_key)])
+async def create_audio(request: AudioRequest):
+    job_id = str(uuid.uuid4())[:10]
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+    out = job_dir / "voice.mp3"
+    await generate_voice(request.text, request.voice, request.speed, out)
+    payload = {
+        "status": "completed",
+        "type": "audio",
+        "progress": 100,
+        "job_id": job_id,
+        "audio_url": f"/files/{job_id}/voice.mp3",
+    }
+    await save_job(job_id, payload)
+    return payload
+
+
+@app.post("/generate/music", dependencies=[Depends(verify_key)])
+async def create_music(request: MusicRequest):
+    job_id = str(uuid.uuid4())[:10]
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+    out = job_dir / "music.mp3"
+    await generate_music(request.prompt, request.duration, out)
+    payload = {
+        "status": "completed",
+        "type": "music",
+        "progress": 100,
+        "job_id": job_id,
+        "music_url": f"/files/{job_id}/music.mp3",
+    }
+    await save_job(job_id, payload)
+    return payload
+
+
+@app.post("/generate/movie", dependencies=[Depends(verify_key)])
+async def create_movie(request: MovieRequest, background_tasks: BackgroundTasks):
+    if not ffmpeg_available():
+        raise HTTPException(500, "FFmpeg is required for /generate/movie")
+    job_id = str(uuid.uuid4())[:10]
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+    await save_job(job_id, {"status": "queued", "type": "movie", "progress": 5, "job_id": job_id})
+    background_tasks.add_task(run_movie_job, job_id, job_dir, request)
+    return {"job_id": job_id, "status": "queued", "poll_url": f"/job/{job_id}"}
+
+
+@app.post("/edit/video", dependencies=[Depends(verify_key)])
+async def edit_video(request: VideoEditRequest, background_tasks: BackgroundTasks):
+    if not ffmpeg_available():
+        raise HTTPException(500, "FFmpeg is required for /edit/video")
+    job_id = str(uuid.uuid4())[:10]
+    job_dir = BASE_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+
+    if request.async_mode:
+        await save_job(job_id, {"status": "queued", "type": "edit", "progress": 5, "job_id": job_id})
+        background_tasks.add_task(run_edit_job, job_id, job_dir, request)
+        return {"job_id": job_id, "status": "queued", "poll_url": f"/job/{job_id}"}
+
+    await run_edit_job(job_id, job_dir, request)
+    if JOBS[job_id].get("status") == "failed":
+        raise HTTPException(500, JOBS[job_id].get("error", "Video edit failed"))
+    return JOBS[job_id]
+
+
+@app.get("/job/{job_id}", dependencies=[Depends(verify_key)])
+def get_job(job_id: str):
+    validate_job_id(job_id)
+    if job_id not in JOBS:
+        raise HTTPException(404, "Job not found")
+    return JOBS[job_id]
+
+
+@app.get("/jobs", dependencies=[Depends(verify_key)])
+def list_jobs(limit: int = 25):
+    ordered = sorted(JOBS.items(), key=lambda kv: kv[1].get("updated_at", 0), reverse=True)
+    return {
+        "count": len(ordered),
+        "jobs": [{"job_id": k, **v} for k, v in ordered[: max(1, min(limit, 100))]],
+    }
+
+
+@app.delete("/job/{job_id}", dependencies=[Depends(verify_key)])
+async def delete_job(job_id: str):
+    validate_job_id(job_id)
+    async with JOBS_LOCK:
+        existed = JOBS.pop(job_id, None) is not None
+        job_dir = (BASE_DIR / job_id).resolve()
+        if job_dir.exists() and str(job_dir).startswith(str(BASE_DIR)):
+            shutil.rmtree(job_dir, ignore_errors=True)
+        tmp_path = JOBS_INDEX_FILE.with_suffix(".tmp")
+        tmp_path.write_text(json.dumps(JOBS, indent=2), encoding="utf-8")
+        tmp_path.replace(JOBS_INDEX_FILE)
+    if not existed:
+        raise HTTPException(404, "Job not found")
+    return {"deleted": True, "job_id": job_id}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run(app, host="0.0.0.0", port=port)

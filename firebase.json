@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "database": "ai-studio-android-celestra-0791c9e3-fbf9-4e1c-9d31-67a449f4d7d9",
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8085
+    }
+  }
+}

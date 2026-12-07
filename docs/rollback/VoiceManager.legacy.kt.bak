@@ -1,0 +1,259 @@
+// ROLLBACK SNAPSHOT — Original legacy VoiceManager.kt before Unified Six-Voice Multilingual Architecture Upgrade.
+// Preserved for safe rollback reference. Active runtime speech routing now passes through UnifiedVoiceController.
+
+package com.example.util
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import java.util.Locale
+
+class VoiceManager(private val context: Context) : TextToSpeech.OnInitListener {
+
+    private var tts: TextToSpeech? = null
+    private var isTtsReady = false
+    @Volatile
+    private var pendingSpeechText: String? = null
+
+    private val _isSpeaking = MutableStateFlow(false)
+    val isSpeaking: StateFlow<Boolean> = _isSpeaking.asStateFlow()
+
+    private val _isListening = MutableStateFlow(false)
+    val isListening: StateFlow<Boolean> = _isListening.asStateFlow()
+
+    private val _voiceRmsLevel = MutableStateFlow(0f)
+    val voiceRmsLevel: StateFlow<Float> = _voiceRmsLevel.asStateFlow()
+
+    private val _speechRecognized = MutableStateFlow<String?>(null)
+    val speechRecognized: StateFlow<String?> = _speechRecognized.asStateFlow()
+
+    private val _voiceStatus = MutableStateFlow("Voice System Ready")
+    val voiceStatus: StateFlow<String> = _voiceStatus.asStateFlow()
+
+    private var speechRecognizer: SpeechRecognizer? = null
+
+    private val _speechRate = MutableStateFlow(CelestraVoiceProfile.AURA.defaultSpeed)
+    val speechRate: StateFlow<Float> = _speechRate.asStateFlow()
+
+    private val _voiceSettings = MutableStateFlow(VoiceSettingsState())
+    val voiceSettings: StateFlow<VoiceSettingsState> = _voiceSettings.asStateFlow()
+
+    private val _lastSpeechLimitation = MutableStateFlow<String?>(null)
+    val lastSpeechLimitation: StateFlow<String?> = _lastSpeechLimitation.asStateFlow()
+
+    @Volatile
+    private var customPitchOverride: Float? = null
+
+    @Volatile
+    private var customVolume: Float = 0.90f
+
+    @Volatile
+    private var activeUtteranceGeneration: Long = 0L
+
+    init {
+        tts = TextToSpeech(context.applicationContext, this)
+    }
+
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) {
+            val result = tts?.setLanguage(Locale.US)
+            if (result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED) {
+                isTtsReady = true
+                applyProfileToEngine()
+                tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                    override fun onStart(utteranceId: String?) {
+                        _isSpeaking.value = true
+                    }
+
+                    override fun onDone(utteranceId: String?) {
+                        _isSpeaking.value = false
+                    }
+
+                    @Deprecated("Deprecated in Java")
+                    override fun onError(utteranceId: String?) {
+                        _isSpeaking.value = false
+                    }
+                })
+                val queued = pendingSpeechText
+                if (!queued.isNullOrBlank()) {
+                    pendingSpeechText = null
+                    speak(queued)
+                }
+            }
+        }
+    }
+
+    enum class OfflineTtsAvailability {
+        NATIVE_LOCALE_AVAILABLE,
+        TEXT_ONLY_UNSUPPORTED
+    }
+
+    fun getOfflineSpeechCapability(languageEntry: LanguageCapabilityEntry?): OfflineTtsAvailability {
+        if (languageEntry == null) return OfflineTtsAvailability.NATIVE_LOCALE_AVAILABLE
+        if (languageEntry.ttsTier == TtsCapabilityTier.TEXT_ONLY_HONEST_FALLBACK) {
+            return OfflineTtsAvailability.TEXT_ONLY_UNSUPPORTED
+        }
+        val tag = languageEntry.offlineLocaleTag ?: return OfflineTtsAvailability.TEXT_ONLY_UNSUPPORTED
+        if (!isTtsReady) return OfflineTtsAvailability.TEXT_ONLY_UNSUPPORTED
+        val locale = Locale.forLanguageTag(tag)
+        val avail = tts?.isLanguageAvailable(locale) ?: TextToSpeech.LANG_NOT_SUPPORTED
+        return if (avail >= TextToSpeech.LANG_AVAILABLE) {
+            OfflineTtsAvailability.NATIVE_LOCALE_AVAILABLE
+        } else {
+            OfflineTtsAvailability.TEXT_ONLY_UNSUPPORTED
+        }
+    }
+
+    private fun selectMatchingSystemVoice(
+        profile: CelestraVoiceProfile,
+        desiredLocale: Locale
+    ): Voice? {
+        val targetLang = desiredLocale.language.lowercase(Locale.US).ifBlank { "en" }
+        val voices = try {
+            val all = tts?.voices.orEmpty()
+            all.filter { !it.isNetworkConnectionRequired && it.locale.language.equals(targetLang, ignoreCase = true) }
+                .ifEmpty { all.filter { it.locale.language.equals(targetLang, ignoreCase = true) } }
+                .ifEmpty {
+                    if (targetLang == "en") all.filter { it.locale.language == "en" } else emptyList()
+                }
+        } catch (_: Exception) {
+            emptyList()
+        }
+        if (voices.isEmpty()) return null
+
+        val femaleHints = listOf("female", "woman", "sfg", "tpf", "sfb", "iob", "iol", "gba", "f0", "aria", "jenny", "samantha")
+        val maleHints = listOf("male", "man", "iom", "tpd", "gbd", "rjs", "m0", "guy", "daniel", "alex")
+        val targetHints = when (profile.gender) {
+            "feminine" -> femaleHints
+            "masculine" -> maleHints
+            else -> femaleHints + maleHints
+        }
+
+        return voices.firstOrNull { voice ->
+            val n = voice.name.lowercase(Locale.US)
+            targetHints.any { hint -> n.contains(hint) }
+        } ?: voices.firstOrNull()
+    }
+
+    private fun applyProfileToEngine(targetLanguage: LanguageCapabilityEntry? = null) {
+        if (!isTtsReady) return
+        val settings = _voiceSettings.value.normalized()
+        val profile = settings.profile
+        val localeTag = targetLanguage?.offlineLocaleTag
+            ?: settings.effectiveLanguageEntry()?.offlineLocaleTag
+            ?: settings.accentLanguage.ttsFallbackLocaleTag
+        val desiredLocale = Locale.forLanguageTag(localeTag)
+        val langRes = tts?.isLanguageAvailable(desiredLocale) ?: TextToSpeech.LANG_NOT_SUPPORTED
+        if (langRes >= TextToSpeech.LANG_AVAILABLE) {
+            tts?.language = desiredLocale
+            val matchedVoice = selectMatchingSystemVoice(profile, desiredLocale)
+            if (matchedVoice != null) {
+                tts?.voice = matchedVoice
+            }
+            _lastSpeechLimitation.value = null
+        } else {
+            tts?.language = Locale.US
+            val fallbackVoice = selectMatchingSystemVoice(profile, Locale.US)
+            if (fallbackVoice != null) {
+                tts?.voice = fallbackVoice
+            }
+            if (targetLanguage != null && targetLanguage.code != "en-US" && targetLanguage.code != "en-GB") {
+                _lastSpeechLimitation.value = "Offline device voice for ${targetLanguage.name} isn't installed."
+            }
+        }
+        tts?.setPitch(customPitchOverride ?: profile.fallbackPitch)
+        tts?.setSpeechRate(_speechRate.value)
+        val activeLangName = targetLanguage?.name ?: settings.effectiveLanguageEntry()?.name ?: "Auto"
+        _voiceStatus.value = "Voice: ${profile.displayName} • $activeLangName"
+    }
+
+    fun applyVoiceSettings(settings: VoiceSettingsState) {
+        val normalized = settings.normalized()
+        _voiceSettings.value = normalized
+        val profile = normalized.profile
+        _speechRate.value = normalized.speed
+        customPitchOverride = profile.fallbackPitch
+        customVolume = normalized.volume
+        applyProfileToEngine()
+    }
+
+    fun setSpeechRate(rate: Float) {
+        _speechRate.value = rate
+        if (isTtsReady) {
+            tts?.setSpeechRate(rate)
+        }
+    }
+
+    fun speak(
+        text: String,
+        mode: VoiceCoreMode = VoiceCoreMode.CHAT,
+        targetLanguage: LanguageCapabilityEntry? = null
+    ) {
+        val cleanSpeech = formatForSpeech(text)
+        if (cleanSpeech.isBlank()) return
+        val settings = _voiceSettings.value.normalized()
+        val resolvedLang = targetLanguage
+            ?: CelestraLanguageEngine.detectLanguageAndDialect(cleanSpeech, settings).resolvedForResponse
+
+        if (resolvedLang.ttsTier == TtsCapabilityTier.TEXT_ONLY_HONEST_FALLBACK) {
+            _lastSpeechLimitation.value = "${resolvedLang.name} uses honest text/gloss mode without synthetic speech."
+            _voiceStatus.value = _lastSpeechLimitation.value!!
+            return
+        }
+        if (resolvedLang.offlineLocaleTag == null) {
+            _lastSpeechLimitation.value = "Offline device voice is unavailable for ${resolvedLang.name}; displaying text response honestly."
+            _voiceStatus.value = _lastSpeechLimitation.value!!
+            return
+        }
+
+        val gatewayPayload = CelestraPersonalityEngine.prepareSpeechGatewayRequest(
+            text = cleanSpeech,
+            settings = settings,
+            mode = mode
+        )
+
+        if (isTtsReady) {
+            val availability = getOfflineSpeechCapability(resolvedLang)
+            if (availability == OfflineTtsAvailability.TEXT_ONLY_UNSUPPORTED &&
+                !resolvedLang.code.startsWith("en")
+            ) {
+                _lastSpeechLimitation.value = "Offline device TTS pack for ${resolvedLang.name} is missing; text reply remains visible."
+                _voiceStatus.value = _lastSpeechLimitation.value!!
+                return
+            }
+
+            pendingSpeechText = null
+            applyProfileToEngine(resolvedLang)
+            _lastSpeechLimitation.value = null
+            _voiceStatus.value = "Speaking (${settings.profile.shortName} • ${resolvedLang.name})..."
+            val maxLen = TextToSpeech.getMaxSpeechInputLength().coerceAtLeast(1000)
+            val bounded = if (gatewayPayload.text.length > maxLen) gatewayPayload.text.take(maxLen) else gatewayPayload.text
+            val params = Bundle().apply {
+                putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, customVolume.coerceIn(0.1f, 1.0f))
+            }
+            activeUtteranceGeneration++
+            val utteranceId = "celestra_utterance_${activeUtteranceGeneration}_${System.currentTimeMillis()}"
+            tts?.speak(bounded, TextToSpeech.QUEUE_FLUSH, params, utteranceId)
+        } else {
+            pendingSpeechText = gatewayPayload.text
+            _voiceStatus.value = "Voice engine warming up..."
+        }
+    }
+
+    fun stopSpeaking() {
+        pendingSpeechText = null
+        activeUtteranceGeneration++
+        tts?.stop()
+        _isSpeaking.value = false
+        _voiceStatus.value = "Voice paused."
+    }
+}

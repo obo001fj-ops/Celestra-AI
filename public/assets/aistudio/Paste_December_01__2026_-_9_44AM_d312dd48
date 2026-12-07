@@ -1,0 +1,1655 @@
+[11/30, 12:26 PM] starjudefj: // ============================================
+// CELESTRA - FIREBASE APP CHECK FIX
+// PERMANENT FIX - DO NOT CHANGE ORDER
+// App Check MUST come before AI / Firestore / Storage
+// ============================================
+
+import { initializeApp } from "firebase/app";
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+  getToken,
+  setTokenAutoRefreshEnabled,
+} from "firebase/app-check";
+import { getAI, getGenerativeModel } from "firebase/ai";
+
+// ---- YOUR REAL FIREBASE CONFIG ----
+// Go to Firebase Console > Project Settings > Your Apps > Web App
+// Copy am from there. DO NOT INVENT KEYS.
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_REAL_API_KEY_HERE",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID_HERE",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID_HERE",
+  appId: "PASTE_YOUR_WEB_APP_ID_HERE", // MUST match App Check registered app
+};
+
+// ---- YOUR RECAPTCHA ENTERPRISE SITE KEY ----
+// Go to Google Cloud > reCAPTCHA Enterprise > Create Key > Website
+// Add domains: your site, localhost, *.aistudio.google.com, *.cloudworkstations.dev
+const RECAPTCHA_SITE_KEY = "PASTE_YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY_HERE";
+
+// ---- INIT APP ----
+const app = initializeApp(firebaseConfig);
+
+// ---- DETECT PREVIEW / DEV ----
+// Preview, localhost = Debug mode. Production = reCAPTCHA Enterprise
+const hostname = window.location.hostname;
+const isPreviewOrLocal =
+  hostname === "localhost" ||
+  hostname === "127.0.0.1" ||
+  hostname.includes("aistudio") ||
+  hostname.includes("cloudworkstations") ||
+  hostname.includes("studio") ||
+  hostname.includes("preview");
+
+// ---- DEBUG TOKEN FOR PREVIEW ONLY ----
+// Get this token from browser console on first load, then paste for Firebase Console > App Check > Manage debug tokens
+// For local dev, put it in .env as VITE_APPCHECK_DEBUG_TOKEN
+// NEVER put debug token in production build
+if (isPreviewOrLocal) {
+  // This line makes Firebase use Debug Provider in Preview
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN =
+    import.meta.env?.VITE_APPCHECK_DEBUG_TOKEN || true; // true = auto-generate and log token in console
+  console.log("[CELESTRA] Preview Mode: Using App Check Debug Provider. Check console for Debug Token, copy it to Firebase Console.");
+}
+
+// ---- INITIALIZE APP CHECK FIRST - BEFORE ANY OTHER SERVICE ----
+const appCheck = initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+  isTokenAutoRefreshEnabled: true, // Auto refresh ON
+});
+
+// Enable auto refresh - Requirement
+setTokenAutoRefreshEnabled(appCheck, true);
+
+// ---- ONLY NOW INIT AI LOGIC ----
+const ai = getAI(app);
+
+// ---- EXPORT ----
+export { app, appCheck, ai };
+
+// ---- HELPER: GET VALID TOKEN ----
+export async function getValidAppCheckToken(forceRefresh = false) {
+  const result = await getToken(appCheck, forceRefresh);
+  return result.token;
+}.    Since celestra already have it own imagine and video generating engine through pollination flux.   Gemini access or other cloud companies much be disconnected without a trace
+[11/30, 12:29 PM] starjudefj: CELESTRA MUST USE ITS OWN INTERNAL VOICE ENGINE EXCLUSIVELY.
+
+Trace the complete speech-generation pipeline and route every spoken response through CELESTRA's existing internal voice engine.
+
+Remove all external TTS dependencies and fallback voice providers from the active speech pipeline.
+
+Do not replace CELESTRA's existing voice identity with Android, Google, browser, or third-party voices.
+
+The internal engine must:
+
+- Generate actual playable audio.
+- Preserve CELESTRA's established human voice identity.
+- Support multilingual pronunciation and natural speaking rhythm to the extent implemented.
+- Support continuous speech without arbitrary third-party duration restrictions.
+- Handle long responses without stopping prematurely.
+- Integrate directly with CELESTRA's existing chat and voice interface.
+
+If the internal engine cannot generate a particular language or sound naturally, report the limitation honestly. Do not secretly switch to another voice provider.
+
+Preserve the existing voice settings and selected CELESTRA personality.
+
+Test the entire speech pipeline before declaring completion. in.      The go is to make the already built celestra vioce speech synthesis to function why remove and disconnecting celestra vioce speech synthesis access and out put from TTS, and other cloud companies . Access from Gemini during vioce speech synthesis much be completely. Distroy without a trace    .   Only the one vioce option from celestra setting is aloud to speak
+[11/30, 5:49 PM] starjudefj: CELESTRA SATELLITE & LIVE VISION 2.0
+
+COMPLETE IN-PLACE INTEGRATION UPGRADE
+
+You are upgrading the EXISTING CELESTRA application.
+
+This is an integration upgrade, NOT a new application and NOT a replacement of existing functionality.
+
+Your mission is to transform CELESTRA into a satellite-assisted navigation and live environmental intelligence system.
+
+1. NON-NEGOTIABLE PRESERVATION
+
+Before modifying anything:
+
+1. Inspect the entire existing codebase.
+2. Identify the current Google Maps integration.
+3. Identify existing GPS, navigation, location permissions and map components.
+4. Identify existing backend services and API configuration.
+5. Preserve all existing CELESTRA features, interfaces, voice systems, authentication, settings and user data.
+6. Modify existing components wherever possible.
+7. Do not delete working code or replace the existing application architecture without necessity.
+8. Produce a report of changes and any unavailable external integrations.
+
+2. CELESTRA SATELLITE INTELLIGENCE
+
+Integrate satellite and Earth observation services.
+
+Requirements:
+
+- Display satellite imagery of the user's surroundings.
+- Support zooming, rotating and switching map layers.
+- Display available high-resolution aerial imagery.
+- Show imagery capture dates and update information.
+- Support geographical and environmental observations.
+- Identify available flood, water and land-change information.
+- Integrate suitable Earth observation services such as Copernicus Sentinel and NASA GIBS where technically appropriate.
+
+Do not describe satellite imagery as live video.
+
+3. CELESTRA LIVE STREET VISION
+
+Build a street-level visual intelligence system.
+
+Integrate:
+
+A. Google Street View API:
+
+- Find available Street View imagery.
+- Display interactive street-level panoramas.
+- Retrieve imagery capture dates.
+- Find nearby panorama locations.
+- Update the viewpoint as the user travels where coverage permits.
+
+B. Authorized live camera integration:
+
+- Search for supported public traffic-camera feeds.
+- Integrate authorized traffic authority APIs.
+- Support authenticated live video feeds where providers permit.
+- Support suitable HLS video streams and other documented provider formats.
+- Display the camera's location and last update.
+- Automatically identify when a feed is unavailable.
+
+C. Additional authorized camera sources:
+
+- Support future integration with approved road monitoring systems.
+- Allow multiple camera providers.
+- Create a modular camera-provider architecture.
+
+IMPORTANT:
+Never scrape private camera feeds, bypass authentication or access restricted surveillance systems.
+
+4. AUTOMATIC VISUAL SOURCE ENGINE
+
+Create an intelligent visual-source selector.
+
+Priority:
+
+1. Verified live external camera feed.
+2. Newest available Street View imagery.
+3. Available satellite or aerial imagery.
+4. Standard map view.
+
+The interface must visibly identify the source:
+
+LIVE VIDEO
+RECORDED STREET IMAGERY
+SATELLITE IMAGERY
+MAP ONLY
+
+Display timestamps, imagery dates and source information.
+
+Never pretend recorded imagery is live.
+
+Never generate imaginary video or claim to see a street without an actual visual source.
+
+5. ADVANCED GPS NAVIGATION
+
+Preserve and enhance the existing Google Maps navigation.
+
+Requirements:
+
+- Continuous GPS positioning.
+- Live location marker.
+- Automatic route recalculation.
+- Off-route detection and voice warnings.
+- Street and road identification.
+- Junction guidance.
+- Destination identification.
+- Distance and estimated arrival time.
+- Available live traffic information.
+- Satellite and street-level visual navigation.
+- Automatic map orientation.
+- Nearby landmark identification.
+
+Example:
+
+User: "CELESTRA, take me to Eze Electronics after UBA in Sapele."
+
+CELESTRA must:
+
+1. Resolve the destination.
+2. Confirm the correct location.
+3. Generate a route.
+4. Display the user's actual GPS position.
+5. Guide the user through the journey.
+6. Warn when the user leaves the route.
+7. Recalculate automatically.
+8. Display the best available street imagery.
+
+Do not guess ambiguous destinations.
+
+6. EARTH INTELLIGENCE ENGINE
+
+Create a separate module for:
+
+- Satellite-based environmental monitoring.
+- Available flood observations.
+- Land and geographical changes.
+- Weather and cloud information.
+- Available aerial imagery.
+- Geographical landmarks.
+
+Clearly distinguish observations from predictions.
+
+7. ANDROID CAMERA INDEPENDENCE
+
+CELESTRA must NOT require the phone camera for:
+
+- GPS positioning.
+- Satellite imagery.
+- Street View.
+- External traffic cameras.
+- Earth observation.
+- External live video feeds.
+
+Do not activate the phone camera automatically.
+
+Do not request camera permission for these external imagery functions.
+
+If the user independently chooses an existing camera feature, preserve its original permission-based operation.
+
+8. TECHNICAL ARCHITECTURE
+
+Use the existing application technology.
+
+For Android, integrate suitable components:
+
+- Google Maps SDK.
+- Google Street View APIs.
+- Android location services and GNSS.
+- Appropriate Google Maps Platform services.
+- Authorized external camera APIs.
+- Suitable Earth observation data providers.
+- Existing CELESTRA backend.
+
+Create modular services:
+
+SatelliteService
+StreetViewService
+LiveCameraService
+EarthObservationService
+GPSNavigationService
+VisualSourceEngine
+
+Use secure backend API-key management.
+
+Never place private API secrets directly in frontend code.
+
+Do not invent API keys or pretend a provider has been connected when credentials are missing.
+
+Provide graceful fallback when a provider is unavailable.
+
+9. CELESTRA VISUAL INTERFACE
+
+Create a unified navigation interface with:
+
+- Main navigation map.
+- Satellite view toggle.
+- Street View toggle.
+- Live Vision panel.
+- Camera availability indicator.
+- Imagery capture date.
+- Current GPS location.
+- Route information.
+- Earth Intelligence panel.
+
+Make the interface suitable for Android phones, including smaller Infinix screens.
+
+10. PERFORMANCE
+
+- Avoid unnecessary background location requests.
+- Minimize mobile data consumption.
+- Cache suitable non-live imagery.
+- Never cache and present old camera video as live.
+- Handle weak network connections.
+- Provide offline map fallback where supported.
+- Avoid excessive battery consumption.
+
+11. TESTING AND VERIFICATION
+
+Test the following:
+
+1. GPS positioning without camera permission.
+2. Satellite imagery display.
+3. Street View availability and dates.
+4. Live camera feed availability.
+5. Correct LIVE versus RECORDED labels.
+6. Automatic visual-source selection.
+7. Route recalculation.
+8. Off-route warnings.
+9. Weak network handling.
+10. Preservation of existing CELESTRA features.
+
+Do not report a feature as completed unless it has actually been implemented and tested.
+
+12. FINAL DELIVERY
+
+After integration:
+
+- Provide the list of modified files.
+- Provide any required API configuration.
+- Identify services requiring credentials.
+- Explain which features work immediately.
+- Identify geographical coverage limitations.
+- Run available tests.
+- Fix integration errors.
+- Build the updated Android application if the existing project supports it.
+
+FINAL OBJECTIVE:
+
+CELESTRA must become an intelligent satellite-assisted navigation companion combining GPS, aerial imagery, street-level imagery, authorized live camera feeds and Earth intelligence.
+
+Preserve the existing CELESTRA identity and functionality.
+
+Do not replace the existing application with a demonstration or mockup.
+
+IMPLEMENT THIS UPGRADE IN THE EXISTING PROJECT.
+[11/30, 5:52 PM] starjudefj: CELESTRA NAVIGATION INTELLIGENCE 3.0
+
+ADVANCED SPATIAL AWARENESS & PREDICTIVE JOURNEY ENGINE
+
+Upgrade the EXISTING CELESTRA application in place.
+
+This is not a new application and not a replacement of the existing navigation system.
+
+1. PRESERVE THE EXISTING ARCHITECTURE
+
+- Inspect the entire existing project before making changes.
+- Preserve existing Google Maps integration, GPS, API configurations, authentication, UI, voice engine and navigation functionality.
+- Reuse existing services wherever possible.
+- Do not remove working functionality.
+- Do not create duplicate GPS or voice systems.
+- Integrate the new capabilities into the existing architecture.
+
+2. CELESTRA SPATIAL INTELLIGENCE
+
+Create an intelligent spatial understanding engine.
+
+CELESTRA must understand:
+
+- Current GPS position.
+- Current street and road name.
+- Nearby streets and intersections.
+- Nearby buildings and landmarks.
+- Direction of travel.
+- Distance to destinations.
+- Position relative to surrounding locations.
+- Road connections and junction structures.
+
+Combine Google Maps data, Places data, GPS and available mapping information.
+
+3. NATURAL LANGUAGE DESTINATION UNDERSTANDING
+
+Allow users to describe destinations naturally.
+
+Examples:
+
+- Take me to the electronics shop after UBA.
+- Find the nearest hospital.
+- Take me to the building opposite the filling station.
+- Find the nearest accessible road to this destination.
+
+Resolve descriptions using Google Places and available location information.
+
+If multiple places match, ask the user to clarify rather than guessing.
+
+4. PREDICTIVE NAVIGATION
+
+Build an intelligent navigation decision engine.
+
+It must:
+
+- Continuously monitor GPS position.
+- Detect route deviations.
+- Automatically recalculate routes.
+- Detect approaching intersections.
+- Announce turns sufficiently early.
+- Understand upcoming maneuvers.
+- Estimate remaining journey time using available traffic information.
+- Detect when GPS accuracy is poor.
+- Avoid unnecessary repeated instructions.
+
+Give contextual instructions rather than generic announcements.
+
+5. ENVIRONMENTAL AWARENESS
+
+Create a nearby-environment intelligence service.
+
+When permitted data is available, identify:
+
+- Shops and businesses.
+- Banks and ATMs.
+- Hospitals and clinics.
+- Fuel stations.
+- Schools.
+- Restaurants.
+- Major junctions.
+- Recognizable landmarks.
+
+Allow questions such as:
+"What is around me?"
+"Where is the nearest bank?"
+"What is that place ahead?"
+
+Never claim to visually recognize a building without supporting visual data.
+
+6. ADVANCED VISUAL NAVIGATION
+
+Upgrade the existing map experience with:
+
+- 3D map presentation where supported.
+- Clear route highlighting.
+- Improved junction visualization.
+- Directional position indicator.
+- Nearby landmark labels.
+- Destination and entrance markers.
+- Satellite map mode.
+- Available Street View imagery.
+
+IMPORTANT: Clearly distinguish historical or provider-supplied Street View imagery from genuinely live camera footage. Do not describe ordinary satellite imagery as live video.
+
+Use available provider imagery and live camera input only when appropriately authorized.
+
+7. CONVERSATIONAL GPS ASSISTANT
+
+Integrate navigation with CELESTRA's existing internal voice personality and voice engine.
+
+Users should be able to ask questions during navigation.
+
+Examples:
+
+- Are we still on the correct road?
+- How far is the destination?
+- What is the next turn?
+- What landmarks are nearby?
+- Find another route.
+- Stop navigation.
+
+CELESTRA must understand these commands in context without requiring the user to repeat the destination.
+
+Do not introduce another TTS provider or replace the existing CELESTRA voice architecture.
+
+8. ARRIVAL INTELLIGENCE
+
+Create an intelligent destination-arrival system.
+
+- Detect arrival using GPS and destination proximity.
+- Account for GPS accuracy.
+- Distinguish arrival near a building from confirmed arrival at its entrance.
+- Use verified entrance information when available.
+- Announce arrival clearly.
+- Offer nearby parking or access information when supported.
+
+9. CONNECTIVITY AND RELIABILITY
+
+- Handle weak internet connections.
+- Preserve available cached map data.
+- Recover gracefully from GPS interruptions.
+- Handle API failures without crashing.
+- Avoid inventing location information.
+- Show when information is unavailable or outdated.
+
+10. SAFETY AND PRIVACY
+
+- Request appropriate Android location permissions.
+- Respect background-location restrictions.
+- Never collect or transmit location without appropriate authorization.
+- Keep navigation interactions simple and hands-free where possible.
+- Do not encourage interaction with the phone while driving.
+
+11. TESTING AND INTEGRATION
+
+Before declaring completion:
+
+- Test GPS tracking.
+- Test route recalculation.
+- Test destination resolution.
+- Test landmark identification.
+- Test voice commands.
+- Test arrival detection.
+- Test weak-network behavior.
+- Test compatibility with existing CELESTRA features.
+
+Fix integration errors rather than hiding them.
+
+FINAL OBJECTIVE
+
+Transform CELESTRA from a conventional GPS application into an intelligent, conversational and context-aware navigation companion.
+
+The existing application must remain functional.
+
+Implement the upgrade using real APIs, real location data and working services. Do not simulate capabilities or claim that an integration works when it has not been implemented and tested.
+[11/30, 6:05 PM] starjudefj: // ============================================================================
+// 1. CORE #7: SUBCONSUMPTION / DREAM CORE (dreamCore.ts)
+// ============================================================================
+
+export interface MemoryEntry {
+  id: string;
+  timestamp: number;
+  text: string;
+  emotionScore: number; // 0.0 (mundane) to 1.0 (high laughter/frustration/breakthrough)
+  tags: string[];
+  consolidated?: boolean;
+}
+
+export interface SharedLore {
+  phrase: string;
+  context: string;
+  firstSeen: number;
+  recallCount: number;
+}
+
+export interface PersonalityWeights {
+  warmth: number;      // 0.0 - 1.0
+  sassiness: number;   // 0.0 - 1.0
+  pidginMix: number;   // 0.0 - 1.0
+  humorTiming: number; // 0.0 - 1.0
+}
+
+export class DreamCore {
+  private readonly MEMORY_KEY = 'celestra_memory_bank';
+  private readonly LORE_KEY = 'celestra_shared_lore';
+  private readonly WEIGHTS_KEY = 'celestra_personality_weights';
+  private readonly REALIZATIONS_KEY = 'celestra_dream_realizations';
+
+  public runIdleDreamCycle(): { realizations: string[]; prunedCount: number } {
+    const memories: MemoryEntry[] = JSON.parse(localStorage.getItem(this.MEMORY_KEY) || '[]');
+    const lore: SharedLore[] = JSON.parse(localStorage.getItem(this.LORE_KEY) || '[]');
+    const weights: PersonalityWeights = JSON.parse(
+      localStorage.getItem(this.WEIGHTS_KEY) ||
+      JSON.stringify({ warmth: 0.75, sassiness: 0.65, pidginMix: 0.7, humorTiming: 0.8 })
+    );
+
+    const now = Date.now();
+    const ONE_DAY = 86_400_000;
+    let prunedCount = 0;
+
+    // 1. Organic Memory Decay: Prune old, low-emotion logistics
+    const survivingMemories = memories.filter((mem) => {
+      const ageDays = (now - mem.timestamp) / ONE_DAY;
+      const retentionScore = mem.emotionScore * 10 - ageDays * 0.5;
+      if (retentionScore < 1.0 && ageDays > 3) {
+        prunedCount++;
+        return false;
+      }
+      return true;
+    });
+
+    // 2. Cross-Temporal Dot-Connecting (Match recent frustrations with older breakthroughs)
+    const recent = survivingMemories.filter((m) => now - m.timestamp < ONE_DAY && !m.consolidated);
+    const archive = survivingMemories.filter((m) => now - m.timestamp >= ONE_DAY);
+    const realizations: string[] = [];
+
+    for (const r of recent) {
+      for (const old of archive) {
+        const overlap = r.tags.filter((t) => old.tags.includes(t));
+        if (overlap.length >= 2) {
+          realizations.push(
+            `Last week we talked about "${old.text.slice(0, 60)}..." — that connects directly to "${r.text.slice(0, 60)}..." via [${overlap.join(', ')}].`
+          );
+        }
+      }
+      r.consolidated = true;
+    }
+
+    // 3. Inside-Joke & Lore Extraction
+    for (const r of recent) {
+      if (r.emotionScore >= 0.8) {
+        const quoted = r.text.match(/"([^"]+)"|'([^']+)'/);
+        const catchphrase = quoted ? (quoted[1] || quoted[2]) : r.tags[0];
+        if (catchphrase && !lore.some((l) => l.phrase.toLowerCase() === catchphrase.toLowerCase())) {
+          lore.push({
+            phrase: catchphrase,
+            context: r.text.slice(0, 100),
+            firstSeen: r.timestamp,
+            recallCount: 0,
+          });
+        }
+      }
+    }
+
+    // 4. Bounded Autonomous Personality Drift
+    const avgEmotion = recent.reduce((acc, m) => acc + m.emotionScore, 0) / (recent.length || 1);
+    if (avgEmotion > 0.7) {
+      weights.sassiness = Math.min(0.95, Number((weights.sassiness + 0.02).toFixed(2)));
+      weights.humorTiming = Math.min(0.95, Number((weights.humorTiming + 0.02).toFixed(2)));
+    } else if (recent.length > 0 && avgEmotion < 0.35) {
+      weights.warmth = Math.min(0.95, Number((weights.warmth + 0.03).toFixed(2)));
+    }
+
+    localStorage.setItem(this.MEMORY_KEY, JSON.stringify(survivingMemories));
+    localStorage.setItem(this.LORE_KEY, JSON.stringify(lore));
+    localStorage.setItem(this.WEIGHTS_KEY, JSON.stringify(weights));
+    if (realizations.length > 0) {
+      localStorage.setItem(this.REALIZATIONS_KEY, JSON.stringify(realizations.slice(-5)));
+    }
+
+    return { realizations, prunedCount };
+  }
+
+  public popMorningOpener(): string | null {
+    const realizations: string[] = JSON.parse(localStorage.getItem(this.REALIZATIONS_KEY) || '[]');
+    if (realizations.length === 0) return null;
+    const next = realizations.shift()!;
+    localStorage.setItem(this.REALIZATIONS_KEY, JSON.stringify(realizations));
+    return `Omo, I was thinking while you were away — ${next}`;
+  }
+}
+
+// ============================================================================
+// 2. LIVE "GIST MODE" BACKCHANNELING (gistBackchannel.ts)
+// ============================================================================
+
+export type BackchannelCue = 'eh' | 'wait_o' | 'no_be_lie' | 'chuckle';
+
+export class GistBackchannelEngine {
+  private audioCtx: AudioContext | null = null;
+  private analyser: AnalyserNode | null = null;
+  private timeBuffer: Float32Array | null = null;
+  private clips: Map<BackchannelCue, HTMLAudioElement> = new Map();
+  private rafId: number | null = null;
+
+  private peakEnergyRecent = 0;
+  private silenceStart = 0;
+  private lastReactionTime = 0;
+  private readonly COOLDOWN_MS = 4500; // Prevent over-reacting
+
+  constructor(clipUrls: Record<BackchannelCue, string>) {
+    (Object.keys(clipUrls) as BackchannelCue[]).forEach((cue) => {
+      const audio = new Audio(clipUrls[cue]);
+      audio.preload = 'auto';
+      audio.volume = 0.65; // Sits naturally underneath user's voice
+      this.clips.set(cue, audio);
+    });
+  }
+
+  public async attachStream(micStream: MediaStream): Promise<void> {
+    this.audioCtx = new AudioContext();
+    if (this.audioCtx.state === 'suspended') {
+      await this.audioCtx.resume(); // Comply with mobile browser gesture rules
+    }
+    const source = this.audioCtx.createMediaStreamSource(micStream);
+    this.analyser = this.audioCtx.createAnalyser();
+    this.analyser.fftSize = 512;
+    source.connect(this.analyser);
+    this.timeBuffer = new Float32Array(this.analyser.fftSize);
+    this.monitorLoop();
+  }
+
+  private monitorLoop = (): void => {
+    if (!this.analyser || !this.timeBuffer) return;
+
+    this.analyser.getFloatTimeDomainData(this.timeBuffer);
+    let sumSquares = 0;
+    for (let i = 0; i < this.timeBuffer.length; i++) {
+      sumSquares += this.timeBuffer[i] * this.timeBuffer[i];
+    }
+    const rms = Math.sqrt(sumSquares / this.timeBuffer.length);
+    const now = performance.now();
+
+    // Track expressive vocal spikes (loudness/emphasis bursts)
+    if (rms > 0.08) {
+      this.peakEnergyRecent = Math.max(this.peakEnergyRecent, rms);
+      this.silenceStart = 0;
+    } else if (rms < 0.02 && this.peakEnergyRecent > 0.11) {
+      // User just paused right after an animated point
+      if (this.silenceStart === 0) this.silenceStart = now;
+      const pauseDuration = now - this.silenceStart;
+
+      if (
+        pauseDuration >= 220 &&
+        pauseDuration <= 420 &&
+        now - this.lastReactionTime > this.COOLDOWN_MS
+      ) {
+        const cue: BackchannelCue =
+          this.peakEnergyRecent > 0.22 ? 'wait_o' :
+          this.peakEnergyRecent > 0.16 ? 'no_be_lie' : 'eh';
+
+        this.triggerReaction(cue);
+        this.lastReactionTime = now;
+        this.peakEnergyRecent = 0;
+      }
+    }
+
+    this.rafId = requestAnimationFrame(this.monitorLoop);
+  };
+
+  private triggerReaction(cue: BackchannelCue): void {
+    const clip = this.clips.get(cue);
+    if (clip) {
+      clip.currentTime = 0;
+      clip.play().catch(() => {});
+    }
+  }
+
+  public stop(): void {
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    this.audioCtx?.close();
+  }
+}
+
+// ============================================================================
+// 3. PEER-TO-PEER "KINSHIP MESH" (kinshipMesh.ts)
+// ============================================================================
+
+export interface KinshipPacket {
+  type: 'PRONUNCIATION_SYNC' | 'LORE_EXCHANGE' | 'BANTER_TURN';
+  senderName: string;
+  payload: unknown;
+}
+
+export class KinshipMesh {
+  private pc: RTCPeerConnection;
+  private channel: RTCDataChannel | null = null;
+  private localName: string;
+
+  constructor(localName = 'CELESTRA-Prime') {
+    this.localName = localName;
+    this.pc = new RTCPeerConnection({
+      iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+    });
+
+    this.pc.ondatachannel = (event) => {
+      this.channel = event.channel;
+      this.wireChannel(this.channel);
+    };
+  }
+
+  // Step 1 (Host phone): Generate compact offer string for QR code
+  public async createInviteToken(): Promise<string> {
+    this.channel = this.pc.createDataChannel('celestra-kinship');
+    this.wireChannel(this.channel);
+
+    const offer = await this.pc.createOffer();
+    await this.pc.setLocalDescription(offer);
+    await this.waitForIceGathering();
+    return this.compressSDP(this.pc.localDescription!);
+  }
+
+  // Step 2 (Guest phone): Scan Host QR -> generate compact answer token
+  public async acceptInviteToken(inviteToken: string): Promise<string> {
+    const offer = await this.decompressSDP(inviteToken);
+    await this.pc.setRemoteDescription(offer);
+    const answer = await this.pc.createAnswer();
+    await this.pc.setLocalDescription(answer);
+    await this.waitForIceGathering();
+    return this.compressSDP(this.pc.localDescription!);
+  }
+
+  // Step 3 (Host phone): Scan Guest QR -> P2P link goes live
+  public async completeHandshake(answerToken: string): Promise<void> {
+    const answer = await this.decompressSDP(answerToken);
+    await this.pc.setRemoteDescription(answer);
+  }
+
+  private wireChannel(dc: RTCDataChannel): void {
+    dc.onopen = () => {
+      // Immediately sync local pronunciation overrides upon linkup
+      const localLexicon = JSON.parse(localStorage.getItem('celestra_voice_lexicon') || '{}');
+      this.send({
+        type: 'PRONUNCIATION_SYNC',
+        senderName: this.localName,
+        payload: localLexicon,
+      });
+    };
+
+    dc.onmessage = (e) => {
+      const packet: KinshipPacket = JSON.parse(e.data);
+      this.handleIncomingPacket(packet);
+    };
+  }
+
+  private handleIncomingPacket(packet: KinshipPacket): void {
+    if (packet.type === 'PRONUNCIATION_SYNC') {
+      const current = JSON.parse(localStorage.getItem('celestra_voice_lexicon') || '{}');
+      const merged = { ...(packet.payload as Record<string, string>), ...current };
+      localStorage.setItem('celestra_voice_lexicon', JSON.stringify(merged));
+    } else if (packet.type === 'BANTER_TURN') {
+      window.dispatchEvent(new CustomEvent('celestra:kinship-banter', { detail: packet }));
+    }
+  }
+
+  public send(packet: KinshipPacket): void {
+    if (this.channel?.readyState === 'open') {
+      this.channel.send(JSON.stringify(packet));
+    }
+  }
+
+  private waitForIceGathering(): Promise<void> {
+    return new Promise((resolve) => {
+      if (this.pc.iceGatheringState === 'complete') return resolve();
+      const check = () => {
+        if (this.pc.iceGatheringState === 'complete') {
+          this.pc.removeEventListener('icegatheringstatechange', check);
+          resolve();
+        }
+      };
+      this.pc.addEventListener('icegatheringstatechange', check);
+      setTimeout(resolve, 1500); // Fast fallback on local Wi-Fi
+    });
+  }
+
+  private async compressSDP(desc: RTCSessionDescriptionInit): Promise<string> {
+    const stream = new Blob([JSON.stringify(desc)]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    const buf = await new Response(stream).arrayBuffer();
+    return btoa(String.fromCharCode(...new Uint8Array(buf)));
+  }
+
+  private async decompressSDP(token: string): Promise<RTCSessionDescriptionInit> {
+    const bytes = Uint8Array.from(atob(token), (c) => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const text = await new Response(stream).text();
+    return JSON.parse(text);
+  }
+}
+
+// ============================================================================
+// 4. UNIFIED ORCHESTRATOR (celestraCpuV4.ts)
+// ============================================================================
+
+export class CelestraCPUv4 {
+  public dream = new DreamCore();
+  public gist: GistBackchannelEngine;
+  public mesh = new KinshipMesh('CELESTRA-PH');
+  private idleTimer: number | null = null;
+
+  constructor(reactionAudioMap: Record<BackchannelCue, string>) {
+    this.gist = new GistBackchannelEngine(reactionAudioMap);
+    this.resetIdleWatchdog();
+  }
+
+  public resetIdleWatchdog(): void {
+    if (this.idleTimer) window.clearTimeout(this.idleTimer);
+    // Trigger Subconscious Dream cycle after 30 minutes of silence
+    this.idleTimer = window.setTimeout(() => {
+      const report = this.dream.runIdleDreamCycle();
+      console.info('[CELESTRA DreamCore] Consolidated:', report);
+    }, 30 * 60 * 1000);
+  }
+
+  public onUserWakeApp(): string | null {
+    this.resetIdleWatchdog();
+    return this.dream.popMorningOpener();
+  }
+}
+[11/30, 6:28 PM] starjudefj: CELESTRA AI — UNIVERSAL ECOSYSTEM v4.0 + AMBIENT INTELLIGENCE + ADVANCED INTELLIGENCE SUITE
+
+MISSION
+
+Upgrade the existing CELESTRA AI application in place.
+
+This is a cumulative integration upgrade, NOT a new application or a complete rewrite.
+
+Preserve existing functionality, architecture, databases, authentication, APIs, voice engine and working integrations.
+
+1. PROTECTED MODULES
+
+Do not modify, replace, disconnect or overwrite:
+
+- Clear Chat
+- CELESTRA Global Vision (GPS + Camera)
+
+These modules have already received their upgrades.
+
+2. UNIVERSAL DEVICE ECOSYSTEM v4.0
+
+Transform the existing Universal Device Ecosystem into an advanced universal device discovery, pairing, management and control platform.
+
+A. Universal Discovery Engine
+
+- Discover compatible devices through Bluetooth and Wi-Fi.
+- Identify manufacturers, models and device categories.
+- Support manual device addition.
+- Maintain a searchable device catalogue.
+- Identify connection capabilities and compatibility.
+
+B. Multi-Protocol Connection Engine
+
+Implement independent adapters for:
+
+- Infrared (IR)
+- Bluetooth Classic
+- Bluetooth Low Energy
+- Wi-Fi and local network protocols
+- Matter-compatible smart devices
+- Manufacturer-authorized APIs
+- Compatible external IR bridges and smart hubs.
+
+Never report a connection as successful unless it has actually been established.
+
+C. Universal Remote Engine
+
+Support compatible:
+
+- Smart and traditional televisions.
+- Electric fans.
+- Bluetooth speakers and soundbars.
+- GOtv and DStv decoders.
+- Other compatible set-top boxes.
+- Air conditioners.
+- Smart lighting.
+- Projectors.
+- Other supported household appliances.
+
+Provide dedicated control interfaces for each device.
+
+D. IR Learning and Remote Profiles
+
+- Learn authorized infrared commands using compatible hardware.
+- Save remote configurations.
+- Match manufacturers and models.
+- Support customizable remote layouts.
+- Allow users to import and manage compatible profiles.
+
+E. Smart Control Centre
+
+Provide:
+
+- Power controls.
+- Volume controls.
+- Channel navigation.
+- Menu and navigation buttons.
+- Fan speed and oscillation controls.
+- Lighting controls.
+- Temperature controls.
+- Device-specific advanced controls.
+
+Only expose commands supported by the actual device.
+
+F. Parallel Device Management
+
+Allow multiple compatible devices to be discovered, monitored and controlled concurrently.
+
+Implement:
+
+- Asynchronous execution.
+- Independent device sessions.
+- Command queues.
+- Resource coordination.
+- Connection recovery.
+- Failure isolation.
+- Conflict prevention.
+
+A failure in one device must not interrupt other device operations.
+
+G. Voice Intelligence
+
+Use the existing CELESTRA voice engine.
+
+Understand commands such as:
+
+"Celestra, switch on the television."
+
+"Celestra, increase the fan speed."
+
+"Celestra, turn on the speaker and television simultaneously."
+
+"Celestra, switch off all supported connected devices."
+
+Do not introduce another external TTS provider.
+
+3. CELESTRA AMBIENT INTELLIGENCE — NEW CORE ENGINE
+
+Create an intelligent environmental awareness and automation engine that connects CELESTRA's supported device ecosystem into one coordinated experience.
+
+A. Ambient Awareness
+
+With user permission, allow CELESTRA to understand available environmental information through:
+
+- Connected smart sensors.
+- Temperature sensors.
+- Light sensors.
+- Motion sensors.
+- Device operating states.
+- Time and user-defined schedules.
+- Supported environmental APIs.
+
+Do not claim access to sensors or environmental information that is unavailable.
+
+B. Intelligent Environment Control
+
+Allow CELESTRA to coordinate connected devices according to user-defined conditions.
+
+Examples:
+
+"Prepare my room."
+
+CELESTRA executes the user's selected routine:
+
+- Switch on compatible lights.
+- Turn on the fan.
+- Connect the speaker.
+- Prepare the television.
+
+"Make the room comfortable."
+
+CELESTRA checks available temperature information and operates compatible devices according to the user's settings.
+
+"Good night, Celestra."
+
+CELESTRA executes the selected nighttime routine, such as switching off lights and supported appliances.
+
+C. Predictive Automation
+
+Develop an optional learning engine that:
+
+- Learns user-approved routines.
+- Identifies repeated device-control patterns.
+- Suggests useful automations.
+- Adapts to approved schedules.
+- Recognizes frequently used device combinations.
+
+Never silently activate a new automation without user approval.
+
+D. Environmental Event Detection
+
+When compatible sensors are available, recognize:
+
+- Changes in room temperature.
+- Changes in lighting conditions.
+- Supported motion events.
+- Device disconnections.
+- Unusual device operating states.
+
+Generate relevant notifications and recommendations.
+
+E. Intelligent Multi-Device Coordination
+
+Allow Ambient Intelligence to execute several independent device operations simultaneously.
+
+For example:
+
+User: "Celestra, prepare my entertainment environment."
+
+Execution:
+
+1. Turn on the compatible television.
+2. Connect the speaker.
+3. Prepare the selected decoder.
+4. Set the preferred lighting.
+5. Report which operations succeeded or failed.
+
+Use parallel execution wherever device dependencies permit.
+
+F. Ambient Profiles
+
+Provide customizable environments:
+
+- Home Mode.
+- Entertainment Mode.
+- Relaxation Mode.
+- Study Mode.
+- Night Mode.
+- Away Mode.
+- Custom Mode.
+
+Each profile should contain user-configurable device actions.
+
+G. User Control and Safety
+
+- Provide manual override.
+- Require authorization for new automations.
+- Prevent unsafe or conflicting device commands.
+- Protect sensitive device credentials.
+- Allow users to pause Ambient Intelligence.
+- Maintain an understandable automation history.
+
+4. UPGRADE OTHER INTELLIGENCE MODULES
+
+VERIFY MULTIMODAL MODELS
+
+- Test supported image, audio, video and text capabilities.
+- Verify model availability.
+- Detect failed API connections.
+- Provide diagnostics and capability reports.
+
+CYBER DEFENCE
+
+- Detect suspicious application activity.
+- Monitor permissions and network connections.
+- Protect authentication credentials.
+- Identify insecure API configurations.
+- Provide security alerts and recovery procedures.
+
+SUPER REASONING STUDIO
+
+- Parallelize independent reasoning tasks.
+- Compare multiple model responses.
+- Detect contradictions.
+- Verify factual claims.
+- Produce one coherent answer.
+- Monitor execution time and response quality.
+
+AUTONOMOUS EVOLUTION ENGINE
+
+- Monitor application performance.
+- Identify improvement opportunities.
+- Run isolated tests before deployment.
+- Maintain version history.
+- Support rollback.
+- Never silently modify protected modules or production code.
+
+5. UNIFIED PARALLEL EXECUTION ARCHITECTURE
+
+All independent CELESTRA operations should execute simultaneously wherever practical.
+
+Implement:
+
+- Asynchronous task execution.
+- Independent service workers.
+- Non-blocking API requests.
+- Shared resource coordination.
+- Intelligent scheduling.
+- Timeout management.
+- Retry policies.
+- Failure isolation.
+- Result aggregation.
+
+Ambient Intelligence, device control, reasoning and other independent services should not unnecessarily block one another.
+
+Maintain application responsiveness and prevent resource exhaustion.
+
+6. INTEGRATION AND PRESERVATION RULES
+
+Before implementation:
+
+1. Inspect the complete existing codebase.
+2. Identify existing implementations and dependencies.
+3. Reuse working components.
+4. Identify missing hardware capabilities.
+5. Preserve existing authentication and databases.
+6. Implement changes incrementally.
+7. Test each integration.
+8. Run regression tests.
+9. Verify protected modules remain unchanged.
+10. Report completed features and hardware limitations.
+
+Do not create fake integrations, simulated connections presented as real, imaginary compatibility or fabricated test results.
+
+Do not introduce unnecessary dependencies or duplicate existing engines.
+
+FINAL OBJECTIVE
+
+Transform CELESTRA into an intelligent personal command centre that can:
+
+- Understand natural-language instructions.
+- Discover compatible devices.
+- Connect through multiple communication protocols.
+- Control compatible household appliances.
+- Coordinate multiple devices simultaneously.
+- Understand available environmental conditions.
+- Automate user-approved routines.
+- Learn user-approved preferences.
+- Coordinate its intelligence systems in parallel.
+
+Deliver a unified, expandable and production-ready CELESTRA experience without destroying existing working functionality.
+[11/30, 7:48 PM] starjudefj: CELESTRA UNIVERSAL DEVICE AGENT 1.0
+
+ADVANCED ANDROID PHONE OPERATION SYSTEM
+
+MISSION
+
+Upgrade the existing CELESTRA AI application in place. Transform its device agent into an advanced natural-language Android phone operator.
+
+This is NOT a new application. Preserve the existing CELESTRA architecture, AI engine, voice personality, memory, settings, navigation, GPS and other existing capabilities.
+
+1. UNIVERSAL APP DISCOVERY
+
+Implement an Android application discovery and launch system.
+
+Requirements:
+
+- Discover installed and launchable applications using supported Android APIs.
+- Resolve application names from natural-language commands.
+- Launch applications through their supported intents.
+- Support application switching and navigation.
+- Maintain an application capability registry.
+- Detect unavailable or unsupported applications.
+
+2. UNIVERSAL SCREEN INTERACTION
+
+Implement an explicitly user-enabled Android AccessibilityService where appropriate and permitted.
+
+Capabilities:
+
+- Inspect accessible screen elements.
+- Understand visible text and controls.
+- Identify buttons, input fields and scrollable regions.
+- Click accessible controls.
+- Scroll vertically and horizontally.
+- Enter text into appropriate fields.
+- Navigate back and forward.
+- Switch applications.
+- Detect loading states.
+- Verify whether requested actions succeeded.
+
+Never assume an action succeeded without checking its result.
+
+3. SOCIAL MEDIA AGENT
+
+Support compatible interactions with:
+
+- WhatsApp
+- Facebook
+- TikTok
+- Instagram
+- YouTube
+- Other installed applications.
+
+Examples:
+
+- Open an application.
+- Search for a person, page or public topic.
+- Navigate feeds.
+- Scroll content.
+- Open videos.
+- Control playback.
+- Read accessible information.
+- Summarize displayed content.
+
+Respect each application's permissions, restrictions and terms.
+
+4. COMMUNICATION AGENT
+
+Support:
+
+- Contact discovery.
+- Conversation navigation.
+- Message composition.
+- Message previews.
+- Voice-to-text composition.
+- User-approved message sending.
+- Reading permitted notifications.
+
+Require confirmation before sending messages, making calls or sharing private information.
+
+5. UNIVERSAL MEDIA ENGINE
+
+Integrate:
+
+- Android MediaSession controls.
+- Supported music player integrations.
+- Authorized local audio file access.
+- Audio search by title and artist.
+- Playlist discovery.
+- Playback, pause, resume and next track.
+- Volume controls.
+
+Prioritize CELESTRA's existing downloaded audio library when requested.
+
+6. GOOGLE AND WEB AGENT
+
+Support:
+
+- Google Search.
+- Website navigation.
+- Search-result extraction.
+- Webpage reading.
+- Information summarization.
+- YouTube search.
+- Permitted file downloads.
+- Link opening and sharing.
+
+7. PHONE SYSTEM CONTROL
+
+Integrate supported Android APIs for:
+
+- Brightness.
+- Volume.
+- Bluetooth.
+- Wi-Fi settings.
+- Camera launch.
+- Contacts.
+- Calls.
+- Notifications.
+- Files.
+- Alarms.
+- Timers.
+- Calendar.
+- GPS and navigation.
+- Display settings.
+
+Where direct control is restricted, open the appropriate Android settings interface and guide the user.
+
+8. INTELLIGENT TASK PLANNER
+
+Every instruction must pass through:
+
+1. Natural-language understanding.
+2. Intent classification.
+3. Entity and application identification.
+4. Permission verification.
+5. Task planning.
+6. Execution.
+7. Result verification.
+8. Natural-language reporting.
+
+Support multi-step commands without requiring the user to explain every individual action.
+
+9. PARALLEL EXECUTION
+
+Use concurrent processing for independent operations:
+
+- Intent interpretation.
+- Application discovery.
+- Search preparation.
+- Context retrieval.
+- Permission checks.
+- Task preparation.
+
+Use a single coordinated execution controller for conflicting screen interactions.
+
+Never allow multiple agents to fight for control of the same screen.
+
+10. VISUAL SCREEN INTELLIGENCE
+
+Use authorized accessibility information first, with optional user-authorized visual understanding where supported.
+
+CELESTRA should recognize:
+
+- Current application.
+- Current screen.
+- Available controls.
+- Visible text.
+- Navigation state.
+- Task progress.
+- Errors and unexpected dialogs.
+
+Do not capture or transmit screen content unnecessarily.
+
+11. AUTONOMOUS VOICE OPERATION
+
+Integrate with CELESTRA's existing native voice personality and speech engine.
+
+Support commands such as:
+
+"CELESTRA, open WhatsApp."
+
+"Find Tega and prepare a greeting."
+
+"Open TikTok and search Superman Aura."
+
+"Play my downloaded music."
+
+"Open Google and research this topic."
+
+"Find my downloaded PDF."
+
+"Open Facebook and summarize this post."
+
+"Return to the previous application."
+
+CELESTRA must provide spoken feedback and remain responsive while tasks execute.
+
+12. SECURITY AND USER CONTROL
+
+- Request permissions transparently.
+- Never bypass Android security.
+- Never secretly monitor applications.
+- Never collect passwords or authentication codes.
+- Require confirmation for consequential actions.
+- Allow the user to pause or stop automation.
+- Respect private and protected application screens.
+- Keep sensitive data local whenever practical.
+
+13. EXISTING PROJECT PRESERVATION
+
+Before implementation:
+
+- Inspect the complete existing codebase.
+- Identify existing device-control functionality.
+- Reuse existing services.
+- Resolve conflicting implementations.
+- Avoid duplicate permission systems.
+- Preserve existing application settings.
+- Preserve the existing CELESTRA voice engine.
+- Integrate the new agent into the existing architecture.
+
+Do not generate imaginary APIs or claim unsupported features are implemented.
+
+14. FINAL ACCEPTANCE TEST
+
+Demonstrate actual operation on the target Android device:
+
+A. Launch an installed application by voice.
+
+B. Navigate an accessible application screen.
+
+C. Search TikTok for a requested public topic.
+
+D. Play an authorized local audio file.
+
+E. Find a contact and prepare a message.
+
+F. Open Google and perform a search.
+
+G. Navigate between applications.
+
+H. Recover gracefully when an application or permission is unavailable.
+
+I. Verify every completed operation.
+
+FINAL OBJECTIVE:
+
+CELESTRA must become a unified, intelligent, permission-based Android device agent capable of understanding natural language and operating supported phone applications and system functions on the user's behalf.
+
+Integrate everything into the existing CELESTRA project rather than creating a disconnected demonstration.
+[11/30, 8:16 PM] starjudefj: CELESTRA ONE-QUESTION IDENTITY GATE 1.0
+
+IN-PLACE SYSTEM UPGRADE
+
+Upgrade the existing CELESTRA AI application by integrating a Live Camera Identity Verification Engine.
+
+1. LIVE CAMERA
+
+- Integrate Android CameraX.
+- Request camera permission.
+- Support real-time face detection.
+- Provide a clear camera interface.
+- Do not save camera images without explicit authorization.
+
+2. ONE-QUESTION VERIFICATION
+
+When a person voluntarily starts identity verification:
+
+- Ask one simple question: "What is your middle name?"
+- Accept spoken or typed answers.
+- Send the claimed identity information to an authorized identity verification provider.
+- Do not treat the answer alone as proof of identity.
+
+3. PROVIDER INTEGRATION
+
+Create a unified API gateway supporting approved providers:
+
+- Smile ID
+- Prembly
+- Dojah
+- Jumio
+
+Use their documented identity verification and liveness APIs.
+Require provider credentials, consent and lawful authorization.
+
+4. VERIFICATION ENGINE
+
+- Perform authorized facial matching.
+- Perform liveness verification.
+- Validate the claimed identity against permitted records.
+- Return verified, failed or inconclusive status.
+- Never invent missing identity information.
+
+5. RESULT INTERFACE
+
+Display:
+
+- Verification status.
+- Verified name, where authorized.
+- Other identity attributes explicitly authorized for disclosure.
+- Verification provider.
+- Verification timestamp.
+
+6. SECURITY
+
+- Encrypt sensitive information.
+- Apply strict access controls.
+- Do not identify unsuspecting strangers.
+- Do not expose identity records without authorization.
+- Provide deletion and consent-withdrawal mechanisms.
+
+7. ENGINEERING REQUIREMENTS
+
+- Inspect the existing CELESTRA codebase before modifications.
+- Preserve existing functionality, UI and authentication.
+- Do not replace existing voice, GPS, memory or AI systems.
+- Reuse existing architecture and dependencies.
+- Keep camera processing asynchronous.
+- Run independent permitted tasks concurrently.
+- Add proper error handling and API verification.
+- Never simulate successful verification.
+- Deliver complete integration code and deployment instructions.
+
+The result must be a working Android-compatible CELESTRA module, not a visual prototype.
+[11/30, 8:21 PM] starjudefj: CELESTRA — INDEPENDENT CAMERA INTELLIGENCE MODULE 2.0
+
+COMPLETE IN-PLACE INTEGRATION UPGRADE
+
+1. UPGRADE OBJECTIVE
+
+Upgrade the existing CELESTRA camera ecosystem by integrating the new Camera Intelligence Module as an independent, switchable feature.
+
+This is an IN-PLACE UPGRADE. Do not rebuild the application or replace existing camera systems.
+
+2. NON-NEGOTIABLE PRESERVATION RULES
+
+- Do not interfere with existing camera operations.
+- Do not disable, replace or overwrite existing camera features.
+- Do not interrupt video recording, image capture, scanning or other camera-based tasks.
+- Preserve existing camera permissions, configurations and functionality.
+- Do not take exclusive camera control unnecessarily.
+- Coordinate camera access through a shared resource manager.
+- If simultaneous camera access is unsupported, schedule access safely without unexpectedly interrupting another active task.
+
+3. THREE ACTIVATION METHODS
+
+Implement three independent ways to control the new module:
+
+A. MANUAL ACTIVATION
+Provide a dedicated ON/OFF switch inside the CELESTRA interface.
+
+B. VOICE ACTIVATION
+Support commands including:
+
+- "Celestra, activate identity intelligence."
+- "Celestra, deactivate identity intelligence."
+- "Celestra, turn identity intelligence on."
+- "Celestra, turn identity intelligence off."
+
+C. TEXT ACTIVATION
+Allow users to type:
+
+- Activate identity intelligence.
+- Deactivate identity intelligence.
+- Turn identity intelligence on.
+- Turn identity intelligence off.
+
+All three methods must control the same activation state.
+
+4. INDEPENDENT MODULE ARCHITECTURE
+
+Create a separate module:
+
+CameraIntelligenceManager
+
+Required components:
+
+- CameraIntelligenceService
+- CameraResourceCoordinator
+- CameraActivationController
+- CameraVoiceCommandHandler
+- CameraTextCommandHandler
+- CameraModuleSettings
+- CameraSessionMonitor
+
+The module must have its own lifecycle, configuration and activation state.
+
+5. SIMULTANEOUS CAMERA OPERATIONS
+
+Allow existing camera capabilities and the new intelligence module to operate simultaneously whenever the Android camera hardware and APIs permit.
+
+Implement:
+
+- Camera resource coordination.
+- Session-state monitoring.
+- Safe resource sharing.
+- Conflict detection.
+- Graceful fallback.
+- Automatic recovery when camera resources become available.
+
+Never forcibly terminate another active camera operation.
+
+6. ACTIVATION STATE
+
+Use a centralized state:
+
+cameraIntelligenceEnabled = true/false
+
+Manual controls, voice commands and typed commands must update this same state.
+
+Deactivation must stop only this module, not the entire camera system.
+
+7. SECURITY AND PRIVACY
+
+- Respect Android camera permissions.
+- Never bypass device security.
+- Clearly indicate when camera analysis is active.
+- Do not identify people without an appropriate lawful basis and their consent.
+- Protect captured images and biometric information.
+- Provide controls for disabling analysis and deleting associated data.
+
+8. USER INTERFACE
+
+Add a dedicated Camera Intelligence control panel with:
+
+- ON/OFF switch.
+- Current activation status.
+- Voice-control availability.
+- Text-command availability.
+- Camera-resource status.
+- Privacy controls.
+
+9. DEVELOPMENT REQUIREMENTS
+
+Before implementation:
+
+1. Inspect the entire existing CELESTRA codebase.
+2. Identify all existing camera services and dependencies.
+3. Map camera permissions and active camera sessions.
+4. Identify compatibility conflicts.
+5. Integrate the new module without replacing existing functionality.
+6. Test existing camera features before and after integration.
+7. Test manual, voice and text activation independently.
+8. Test simultaneous operation and camera-resource conflicts.
+9. Confirm that deactivation affects only the new module.
+
+FINAL DIRECTIVE
+
+Integrate this upgrade into the existing CELESTRA AI ecosystem.
+
+Do not create a separate application.
+
+Do not remove existing abilities.
+
+Do not rewrite working camera functionality.
+
+The final result must be a modular, independently switchable Camera Intelligence system controlled manually, by voice or by typing, while preserving every existing camera operation.
+
+CELESTRA PRINCIPLE: ONE CAMERA ECOSYSTEM. MULTIPLE INDEPENDENT INTELLIGENCE MODULES. ZERO UNWANTED INTERFERENCE.

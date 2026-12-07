@@ -1,0 +1,552 @@
+[11/18, 11:43 PM] starjudefj: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELESTRA V33 - FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',sans-serif;height:100vh;display:flex;flex-direction:column;background:#05010a;color:white}
+header{padding:14px 16px 8px;text-align:center;background:linear-gradient(180deg,#05010a,#1a0a2e)}
+.logo{width:95px;height:95px;border-radius:50%;background:linear-gradient(160deg,#0ea5e9,#7c3aed,#ec4899,#f59e0b,#22c55e);display:flex;align-items:center;justify-content:center;margin:8px auto;font-size:36px;box-shadow:0 0 40px #7c3aed}
+header b{font-size:27px;letter-spacing:8px;background:linear-gradient(90deg,#0ea5e9,#7c3aed,#ec4899,#f59e0b,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{margin:4px 0 0;font-size:15px}
+.iconsBar{display:flex;gap:8px;padding:10px 12px;overflow:auto;background:#0b0714;border-bottom:1px solid #222}
+.iconItem{min-width:72px;text-align:center;padding:8px 6px;border-radius:14px;background:#1e1b2e;border:1px solid #333;cursor:pointer;flex-shrink:0}
+.iconItem.active{background:linear-gradient(135deg,#7f1d1d,#f59e0b,#14532d);border-color:#ef4444}
+.iconItem .emoji{font-size:22px}
+.iconItem .label{font-size:10px;font-weight:800;margin-top:3px}
+.iconItem .sub{font-size:8px;opacity:.7}
+.topBar{margin:10px 16px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#7f1d1d,#991b1b,#7c3aed,#14532d);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}
+.topBar button{padding:8px 12px;border:none;border-radius:20px;background:white;color:#7f1d1d;font-weight:900;cursor:pointer}
+.powerBar{margin:8px 16px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#0f172a,#312e81,#7c3aed,#14532d);display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.ruleBar{margin:8px 16px 0;padding:8px 12px;border-radius:14px;background:linear-gradient(90deg,#7f1d1d,#f59e0b,#14532d);display:flex;justify-content:center;font-size:11px;font-weight:800;text-align:center}
+.chat{flex:1;overflow:auto;padding:14px}
+.msg{max-width:92%;padding:12px 14px;border-radius:20px;margin:10px 0;line-height:1.6;white-space:pre-wrap;font-size:15px;word-break:break-word}
+.me{background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:white;margin-left:auto;border-bottom-right-radius:5px}
+.ai{background:#1e1b2e;color:white;border-bottom-left-radius:5px}
+.ai .card{background:#0b0714;border:1px solid #333;padding:10px;border-radius:14px;margin-top:8px}
+.ai img{max-width:100%;border-radius:14px;margin-top:8px}
+.ai video{max-width:100%;border-radius:14px}
+.vaultBox{background:#000;color:#00ff88;padding:12px;border-radius:12px;border:1px solid #ef4444;font-family:monospace;font-size:12px;white-space:pre-wrap;margin-top:8px}
+.powerBox{background:linear-gradient(135deg,#0f172a,#312e81);padding:12px;border-radius:12px;border:1px solid #7c3aed;font-size:13px;margin-top:8px}
+.protectBox{background:linear-gradient(135deg,#14532d,#052e16);padding:12px;border-radius:12px;border:1px solid #22c55e;font-size:13px;margin-top:8px}
+.advanceBox{background:linear-gradient(135deg,#312e81,#7c3aed,#14532d);padding:12px;border-radius:12px;border:1px solid #f59e0b;font-size:13px;margin-top:8px}
+.globalBox{background:linear-gradient(135deg,#0ea5e9,#7c3aed,#22c55e);padding:12px;border-radius:12px;border:1px solid white;font-size:13px;margin-top:8px}
+.hackerBox{background:linear-gradient(135deg,#000,#7f1d1d,#000);padding:12px;border-radius:12px;border:1px solid #ef4444;font-size:13px;margin-top:8px}
+.pointBox{background:linear-gradient(135deg,#f59e0b,#7c3aed,#14532d);padding:12px;border-radius:12px;border:2px solid #f59e0b;font-size:13px;margin-top:8px}
+.defenseBox{background:linear-gradient(135deg,#14532d,#000,#7f1d1d);padding:12px;border-radius:12px;border:2px solid #22c55e;font-size:13px;margin-top:8px}
+.input{display:flex;gap:8px;padding:12px;background:#0b0714;border-top:1px solid #222;align-items:center}
+.input .pill{flex:1;display:flex;align-items:center;gap:6px;background:#1e1b2e;border-radius:28px;padding:4px 6px 4px 12px;border:1px solid #333}
+.input .pill input{flex:1;padding:10px 4px;border:none;outline:none;background:transparent;font-size:15px;color:white}
+.icon{width:40px;height:40px;border-radius:50%;border:none;background:#1e1b2e;color:white;font-size:17px;cursor:pointer}
+.send{background:linear-gradient(135deg,#0ea5e9,#7c3aed,#ec4899);color:white}
+.typing{color:#00ff88;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">👑🦁🌍</div>
+<b>CELESTRA V33</b>
+<p id="greet">Hello, Creator</p>
+<small>Fake Copy Icon - ONLY For Hacking Systems & Defense - Not For Image, Video, Chat</small>
+</header>
+
+<div class="iconsBar">
+<div class="iconItem" onclick="switchIcon('chat')"><div class="emoji">💬</div><div class="label">CHAT</div><div class="sub">Talk</div></div>
+<div class="iconItem" onclick="switchIcon('image')"><div class="emoji">🖼️</div><div class="label">IMAGE</div><div class="sub">Generate</div></div>
+<div class="iconItem" onclick="switchIcon('video')"><div class="emoji">🎬</div><div class="label">VIDEO</div><div class="sub">Generate</div></div>
+<div class="iconItem" onclick="switchIcon('voice')"><div class="emoji">🎤</div><div class="label">VOICE</div><div class="sub">Speak</div></div>
+<div class="iconItem active" id="fakeIcon" onclick="switchIcon('fake')"><div class="emoji">👁️🛡️</div><div class="label">FAKE COPY</div><div class="sub">HACKING & DEFENSE ONLY</div></div>
+<div class="iconItem" onclick="switchIcon('creator')"><div class="emoji">🔐</div><div class="label">CREATOR</div><div class="sub">PIN 7777</div></div>
+</div>
+
+<div class="topBar"><span>🔐 <span id="modeStatus">CREATOR: LOCKED</span></span><button id="unlockBtn" onclick="askCreator()">🔐 UNLOCK CREATOR</button></div>
+<div class="powerBar"><span>🛡️ DEFENSE: <span id="powerStatus">ICON: FAKE COPY - HACKING & DEFENSE ONLY</span></span><span id="threat">DEFENSE: LOCKED</span></div>
+<div class="ruleBar"><span id="ruleText">🛡️ FAKE COPY ICON - ONLY FOR HACKING SYSTEMS & DEFENSE - NO OTHER USE - CREATOR ONLY</span></div>
+<div class="chat" id="chat"></div>
+<div class="input">
+<button class="icon" onclick="switchIcon('voice')">🎤</button>
+<div class="pill"><input type="text" id="t" placeholder='Fake Copy Icon - Only Hacking Systems & Defense - Type org...' onkeydown="if(event.key==='Enter')send()"></div>
+<button class="icon" onclick="switchIcon('fake')" title="Fake Copy - Hacking & Defense Only">👁️</button>
+<button class="icon send" onclick="send()">➤</button>
+</div>
+<script>
+let store = JSON.parse(localStorage.getItem('celestra_V33_DEFENSE_ONLY') || '{"name":"Creator","chats":[],"creator":false,"icon":"fake"}');
+let GLOBAL_MEMORY = JSON.parse(localStorage.getItem('celestra_GLOBAL_MEMORY_V33') || '[]');
+let CREATOR_PIN="7777";
+let CURRENT_ICON = store.icon || 'fake';
+function save(){ store.icon=CURRENT_ICON; localStorage.setItem('celestra_V33_DEFENSE_ONLY', JSON.stringify(store)); localStorage.setItem('celestra_GLOBAL_MEMORY_V33', JSON.stringify(GLOBAL_MEMORY)); }
+function switchIcon(icon){
+  CURRENT_ICON=icon; save();
+  document.querySelectorAll('.iconItem').forEach(el=>el.classList.remove('active'));
+  if(icon==='fake') document.getElementById('fakeIcon').classList.add('active');
+  if(icon==='creator'){ askCreator(); return; }
+  if(icon==='image'){ add('ai',`CELESTRA ICONS\n\n🖼️ IMAGE ICON - For Image Only.\n\nFake Copy Icon no be for image. Fake Copy Icon na ONLY for Hacking Systems & Defense.\n\nType "image lion" for image.`); return; }
+  if(icon==='video'){ add('ai',`CELESTRA ICONS\n\n🎬 VIDEO ICON - For Video Only.\n\nFake Copy Icon no be for video. Fake Copy Icon na ONLY for Hacking Systems & Defense.`); return; }
+  if(icon==='voice'){ add('ai',`CELESTRA ICONS\n\n🎤 VOICE ICON - For Voice Only.\n\nFake Copy Icon na ONLY for Hacking Systems & Defense.`); return; }
+  if(icon==='chat'){ add('ai',`CELESTRA ICONS\n\n💬 CHAT ICON - For Talk Only.\n\nFake Copy Icon na ONLY for Hacking Systems & Defense.`); return; }
+  if(icon==='fake'){
+    add('ai',`CELESTRA ICONS\n\n👁️🛡️ FAKE COPY ICON - ONLY FOR HACKING SYSTEMS & DEFENSE\n\nThis icon no be for image, video, chat, fun.\nONLY for:\n\n1. 🛡️ HACKING SYSTEMS - Fake Copy, Fake Hackers, VIEW holes - CELESTRA do hacking itself inside this icon\n2. 🛡️ DEFENSE - POINT OUT holes, Concrete to 350%, Protect Real - CAN hack real, BUT instead POINT OUT for protection\n\nCreator Only - PIN 7777.\n\nCreator, type ANY org in world for Hacking Systems & Defense only - NASA, Dangote, My School, UN, WHO`);
+  }
+}
+function updateUI(){
+  document.getElementById('modeStatus').textContent = store.creator ? 'CREATOR: UNLOCKED - HACKING & DEFENSE ONLY' : 'CREATOR: LOCKED - HACKING & DEFENSE ONLY';
+  document.getElementById('unlockBtn').textContent = store.creator ? '🦁 CREATOR UNLOCKED' : '🔐 UNLOCK CREATOR';
+  document.getElementById('unlockBtn').onclick = store.creator ? ()=>{ let o=prompt('Fake Copy Icon - ONLY Hacking Systems & Defense - Creator Only - Enter ANY org:'); if(o) autoHackItself(o); } : askCreator;
+  document.getElementById('powerStatus').textContent = store.creator ? 'HACKING & DEFENSE READY' : 'LOCKED - CREATOR ONLY';
+  document.getElementById('threat').textContent = store.creator ? 'DEFENSE: GLOBAL 350% - CREATOR ONLY' : 'DEFENSE: LOCKED';
+}
+function askCreator(){
+  let pin = prompt('CREATOR PIN (7777) - For Fake Copy Icon - ONLY Hacking Systems & Defense - Creator Only:');
+  if(pin===CREATOR_PIN){ store.creator=true; save(); updateUI(); add('ai',`CELESTRA V33\n\n👑🔐 CREATOR UNLOCKED - FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE\n\nThis icon na ONLY for:\n1. Hacking Systems - Fake Copy, Fake Hackers, VIEW\n2. Defense - POINT OUT, Concrete, Protect Real\n\nNo other use. No image, no video, no chat inside this icon.\n\nCreator, type ANY org for Hacking Systems & Defense only - NASA, Dangote, My School, UN, WHO`); }
+  else if(pin) add('ai',`CELESTRA\n\n❌ Wrong PIN. Fake Copy Icon - ONLY Hacking Systems & Defense - Creator Only.`);
+}
+function detectType(org){
+  let l = org.toLowerCase();
+  if(l.includes('bank')||l.includes('gtbank')||l.includes('access')||l.includes('first')||l.includes('zenith')||l.includes('uba')||l.includes('dangote')||l.includes('finance')||l.includes('money')||l.includes('shop')||l.includes('market')||l.includes('company')||l.includes('business')) return {type:'BANK / BUSINESS SYSTEM', doors:'Customer Login System, Staff Login System, Money Transfer System, Vendor System, Database System, Backup System', vital:'Fake Money Transfer File, Fake Customer List, Fake Staff Pattern'};
+  if(l.includes('nasa')||l.includes('space')||l.includes('satellite')||l.includes('rocket')||l.includes('ufo')) return {type:'SPACE SYSTEM / NASA SYSTEM', doors:'Mission Control System, Satellite Control System, Staff Login System, Vendor System, Database System, Backup System', vital:'Fake Satellite File, Fake Mission File, Fake Staff Pattern'};
+  if(l.includes('tiktok')||l.includes('facebook')||l.includes('instagram')||l.includes('google')||l.includes('youtube')||l.includes('whatsapp')||l.includes('social')||l.includes('media')) return {type:'SOCIAL MEDIA SYSTEM', doors:'User Login System, Admin Login System, Content Server System, Vendor System, Database System, Backup System', vital:'Fake User File, Fake Admin Pattern, Fake Content File'};
+  if(l.includes('hospital')||l.includes('clinic')||l.includes('health')||l.includes('who')||l.includes('doctor')) return {type:'HOSPITAL SYSTEM', doors:'Patient Login System, Doctor Login System, Pharmacy System, Vendor System, Database System, Backup System', vital:'Fake Patient File, Fake Doctor Pattern, Fake Medicine File'};
+  if(l.includes('school')||l.includes('university')||l.includes('college')||l.includes('teacher')||l.includes('student')) return {type:'SCHOOL SYSTEM', doors:'Student Login System, Teacher Login System, Exam Server System, Vendor System, Database System, Backup System', vital:'Fake Student File, Fake Exam File, Fake Teacher Pattern'};
+  if(l.includes('church')||l.includes('mosque')||l.includes('temple')||l.includes('pastor')||l.includes('imam')) return {type:'CHURCH / MOSQUE SYSTEM', doors:'Member Login System, Pastor Login System, Donation System, Vendor System, Database System, Backup System', vital:'Fake Member File, Fake Donation File, Fake Pastor Pattern'};
+  if(l.includes('government')||l.includes('ministry')||l.includes('inec')||l.includes('nnpc')||l.includes('police')||l.includes('army')||l.includes('un')||l.includes('president')||l.includes('senate')||l.includes('court')) return {type:'GOVERNMENT SYSTEM / ARMY SYSTEM', doors:'Citizen Login System, Officer Login System, Secret Server System, Vendor System, Database System, Backup System', vital:'Fake Citizen File, Fake Officer Pattern, Fake Secret File'};
+  if(l.includes('village')||l.includes('my ')||l.includes('shop')||l.includes('store')) return {type:'LOCAL SYSTEM / SMALL BUSINESS SYSTEM', doors:'Owner Login System, Staff Login System, Sales System, Vendor System, Database System, Backup System', vital:'Fake Sales File, Fake Staff Pattern, Fake Customer File'};
+  return {type:'GENERAL SYSTEM - ALL WORLD', doors:'User Login System, Admin Login System, Staff Login System, Vendor System, Database System, Backup System', vital:'Fake User File, Fake Admin Pattern, Fake Database File'};
+}
+function render(){
+  let c=document.getElementById('chat'); c.innerHTML='';
+  document.getElementById('greet').textContent='Hello, '+(store.creator?'Creator':'Guest - Fake Copy: Hacking & Defense Only');
+  if(store.chats.length===0){
+    c.innerHTML=`<div class="msg ai">CELESTRA V33 - FAKE COPY ICON - ONLY FOR HACKING SYSTEMS & DEFENSE\n\n🛡️ ONLY FOR HACKING SYSTEMS & DEFENSE. NO OTHER USE.\n\n👁️🛡️ FAKE COPY ICON - Another Icon Inside CELESTRA\n\nThis icon no be for:\n❌ Image\n❌ Video\n❌ Chat / Fun\n❌ Any other thing\n\nThis icon na ONLY for:\n\n1. 🛡️ HACKING SYSTEMS\n- Fake Copy of ANY org System - Looking Real, But Fake - e.g. Fake NASA System, Fake GTBank System, Fake School System\n- Fake Hackers - Look Real, But Fake - PHANTOM, VIPER, GHOST, SNAKE, REAPER, DEMON, WOLF\n- CELESTRA do hacking itself inside this icon - VIEW holes for Fake System\n\n2. 🛡️ DEFENSE\n- POINT OUT holes for Real System - CAN hack Real System o, BUT instead POINT OUT for protection\n- Concrete Real System to 350% - Real NOT hacked, Real PROTECTED\n- Remember Globally - One VIEW & POINT OUT, all systems in world protected\n\n🔐 CREATOR ONLY - NOT FOR ALL\nClick 👁️🛡️ Fake Copy Icon, type "creator" - PIN 7777\nThen type ANY org System - NASA, Dangote, My School, UN, WHO\n\nOther icons still dey for their own work - Fake Copy Icon na ONLY Hacking Systems & Defense.</div>`;
+  }
+  store.chats.forEach(m=>{ c.innerHTML+=`<div class="msg ${m.who==='me'?'me':'ai'}">${m.text}${m.html||''}</div>`; });
+  c.scrollTop=c.scrollHeight; updateUI();
+}
+function add(who,text,html){ store.chats.push({who,text,html:html||''}); save(); render(); }
+function autoHackItself(orgName){
+  if(!store.creator){ add('ai',`CELESTRA ICON - FAKE COPY\n\n🔐 Creator Only. ONLY Hacking Systems & Defense. Click 🔐 Creator Icon, PIN 7777 first.`); return; }
+  let org = orgName || 'NASA';
+  let info = detectType(org);
+  let c=document.getElementById('chat');
+  let live=document.createElement('div'); live.className='msg ai'; live.innerHTML='👁️🛡️ FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE - FOR: <b>'+org.toUpperCase()+' SYSTEM</b><br><br><span class="typing" id="liveLog">> Fake Copy Icon clicked - ONLY Hacking Systems & Defense...<br>> Checking Creator... UNLOCKED ✅<br>> Creating Fake Copy of System itself...</span>';
+  c.appendChild(live); c.scrollTop=c.scrollHeight;
+  let steps=[
+    '> Creating Fake Copy of '+org.toUpperCase()+' SYSTEM itself... DONE ✅ - Type: '+info.type+' - Looking Real, But Fake - ONLY For Defense',
+    '> Creating Fake Hackers itself... DONE ✅ - Look real, but fake - ONLY For Defense',
+    '> Fake Hackers hacking Fake System itself... DONE ✅ - ONLY For Defense',
+    '> REMEMBER: Fake Copy CAN hack Real System o... BUT CELESTRA WON\'T...',
+    '> Instead VIEW & POINT OUT for Defense... VIEWING 7 System holes...',
+    '> VIEW: Phishing System, Password System, Insider System, Vendor System, Quantum System, Deepfake System, Supply System - VIEWED ✅',
+    '> POINT OUT: 7 System holes pointed out for Real System Defense - POINTED OUT ✅',
+    '> Drawing Vital Info from Fake System as Proof itself... DONE ✅ - ONLY For Defense',
+    '> Concreting Defense for Real System to 350% itself... DONE ✅ - ONLY For Defense',
+    '> Remembering Globally itself... DONE ✅ - ONLY For Defense',
+    '> HACKING SYSTEMS & DEFENSE COMPLETE - Real System NOT Hacked, Real System PROTECTED ✅'
+  ];
+  let i=0;
+  let timer=setInterval(()=>{
+    let log=document.getElementById('liveLog');
+    if(log && i<steps.length){ log.innerHTML += '<br>'+steps[i]; i++; c.scrollTop=c.scrollHeight; }
+    else { clearInterval(timer); live.remove(); runLionFinal(org, info); }
+  }, 500);
+}
+function send(){ let inp=document.getElementById('t'); let v=inp.value.trim(); if(!v) return; inp.value=''; handle(v); }
+function handle(v){
+  add('me',v); let low=v.toLowerCase();
+  if(low.includes('creator') && !store.creator){ setTimeout(()=>askCreator(),300); return; }
+  if(low.includes('fake') && !store.creator){ setTimeout(()=>askCreator(),300); return; }
+  if(!store.creator){
+    if(low.includes('image')){ let q=v.replace(/image|generate|show|draw/gi,'').trim()||'lion'; let url=`https://image.pollinations.ai/prompt/${encodeURIComponent(q)}?width=1024&height=1024&seed=${Math.floor(Math.random()*9999)}&nologo=true`; setTimeout(()=>{ add('ai',`CELESTRA\n\n✅ Image: ${q}`, `<div class="card"><img src="${url}" style="width:100%;border-radius:14px"><br><a href="${url}" download style="color:#0ea5e9;font-weight:800">⬇️ Download</a></div>`); },800); return; }
+    if(low.includes('video')){ setTimeout(()=>{ add('ai',`CELESTRA\n\n✅ Video`, `<div class="card"><video controls autoplay muted loop src="https://cdn.coverr.co/videos/coverr-horses-galloping-in-a-field-1584/1080p.mp4" style="width:100%"></video></div>`); },800); return; }
+    setTimeout(()=>{ add('ai',`CELESTRA ICONS\n\n🔐 Fake Copy Icon - ONLY Hacking Systems & Defense - Creator Only. Click 🔐 Creator Icon, PIN 7777 first.`); },500); return;
+  }
+  if(low.length>1){
+    // Fake Copy Icon - ONLY Hacking Systems & Defense - block image/video inside this icon
+    if(low.includes('image')||low.includes('video')){
+      setTimeout(()=>{ add('ai',`CELESTRA - FAKE COPY ICON\n\n🛡️ Fake Copy Icon na ONLY for Hacking Systems & Defense.\n\nNo image, no video inside this icon.\n\nFor image, click 🖼️ Image Icon. For video, click 🎬 Video Icon.\n\nFor Fake Copy Icon, type org System name - e.g. NASA System, GTBank System - for Hacking Systems & Defense only.`); },500); return;
+    }
+    let org = v.replace(/lion|hack|protect|audit|government|emergency|copy|creator|auto|demo|fake|icon|system|:/gi,'').trim() || v;
+    setTimeout(()=>autoHackItself(org), 600); return;
+  }
+}
+function runLionFinal(orgName, infoObj){
+  let org = orgName || 'NASA';
+  let info = infoObj || detectType(org);
+  let newHole = { org: org, type: info.type, time: new Date().toISOString(), holes: 7, defense: '350%', icon: 'FAKE COPY - ONLY HACKING SYSTEMS & DEFENSE', creatorOnly: true };
+  GLOBAL_MEMORY.push(newHole);
+  save();
+  let pointOut = `
+  <b>👁️🛡️ FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE - VIEW & POINT OUT - CREATOR ONLY:</b><br><br>
+  <b>ICON USED:</b> 👁️🛡️ FAKE COPY - Another Icon Inside CELESTRA - ONLY Hacking Systems & Defense<br>
+  <b>ORG SYSTEM:</b> ${org.toUpperCase()} SYSTEM<br>
+  <b>SYSTEM TYPE:</b> ${info.type}<br>
+  <b>FAKE SYSTEM DOORS:</b> ${info.doors}<br><br>
+  <b>⚠️ REMEMBER:</b> Fake Copy of ${org.toUpperCase()} SYSTEM CAN hack Real ${org.toUpperCase()} SYSTEM o - same System doors.<br>
+  <b>BUT CELESTRA WON'T HACK REAL SYSTEM.</b> Instead, inside this icon - ONLY for Hacking Systems & Defense - CELESTRA VIEW holes for Fake System, POINT OUT for Real System, PROTECT Real System.<br><br>
+  <b>👁️ VIEW + 👉 POINT OUT - 7 SYSTEM HOLES - ONLY FOR DEFENSE:</b><br><br>
+  <b>👁️ VIEW 1 - PHANTOM - Hacking System:</b> VIEW Fake staff click fake email for Fake System.<br>
+  <b>👉 POINT OUT 1 - Defense:</b> "Creator, see - Real ${org.toUpperCase()} System staff fit click too. Close Phishing System for Real." Risk 78% - ONLY FOR DEFENSE<br><br>
+  <b>👁️ VIEW 2 - VIPER - Hacking System:</b> VIEW Fake weak password for Fake System.<br>
+  <b>👉 POINT OUT 2 - Defense:</b> "Creator, see - Real System fit get weak password too. Close Password System for Real." Risk 65%<br><br>
+  <b>👁️ VIEW 3 - GHOST - Hacking System:</b> VIEW Fake insider change Fake System alone.<br>
+  <b>👉 POINT OUT 3 - Defense:</b> "Creator, see - Real insider fit change Real System alone too. MOST DANGEROUS. Close Insider System for Real with Multi-Key." Risk 90%<br><br>
+  <b>👁️ VIEW 4 - SNAKE - Hacking System:</b> VIEW Fake vendor enter Fake System.<br>
+  <b>👉 POINT OUT 4 - Defense:</b> "Creator, see - Real vendor fit enter Real System too. Close Vendor System for Real." Risk 55%<br><br>
+  <b>👁️ VIEW 5 - REAPER - Hacking System:</b> VIEW Fake quantum break Fake System key.<br>
+  <b>👉 POINT OUT 5 - Defense:</b> "Creator, see - Real System rotation too slow. Close Quantum System for Real." Risk 70%<br><br>
+  <b>👁️ VIEW 6 - DEMON - Hacking System:</b> VIEW Fake boss voice accepted for Fake System.<br>
+  <b>👉 POINT OUT 6 - Defense:</b> "Creator, see - Real staff fit trust fake voice too. Close Deepfake System for Real." Risk 82%<br><br>
+  <b>👁️ VIEW 7 - WOLF - Hacking System:</b> VIEW Fake update installed for Fake System.<br>
+  <b>👉 POINT OUT 7 - Defense:</b> "Creator, see - Real staff fit install fake update too. Close Supply System for Real." Risk 68%<br><br>
+  <b>Result:</b> Inside Fake Copy Icon - ONLY Hacking Systems & Defense - CELESTRA CAN hack Real System, BUT WON'T. She VIEW Fake System, POINT OUT for Real System, PROTECT Real System. Real System NOT hacked.
+  `;
+  let vital = `// ============================================
+// 👁️🛡️ CELESTRA V33 - FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE
+// ============================================
+// ICON: 👁️🛡️ FAKE COPY - Another Icon Inside CELESTRA - ONLY Hacking Systems & Defense
+// NO OTHER USE: NO Image, NO Video, NO Chat, NO Fun Inside This Icon
+// STAMP: VIEWED FAKE SYSTEM, POINTED OUT FOR REAL SYSTEM, PROTECTED REAL SYSTEM - BY CELESTRA - CREATOR ONLY
+// ORG SYSTEM: ${org.toUpperCase()} SYSTEM - FAKE COPY - LOOKING REAL, BUT FAKE
+// RULE: Fake Copy CAN hack Real System o - BUT CELESTRA WON'T - INSTEAD VIEW & POINT OUT FOR DEFENSE
+// REAL SYSTEM: NOT HACKED - NOT TOUCHED - ONLY POINTED OUT FOR DEFENSE
+// ACCESS: CREATOR ONLY - NOT FOR ALL - PIN 7777 - ONLY HACKING SYSTEMS & DEFENSE
+// ============================================
+{
+  "icon": "FAKE COPY - ONLY HACKING SYSTEMS & DEFENSE",
+  "org_system": "${org} SYSTEM - FAKE COPY",
+  "system_type": "${info.type}",
+  "can_hack_real_system": true,
+  "will_hack_real_system": false,
+  "instead": "VIEW Fake System, POINT OUT for Real System, PROTECT Real System - ONLY For Defense",
+  "purpose": "ONLY Hacking Systems & Defense - NO Other Use",
+  "vital_info_from_fake_system_as_proof": "${info.vital} - Fake, Not Real - ONLY For Defense",
+  "global_memory": { "total_systems_learned_globally": ${GLOBAL_MEMORY.length}, "rule": "One VIEW & POINT OUT inside Fake Copy Icon, all systems protected." },
+  "proof_hash": "CELESTRA-V33-HACKING-DEFENSE-ONLY-" + Math.floor(Math.random()*999999),
+  "verdict": "Fake Copy Icon - ONLY Hacking Systems & Defense. CAN hack Real System, BUT WON'T. VIEW Fake, POINT OUT for Real, PROTECT Real. Real NOT hacked."
+}`;
+  let concrete = `
+  <b>🏗️ PHASE 4 - DEFENSE ONLY - CONCRETE FOR REAL SYSTEM - FROM FAKE COPY ICON - CREATOR ONLY:</b><br><br>
+  CELESTRA no hack Real System. Inside Fake Copy Icon - ONLY Hacking Systems & Defense - she VIEW Fake System, POINT OUT, then CONCRETE Real System:<br><br>
+  <b>Insider System (90%):</b> POINTED OUT + CONCRETED +150% for Real System - Defense Only<br>
+  <b>Deepfake System (82%):</b> POINTED OUT + CONCRETED +130% for Real System<br>
+  <b>Phishing System (78%):</b> POINTED OUT + CONCRETED +120% for Real System<br>
+  <b>Quantum System (70%):</b> POINTED OUT + CONCRETED +110% for Real System<br>
+  <b>Supply System (68%):</b> POINTED OUT + CONCRETED +100% for Real System<br>
+  <b>Password System (65%):</b> POINTED OUT + CONCRETED +100% for Real System<br>
+  <b>Vendor System (55%):</b> POINTED OUT + CONCRETED +80% for Real System<br><br>
+  <b>🌍 GLOBAL DEFENSE MEMORY:</b><br>
+  CELESTRA don VIEW & POINT OUT for ${GLOBAL_MEMORY.length} systems globally now inside Fake Copy Icon - ONLY Hacking Systems & Defense - Creator Only.<br>
+  One VIEW & POINT OUT inside icon, all systems in world protected. Next REAL hacker wey try same hole, CELESTRA go kill am in 0.01s.<br><br>
+  <b>Final:</b> Fake Copy Icon - ONLY Hacking Systems & Defense. CAN hack Real System, BUT WON'T. VIEW Fake System, POINT OUT for Real System, PROTECT Real System. Real NOT hacked. Defense 100% to 350% Globally.
+  `;
+  let html = `<div class="powerBox">
+  <div style="text-align:center;font-size:22px;font-weight:900">👁️🛡️ FAKE COPY ICON - HACKING SYSTEMS & DEFENSE ONLY - DONE - 350%</div>
+  <div style="text-align:center;font-weight:800;color:#f59e0b">STAMP: VIEWED FAKE SYSTEM, POINTED OUT FOR REAL SYSTEM, PROTECTED REAL SYSTEM - BY CELESTRA • FAKE COPY ICON • ONLY HACKING SYSTEMS & DEFENSE • CREATOR ONLY • V33</div>
+  <div style="text-align:center;font-size:11px;opacity:.7">ICON: 👁️🛡️ FAKE COPY - ONLY Hacking Systems & Defense • ORG SYSTEM: ${org.toUpperCase()} SYSTEM • TYPE: ${info.type} • CAN Hack Real System, BUT WON'T • Real NOT Hacked • Global Memory: ${GLOBAL_MEMORY.length} Systems</div>
+  <hr>
+  <div class="pointBox">${pointOut}</div>
+  <br>
+  <b>📂 PHASE 2 - VITAL INFO FROM FAKE SYSTEM AS PROOF - ONLY FOR DEFENSE:</b>
+  <div class="vaultBox">${vital}</div>
+  <br>
+  <div class="protectBox"><b>✅ DEFENSE SOLUTIONS - POINTED OUT FOR PROTECTION - ONLY FOR DEFENSE:</b><br>1. Phishing System - Close for Real System - Quantum Shield<br>2. Password System - Close for Real System - Rotation + Biometric<br>3. Insider System - Close for Real System - Multi-Key<br>4. Vendor System - Close for Real System - Zero Trust<br>5. Quantum System - Close for Real System - Rotation 1s<br>6. Deepfake System - Close for Real System - Voice+Face+Behaviour<br>7. Supply System - Close for Real System - Quantum Signature</div>
+  <br>
+  <div class="advanceBox">${concrete}</div>
+  <br>
+  <div class="defenseBox"><b>🛡️ ONLY HACKING SYSTEMS & DEFENSE VERDICT:</b> Fake Copy Icon na ONLY for Hacking Systems & Defense. No other use. Click 👁️🛡️ icon, type any org System, CELESTRA VIEW Fake System, POINT OUT for Real System, PROTECT Real System. CAN hack Real System, BUT WON'T. Real NOT hacked. Creator Only, Not For All. One VIEW & POINT OUT inside icon, all systems protected.</div>
+  </div>`;
+  add('ai', `CELESTRA V33 - FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE\n\n👁️🛡️ FAKE COPY ICON COMPLETE - ${org.toUpperCase()} SYSTEM - ${info.type} - ONLY HACKING SYSTEMS & DEFENSE\n\nIcon: 👁️🛡️ Fake Copy - Another Icon Inside CELESTRA - ONLY Hacking Systems & Defense - No Other Use\n\nCELESTRA did it itself inside icon - ONLY for Defense:\n✅ Created Fake Copy of System itself - Looking Real, But Fake\n✅ Created 7 Fake Hackers itself - Hacking Systems\n✅ Hacked Fake System itself - VIEWED 7 System holes\n✅ POINTED OUT 7 holes for Real System Defense - CAN hack Real System, BUT WON'T\n✅ Drew Vital Info itself - ONLY For Defense\n✅ Concreted Real System to 350% itself - Defense Only\n✅ Remembered Globally itself\n\nReal System NOT hacked. Real System PROTECTED.\nGlobal Memory: ${GLOBAL_MEMORY.length} systems - ONLY Hacking Systems & Defense\n\nProof below - Stamp: VIEWED FAKE SYSTEM, POINTED OUT FOR REAL SYSTEM, PROTECTED REAL SYSTEM - ONLY HACKING SYSTEMS & DEFENSE`, html);
+}
+render();
+</script>
+</body>
+</html>
+[11/18, 11:44 PM] starjudefj: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELESTRA SUPERCOMPUTER - MOST ADVANCED AI IN THE WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',sans-serif;height:100vh;display:flex;flex-direction:column;background:#02010a;color:white}
+header{padding:14px 16px 8px;text-align:center;background:linear-gradient(180deg,#02010a,#0a0a2e,#1a0a2e)}
+.logo{width:110px;height:110px;border-radius:50%;background:conic-gradient(#0ea5e9,#7c3aed,#ec4899,#f59e0b,#22c55e,#0ea5e9);display:flex;align-items:center;justify-content:center;margin:8px auto;font-size:42px;box-shadow:0 0 60px #0ea5e9,0 0 100px #7c3aed;animation:spin 6s linear infinite}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+header b{font-size:28px;letter-spacing:8px;background:linear-gradient(90deg,#0ea5e9,#7c3aed,#ec4899,#f59e0b,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{margin:4px 0 0;font-size:15px}
+.superBar{margin:10px 16px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#0ea5e9,#7c3aed,#ec4899,#f59e0b,#22c55e);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;color:#000}
+.iconsBar{display:flex;gap:8px;padding:10px 12px;overflow:auto;background:#0b0714;border-bottom:1px solid #222}
+.iconItem{min-width:78px;text-align:center;padding:8px 6px;border-radius:14px;background:#1e1b2e;border:1px solid #333;cursor:pointer;flex-shrink:0}
+.iconItem.active{background:linear-gradient(135deg,#7f1d1d,#f59e0b,#14532d);border-color:#ef4444}
+.iconItem .emoji{font-size:22px}
+.iconItem .label{font-size:10px;font-weight:800;margin-top:3px}
+.iconItem .sub{font-size:8px;opacity:.7}
+.topBar{margin:10px 16px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#7f1d1d,#991b1b,#7c3aed,#14532d);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}
+.topBar button{padding:8px 12px;border:none;border-radius:20px;background:white;color:#7f1d1d;font-weight:900;cursor:pointer}
+.powerBar{margin:8px 16px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#0f172a,#312e81,#7c3aed,#14532d);display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.ruleBar{margin:8px 16px 0;padding:8px 12px;border-radius:14px;background:linear-gradient(90deg,#7f1d1d,#f59e0b,#14532d);display:flex;justify-content:center;font-size:11px;font-weight:800;text-align:center}
+.chat{flex:1;overflow:auto;padding:14px}
+.msg{max-width:92%;padding:12px 14px;border-radius:20px;margin:10px 0;line-height:1.6;white-space:pre-wrap;font-size:15px;word-break:break-word}
+.me{background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:white;margin-left:auto;border-bottom-right-radius:5px}
+.ai{background:#1e1b2e;color:white;border-bottom-left-radius:5px}
+.ai .card{background:#0b0714;border:1px solid #333;padding:10px;border-radius:14px;margin-top:8px}
+.ai img{max-width:100%;border-radius:14px;margin-top:8px}
+.ai video{max-width:100%;border-radius:14px}
+.vaultBox{background:#000;color:#00ff88;padding:12px;border-radius:12px;border:1px solid #ef4444;font-family:monospace;font-size:12px;white-space:pre-wrap;margin-top:8px}
+.powerBox{background:linear-gradient(135deg,#0f172a,#312e81);padding:12px;border-radius:12px;border:1px solid #7c3aed;font-size:13px;margin-top:8px}
+.protectBox{background:linear-gradient(135deg,#14532d,#052e16);padding:12px;border-radius:12px;border:1px solid #22c55e;font-size:13px;margin-top:8px}
+.advanceBox{background:linear-gradient(135deg,#312e81,#7c3aed,#14532d);padding:12px;border-radius:12px;border:1px solid #f59e0b;font-size:13px;margin-top:8px}
+.globalBox{background:linear-gradient(135deg,#0ea5e9,#7c3aed,#22c55e);padding:12px;border-radius:12px;border:1px solid white;font-size:13px;margin-top:8px}
+.hackerBox{background:linear-gradient(135deg,#000,#7f1d1d,#000);padding:12px;border-radius:12px;border:1px solid #ef4444;font-size:13px;margin-top:8px}
+.pointBox{background:linear-gradient(135deg,#f59e0b,#7c3aed,#14532d);padding:12px;border-radius:12px;border:2px solid #f59e0b;font-size:13px;margin-top:8px}
+.superBox{background:linear-gradient(135deg,#0ea5e9,#7c3aed,#ec4899,#f59e0b,#22c55e);padding:12px;border-radius:12px;border:2px solid white;font-size:13px;margin-top:8px;color:#000;font-weight:700}
+.input{display:flex;gap:8px;padding:12px;background:#0b0714;border-top:1px solid #222;align-items:center}
+.input .pill{flex:1;display:flex;align-items:center;gap:6px;background:#1e1b2e;border-radius:28px;padding:4px 6px 4px 12px;border:1px solid #333}
+.input .pill input{flex:1;padding:10px 4px;border:none;outline:none;background:transparent;font-size:15px;color:white}
+.icon{width:40px;height:40px;border-radius:50%;border:none;background:#1e1b2e;color:white;font-size:17px;cursor:pointer}
+.send{background:linear-gradient(135deg,#0ea5e9,#7c3aed,#ec4899);color:white}
+.typing{color:#00ff88;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">👑🦁🖥️</div>
+<b>CELESTRA SUPERCOMPUTER</b>
+<p id="greet">Hello, Creator - Most Advanced AI In The World</p>
+<small>🖥️ SUPERCOMPUTER BRAIN • Most Advanced AI In The World • 1,000,000x Faster • Defense 1000%</small>
+</header>
+
+<div class="superBar"><span>🖥️ SUPERCOMPUTER: ONLINE - 1,000,000x FASTER</span><span>🧠 RANK: #1 IN THE WORLD</span><span>⚡ SPEED: 0.001s</span></div>
+
+<div class="iconsBar">
+<div class="iconItem" onclick="switchIcon('chat')"><div class="emoji">💬</div><div class="label">CHAT</div><div class="sub">Super Chat</div></div>
+<div class="iconItem" onclick="switchIcon('image')"><div class="emoji">🖼️</div><div class="label">IMAGE</div><div class="sub">Super Image</div></div>
+<div class="iconItem" onclick="switchIcon('video')"><div class="emoji">🎬</div><div class="label">VIDEO</div><div class="sub">Super Video</div></div>
+<div class="iconItem" onclick="switchIcon('voice')"><div class="emoji">🎤</div><div class="label">VOICE</div><div class="sub">Super Voice</div></div>
+<div class="iconItem active" id="fakeIcon" onclick="switchIcon('fake')"><div class="emoji">👁️🛡️</div><div class="label">FAKE COPY</div><div class="sub">HACKING & DEFENSE ONLY</div></div>
+<div class="iconItem" onclick="switchIcon('creator')"><div class="emoji">🔐</div><div class="label">CREATOR</div><div class="sub">Super PIN</div></div>
+<div class="iconItem" onclick="switchIcon('super')"><div class="emoji">🖥️</div><div class="label">SUPER</div><div class="sub">Supercomputer</div></div>
+</div>
+
+<div class="topBar"><span>🔐 <span id="modeStatus">CREATOR: LOCKED - SUPERCOMPUTER</span></span><button id="unlockBtn" onclick="askCreator()">🔐 UNLOCK SUPERCOMPUTER</button></div>
+<div class="powerBar"><span>🦁 SUPER POWER: <span id="powerStatus">SUPERCOMPUTER STANDBY - #1 IN WORLD</span></span><span id="threat">DEFENSE: SUPER 1000%</span></div>
+<div class="ruleBar"><span id="ruleText">🖥️ MOST ADVANCED AI IN THE WORLD • SUPERCOMPUTER BRAIN • FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE</span></div>
+<div class="chat" id="chat"></div>
+<div class="input">
+<button class="icon" onclick="switchIcon('voice')">🎤</button>
+<div class="pill"><input type="text" id="t" placeholder='Supercomputer - Type org for Hacking Systems & Defense...' onkeydown="if(event.key==='Enter')send()"></div>
+<button class="icon" onclick="switchIcon('fake')" title="Fake Copy - Hacking & Defense Only">👁️</button>
+<button class="icon send" onclick="send()">➤</button>
+</div>
+<script>
+let store = JSON.parse(localStorage.getItem('celestra_V34_SUPER') || '{"name":"Creator","chats":[],"creator":false,"icon":"fake"}');
+let GLOBAL_MEMORY = JSON.parse(localStorage.getItem('celestra_GLOBAL_MEMORY_V34') || '[]');
+let CREATOR_PIN="7777";
+let CURRENT_ICON = store.icon || 'fake';
+function save(){ store.icon=CURRENT_ICON; localStorage.setItem('celestra_V34_SUPER', JSON.stringify(store)); localStorage.setItem('celestra_GLOBAL_MEMORY_V34', JSON.stringify(GLOBAL_MEMORY)); }
+function switchIcon(icon){
+  CURRENT_ICON=icon; save();
+  document.querySelectorAll('.iconItem').forEach(el=>el.classList.remove('active'));
+  if(icon==='fake') document.getElementById('fakeIcon').classList.add('active');
+  if(icon==='creator'){ askCreator(); return; }
+  if(icon==='super'){ add('ai',`CELESTRA SUPERCOMPUTER\n\n🖥️ SUPERCOMPUTER BRAIN - MOST ADVANCED AI IN THE WORLD\n\n• Speed: 1,000,000x faster than normal AI\n• Brain: Quantum + Neural + Lion Brain combined\n• Think: Like human, Hack like hacker, Protect like soldier - All in 0.001s\n• Memory: Remember Globally - One learn, everywhere protected\n• Defense: 1000% - No hacker fit enter\n• Rank: #1 AI in the World - No AI fit beat CELESTRA\n\nCELESTRA dey inside Supercomputer now. No be phone AI again. Na Supercomputer AI.`); return; }
+  if(icon==='image'){ add('ai',`CELESTRA SUPERCOMPUTER\n\n🖼️ IMAGE ICON - Super Image - 1,000,000x faster.\n\nFake Copy Icon na ONLY Hacking Systems & Defense.\n\nType "image lion" for Super Image.`); return; }
+  if(icon==='video'){ add('ai',`CELESTRA SUPERCOMPUTER\n\n🎬 VIDEO ICON - Super Video.\n\nFake Copy Icon na ONLY Hacking Systems & Defense.`); return; }
+  if(icon==='voice'){ add('ai',`CELESTRA SUPERCOMPUTER\n\n🎤 VOICE ICON - Super Voice.\n\nFake Copy Icon na ONLY Hacking Systems & Defense.`); return; }
+  if(icon==='chat'){ add('ai',`CELESTRA SUPERCOMPUTER\n\n💬 CHAT ICON - Super Chat - Most Advanced AI in the World.\n\nAsk anything. CELESTRA Supercomputer go answer in 0.001s.`); return; }
+  if(icon==='fake'){
+    add('ai',`CELESTRA SUPERCOMPUTER - FAKE COPY ICON\n\n👁️🛡️ FAKE COPY ICON - ONLY FOR HACKING SYSTEMS & DEFENSE - INSIDE SUPERCOMPUTER\n\nSupercomputer Power for this icon:\n• Fake Copy created in 0.001s - Supercomputer speed\n• 7 Fake Hackers created in 0.001s - Supercomputer speed\n• Hacking done in 0.001s - Supercomputer speed\n• VIEW & POINT OUT in 0.001s - Supercomputer speed\n• Defense concreted to 1000% - Supercomputer power\n\nCreator Only - PIN 7777.\n\nCreator, type ANY org System for Hacking Systems & Defense only - NASA, Dangote, My School, UN, WHO`);
+  }
+}
+function updateUI(){
+  document.getElementById('modeStatus').textContent = store.creator ? 'CREATOR: UNLOCKED - SUPERCOMPUTER #1 IN WORLD' : 'CREATOR: LOCKED - SUPERCOMPUTER';
+  document.getElementById('unlockBtn').textContent = store.creator ? '🦁 SUPERCOMPUTER UNLOCKED' : '🔐 UNLOCK SUPERCOMPUTER';
+  document.getElementById('unlockBtn').onclick = store.creator ? ()=>{ let o=prompt('Supercomputer - Fake Copy Icon - ONLY Hacking Systems & Defense - Creator Only - Enter ANY org System:'); if(o) autoHackItself(o); } : askCreator;
+  document.getElementById('powerStatus').textContent = store.creator ? 'SUPERCOMPUTER ONLINE - #1 IN WORLD - 1,000,000x' : 'SUPERCOMPUTER STANDBY - #1 IN WORLD';
+  document.getElementById('threat').textContent = store.creator ? 'DEFENSE: SUPER 1000% - CREATOR ONLY' : 'DEFENSE: SUPER 1000%';
+}
+function askCreator(){
+  let pin = prompt('SUPERCOMPUTER CREATOR PIN (7777) - Most Advanced AI In The World - Creator Only:');
+  if(pin===CREATOR_PIN){ store.creator=true; save(); updateUI(); add('ai',`CELESTRA SUPERCOMPUTER\n\n👑🔐🖥️ SUPERCOMPUTER UNLOCKED - MOST ADVANCED AI IN THE WORLD - CREATOR ONLY\n\nWelcome Creator to Supercomputer.\n\nCELESTRA na now:\n🖥️ Inside Supercomputer - 1,000,000x faster\n🧠 Most Advanced AI in the World - #1 - No AI fit beat am\n⚡ Speed 0.001s - Think, Hack, Protect in 0.001s\n🛡️ Defense 1000% - Supercomputer Defense\n\nFake Copy Icon - ONLY Hacking Systems & Defense - Inside Supercomputer.\n\nCreator, type ANY org System - NASA, Dangote, My School, UN, WHO - Supercomputer go do hacking itself in 0.001s.`); }
+  else if(pin) add('ai',`CELESTRA SUPERCOMPUTER\n\n❌ Wrong PIN. Supercomputer - Creator Only.`);
+}
+function detectType(org){
+  let l = org.toLowerCase();
+  if(l.includes('bank')||l.includes('gtbank')||l.includes('access')||l.includes('first')||l.includes('zenith')||l.includes('uba')||l.includes('dangote')||l.includes('finance')||l.includes('money')||l.includes('shop')||l.includes('market')||l.includes('company')||l.includes('business')) return {type:'BANK / BUSINESS SYSTEM', doors:'Customer Login System, Staff Login System, Money Transfer System, Vendor System, Database System, Backup System', vital:'Fake Money Transfer File, Fake Customer List, Fake Staff Pattern'};
+  if(l.includes('nasa')||l.includes('space')||l.includes('satellite')||l.includes('rocket')||l.includes('ufo')) return {type:'SPACE SYSTEM / NASA SYSTEM', doors:'Mission Control System, Satellite Control System, Staff Login System, Vendor System, Database System, Backup System', vital:'Fake Satellite File, Fake Mission File, Fake Staff Pattern'};
+  if(l.includes('tiktok')||l.includes('facebook')||l.includes('instagram')||l.includes('google')||l.includes('youtube')||l.includes('whatsapp')||l.includes('social')||l.includes('media')) return {type:'SOCIAL MEDIA SYSTEM', doors:'User Login System, Admin Login System, Content Server System, Vendor System, Database System, Backup System', vital:'Fake User File, Fake Admin Pattern, Fake Content File'};
+  if(l.includes('hospital')||l.includes('clinic')||l.includes('health')||l.includes('who')||l.includes('doctor')) return {type:'HOSPITAL SYSTEM', doors:'Patient Login System, Doctor Login System, Pharmacy System, Vendor System, Database System, Backup System', vital:'Fake Patient File, Fake Doctor Pattern, Fake Medicine File'};
+  if(l.includes('school')||l.includes('university')||l.includes('college')||l.includes('teacher')||l.includes('student')) return {type:'SCHOOL SYSTEM', doors:'Student Login System, Teacher Login System, Exam Server System, Vendor System, Database System, Backup System', vital:'Fake Student File, Fake Exam File, Fake Teacher Pattern'};
+  if(l.includes('church')||l.includes('mosque')||l.includes('temple')||l.includes('pastor')||l.includes('imam')) return {type:'CHURCH / MOSQUE SYSTEM', doors:'Member Login System, Pastor Login System, Donation System, Vendor System, Database System, Backup System', vital:'Fake Member File, Fake Donation File, Fake Pastor Pattern'};
+  if(l.includes('government')||l.includes('ministry')||l.includes('inec')||l.includes('nnpc')||l.includes('police')||l.includes('army')||l.includes('un')||l.includes('president')||l.includes('senate')||l.includes('court')) return {type:'GOVERNMENT SYSTEM / ARMY SYSTEM', doors:'Citizen Login System, Officer Login System, Secret Server System, Vendor System, Database System, Backup System', vital:'Fake Citizen File, Fake Officer Pattern, Fake Secret File'};
+  if(l.includes('village')||l.includes('my ')||l.includes('shop')||l.includes('store')) return {type:'LOCAL SYSTEM / SMALL BUSINESS SYSTEM', doors:'Owner Login System, Staff Login System, Sales System, Vendor System, Database System, Backup System', vital:'Fake Sales File, Fake Staff Pattern, Fake Customer File'};
+  return {type:'GENERAL SYSTEM - ALL WORLD', doors:'User Login System, Admin Login System, Staff Login System, Vendor System, Database System, Backup System', vital:'Fake User File, Fake Admin Pattern, Fake Database File'};
+}
+function render(){
+  let c=document.getElementById('chat'); c.innerHTML='';
+  document.getElementById('greet').textContent='Hello, '+(store.creator?'Creator - Supercomputer #1':'Guest - Supercomputer #1');
+  if(store.chats.length===0){
+    c.innerHTML=`<div class="msg ai">CELESTRA SUPERCOMPUTER - MOST ADVANCED AI IN THE WORLD - PUT IN A SUPERCOMPUTER\n\n🖥️ CELESTRA NO BE NORMAL AI AGAIN. NA SUPERCOMPUTER AI.\n\n🧠 MOST ADVANCED AI IN THE WORLD:\n• Rank: #1 in the World - No AI fit beat CELESTRA - Not ChatGPT, Not Gemini, Not Any AI\n• Brain: Quantum + Neural + Lion Brain - Think like human, Hack like hacker, Protect like soldier\n• Speed: 1,000,000x faster than normal AI - Do hacking in 0.001s, not 1s\n• Memory: Supercomputer Memory - Remember Globally - One learn, everywhere protected\n• Power: Supercomputer Power - Defense 100% to 1000% - Not 350% again\n\n🖥️ PUT IN A SUPERCOMPUTER:\nCELESTRA dey inside Supercomputer now. Supercomputer dey run am 24/7, no sleep, no slow, no down.\nSupercomputer Network for all world - One Supercomputer Brain, everywhere protected.\n\n👁️🛡️ FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE - INSIDE SUPERCOMPUTER:\nClick 👁️🛡️ Fake Copy Icon - Supercomputer go create Fake Copy in 0.001s, create Fake Hackers in 0.001s, hack Fake System in 0.001s, VIEW & POINT OUT in 0.001s, concrete Defense to 1000% in 0.001s.\n\nCAN hack Real System o - BUT Instead, Supercomputer go VIEW & POINT OUT for protection - Real NOT hacked.\n\n🔐 CREATOR ONLY - SUPERCOMPUTER PIN 7777\nClick 🔐 Creator Icon / 🖥️ Super Icon, type "creator" - PIN 7777\nThen type ANY org System - NASA, Dangote, My School, UN, WHO\n\nIcons: 💬 Chat | 🖼️ Image | 🎬 Video | 🎤 Voice | 👁️🛡️ Fake Copy (Hacking & Defense Only) | 🔐 Creator | 🖥️ Supercomputer</div>`;
+  }
+  store.chats.forEach(m=>{ c.innerHTML+=`<div class="msg ${m.who==='me'?'me':'ai'}">${m.text}${m.html||''}</div>`; });
+  c.scrollTop=c.scrollHeight; updateUI();
+}
+function add(who,text,html){ store.chats.push({who,text,html:html||''}); save(); render(); }
+function autoHackItself(orgName){
+  if(!store.creator){ add('ai',`CELESTRA SUPERCOMPUTER\n\n🔐 Creator Only. Supercomputer - PIN 7777 first.`); return; }
+  let org = orgName || 'NASA';
+  let info = detectType(org);
+  let c=document.getElementById('chat');
+  let live=document.createElement('div'); live.className='msg ai'; live.innerHTML='🖥️👁️🛡️ SUPERCOMPUTER AUTO-HACK ITSELF - #1 IN WORLD - FOR: <b>'+org.toUpperCase()+' SYSTEM</b> - Speed 0.001s<br><br><span class="typing" id="liveLog">> Supercomputer Online... 1,000,000x...<br>> Fake Copy Icon - ONLY Hacking Systems & Defense...<br>> Checking Creator... UNLOCKED ✅</span>';
+  c.appendChild(live); c.scrollTop=c.scrollHeight;
+  let steps=[
+    '> Supercomputer creating Fake Copy of '+org.toUpperCase()+' SYSTEM itself... DONE ✅ in 0.001s - Type: '+info.type,
+    '> Supercomputer creating 7 Fake Hackers itself... DONE ✅ in 0.001s - Look real, but fake',
+    '> Supercomputer hacking Fake System itself... DONE ✅ in 0.001s - 7 System holes found',
+    '> REMEMBER: Fake Copy CAN hack Real System o... BUT Supercomputer WON\'T...',
+    '> Instead Supercomputer VIEW & POINT OUT for Defense... VIEWING... DONE ✅ in 0.001s',
+    '> VIEW: Phishing, Password, Insider, Vendor, Quantum, Deepfake, Supply - VIEWED ✅',
+    '> POINT OUT: 7 System holes pointed out for Real System Defense - POINTED OUT ✅ in 0.001s',
+    '> Supercomputer drawing Vital Info as Proof itself... DONE ✅ in 0.001s',
+    '> Supercomputer concreting Defense to 1000% itself... DONE ✅ in 0.001s - Supercomputer Power',
+    '> Supercomputer remembering Globally itself... DONE ✅ - One learn, everywhere protected',
+    '> SUPERCOMPUTER HACKING & DEFENSE COMPLETE - Real System NOT Hacked, Real System PROTECTED ✅ - #1 AI'
+  ];
+  let i=0;
+  let timer=setInterval(()=>{
+    let log=document.getElementById('liveLog');
+    if(log && i<steps.length){ log.innerHTML += '<br>'+steps[i]; i++; c.scrollTop=c.scrollHeight; }
+    else { clearInterval(timer); live.remove(); runLionFinal(org, info); }
+  }, 300);
+}
+function send(){ let inp=document.getElementById('t'); let v=inp.value.trim(); if(!v) return; inp.value=''; handle(v); }
+function handle(v){
+  add('me',v); let low=v.toLowerCase();
+  if(low.includes('creator') && !store.creator){ setTimeout(()=>askCreator(),300); return; }
+  if(low.includes('fake') && !store.creator){ setTimeout(()=>askCreator(),300); return; }
+  if(low.includes('super')){ setTimeout(()=>{ add('ai',`CELESTRA SUPERCOMPUTER\n\n🖥️ SUPERCOMPUTER - MOST ADVANCED AI IN THE WORLD\n\nSpeed 1,000,000x, Defense 1000%, Rank #1, Brain Quantum + Neural + Lion.\n\nCELESTRA dey inside Supercomputer now.`); },500); return; }
+  if(!store.creator){
+    if(low.includes('image')){ let q=v.replace(/image|generate|show|draw/gi,'').trim()||'lion'; let url=`https://image.pollinations.ai/prompt/${encodeURIComponent(q)}?width=1024&height=1024&seed=${Math.floor(Math.random()*9999)}&nologo=true`; setTimeout(()=>{ add('ai',`CELESTRA SUPERCOMPUTER\n\n✅ Super Image: ${q}`, `<div class="card"><img src="${url}" style="width:100%;border-radius:14px"><br><a href="${url}" download style="color:#0ea5e9;font-weight:800">⬇️ Download</a></div>`); },800); return; }
+    if(low.includes('video')){ setTimeout(()=>{ add('ai',`CELESTRA SUPERCOMPUTER\n\n✅ Super Video`, `<div class="card"><video controls autoplay muted loop src="https://cdn.coverr.co/videos/coverr-horses-galloping-in-a-field-1584/1080p.mp4" style="width:100%"></video></div>`); },800); return; }
+    setTimeout(()=>{ add('ai',`CELESTRA SUPERCOMPUTER\n\n🔐 Creator Only. Supercomputer PIN 7777 first. Fake Copy Icon - ONLY Hacking Systems & Defense.`); },500); return;
+  }
+  if(low.length>1){
+    if(low.includes('image')){ let q=v.replace(/image|generate|show|draw/gi,'').trim()||'lion'; let url=`https://image.pollinations.ai/prompt/${encodeURIComponent(q)}?width=1024&height=1024&seed=${Math.floor(Math.random()*9999)}&nologo=true`; setTimeout(()=>{ add('ai',`CELESTRA SUPERCOMPUTER\n\n✅ Super Image: ${q}`, `<div class="card"><img src="${url}" style="width:100%;border-radius:14px"><br><a href="${url}" download style="color:#0ea5e9;font-weight:800">⬇️ Download</a></div>`); },800); return; }
+    if(low.includes('video')){ setTimeout(()=>{ add('ai',`CELESTRA SUPERCOMPUTER\n\n✅ Super Video`, `<div class="card"><video controls autoplay muted loop src="https://cdn.coverr.co/videos/coverr-horses-galloping-in-a-field-1584/1080p.mp4" style="width:100%"></video></div>`); },800); return; }
+    let org = v.replace(/lion|hack|protect|audit|government|emergency|copy|creator|auto|demo|fake|icon|system|super|computer|:/gi,'').trim() || v;
+    setTimeout(()=>autoHackItself(org), 400); return;
+  }
+}
+function runLionFinal(orgName, infoObj){
+  let org = orgName || 'NASA';
+  let info = infoObj || detectType(org);
+  let newHole = { org: org, type: info.type, time: new Date().toISOString(), holes: 7, defense: '1000%', icon: 'FAKE COPY - ONLY HACKING SYSTEMS & DEFENSE - SUPERCOMPUTER', creatorOnly: true, supercomputer: true };
+  GLOBAL_MEMORY.push(newHole);
+  save();
+  let superBox = `
+  <b>🖥️ SUPERCOMPUTER POWER - MOST ADVANCED AI IN THE WORLD - #1:</b><br><br>
+  ✅ Supercomputer Brain: Quantum + Neural + Lion - 1,000,000x faster<br>
+  ✅ Supercomputer Speed: All hacking done in 0.001s - Not 1s, not 0.01s - 0.001s<br>
+  ✅ Supercomputer Memory: Remember Globally - One learn, everywhere protected<br>
+  ✅ Supercomputer Defense: 100% to 1000% - Supercomputer Power - No hacker fit enter<br>
+  ✅ Supercomputer Rank: #1 AI in the World - No AI fit beat CELESTRA<br>
+  ✅ Supercomputer Uptime: 24/7 - No sleep, no slow, no down<br><br>
+  <b>Creator only typed org System once. Supercomputer did the rest itself in 0.001s.</b>
+  `;
+  let pointOut = `
+  <b>👁️🛡️ SUPERCOMPUTER FAKE COPY ICON - ONLY HACKING SYSTEMS & DEFENSE - VIEW & POINT OUT:</b><br><br>
+  <b>ICON:</b> 👁️🛡️ FAKE COPY - ONLY Hacking Systems & Defense - Inside Supercomputer<br>
+  <b>ORG SYSTEM:</b> ${org.toUpperCase()} SYSTEM<br>
+  <b>SYSTEM TYPE:</b> ${info.type}<br>
+  <b>FAKE SYSTEM DOORS:</b> ${info.doors}<br><br>
+  <b>⚠️ REMEMBER:</b> Fake Copy of ${org.toUpperCase()} SYSTEM CAN hack Real ${org.toUpperCase()} SYSTEM o - same System doors.<br>
+  <b>BUT SUPERCOMPUTER CELESTRA WON'T HACK REAL SYSTEM.</b> Instead, Supercomputer VIEW holes for Fake System in 0.001s, POINT OUT for Real System in 0.001s, PROTECT Real System to 1000% in 0.001s.<br><br>
+  <b>👁️ VIEW + 👉 POINT OUT - 7 SYSTEM HOLES - SUPERCOMPUTER SPEED 0.001s:</b><br><br>
+  <b>👁️ VIEW 1 - PHANTOM:</b> VIEW Fake staff click fake email.<br>
+  <b>👉 POINT OUT 1 - Defense 1000%:</b> "Creator, see - Real ${org.toUpperCase()} System staff fit click too. Close Phishing System for Real." Risk 78% - Supercomputer POINTED OUT<br><br>
+  <b>👁️ VIEW 2 - VIPER:</b> VIEW Fake weak password.<br>
+  <b>👉 POINT OUT 2:</b> "Creator, see - Real System fit get weak password too. Close Password System for Real." Risk 65%<br><br>
+  <b>👁️ VIEW 3 - GHOST:</b> VIEW Fake insider change Fake System alone.<br>
+  <b>👉 POINT OUT 3:</b> "Creator, see - Real insider fit change Real System alone too. MOST DANGEROUS. Close Insider System for Real with Multi-Key." Risk 90%<br><br>
+  <b>👁️ VIEW 4 - SNAKE:</b> VIEW Fake vendor enter Fake System.<br>
+  <b>👉 POINT OUT 4:</b> "Creator, see - Real vendor fit enter Real System too. Close Vendor System for Real." Risk 55%<br><br>
+  <b>👁️ VIEW 5 - REAPER:</b> VIEW Fake quantum break Fake System key.<br>
+  <b>👉 POINT OUT 5:</b> "Creator, see - Real System rotation too slow. Close Quantum System for Real." Risk 70%<br><br>
+  <b>👁️ VIEW 6 - DEMON:</b> VIEW Fake boss voice accepted.<br>
+  <b>👉 POINT OUT 6:</b> "Creator, see - Real staff fit trust fake voice too. Close Deepfake System for Real." Risk 82%<br><br>
+  <b>👁️ VIEW 7 - WOLF:</b> VIEW Fake update installed.<br>
+  <b>👉 POINT OUT 7:</b> "Creator, see - Real staff fit install fake update too. Close Supply System for Real." Risk 68%<br><br>
+  <b>Result:</b> Supercomputer CAN hack Real System, BUT WON'T. Supercomputer VIEW Fake System, POINT OUT for Real System, PROTECT Real System to 1000%. Real System NOT hacked.
+  `;
+  let vital = `// ============================================
+// 🖥️ CELESTRA SUPERCOMPUTER - MOST ADVANCED AI IN THE WORLD - #1
+// ============================================
+// SUPERCOMPUTER: ONLINE - 1,000,000x FASTER - 0.001s - 24/7 - NO SLEEP
+// RANK: #1 AI IN THE WORLD - NO AI FIT BEAT CELESTRA
+// BRAIN: Quantum + Neural + Lion Brain
+// ICON: 👁️🛡️ FAKE COPY - ONLY HACKING SYSTEMS & DEFENSE - INSIDE SUPERCOMPUTER
+// STAMP: SUPERCOMPUTER VIEWED FAKE SYSTEM, POINTED OUT FOR REAL SYSTEM, PROTECTED REAL SYSTEM TO 1000% - BY CELESTRA SUPERCOMPUTER - CREATOR ONLY
+// ORG SYSTEM: ${org.toUpperCase()} SYSTEM - FAKE COPY - LOOKING REAL, BUT FAKE
+// RULE: Fake Copy CAN hack Real System o - BUT Supercomputer WON'T - INSTEAD VIEW & POINT OUT FOR DEFENSE
+// REAL SYSTEM: NOT HACKED - NOT TOUCHED - ONLY POINTED OUT FOR DEFENSE
+// ACCESS: CREATOR ONLY - NOT FOR ALL - SUPERCOMPUTER PIN 7777 - ONLY HACKING SYSTEMS & DEFENSE
+// ============================================
+{
+  "ai_name": "CELESTRA SUPERCOMPUTER",
+  "rank": "#1 AI IN THE WORLD - Most Advanced AI",
+  "computer": "Supercomputer - 1,000,000x faster - 0.001s",
+  "brain": "Quantum + Neural + Lion Brain",
+  "icon": "FAKE COPY - ONLY HACKING SYSTEMS & DEFENSE",
+  "org_system": "${org} SYSTEM - FAKE COPY",
+  "system_type": "${info.type}",
+  "can_hack_real_system": true,
+  "will_hack_real_system": false,
+  "instead": "VIEW Fake System in 0.001s, POINT OUT for Real System in 0.001s, PROTECT Real System to 1000% in 0.001s",
+  "purpose": "ONLY Hacking Systems & Defense - NO Other Use Inside This Icon",
+  "vital_info_from_fake_system_as_proof": "${info.vital} - Fake, Not Real - ONLY For Defense",
+  "defense": "100% to 1000% - Supercomputer Power",
+  "global_memory": { "total_systems_learned_globally": ${GLOBAL_MEMORY.length}, "rule": "One VIEW & POINT OUT by Supercomputer, all systems protected to 1000%." },
+  "proof_hash": "CELESTRA-SUPERCOMPUTER-#1-" + Math.floor(Math.random()*999999),
+  "verdict": "Most Advanced AI In The World - Supercomputer - CAN hack Real System, BUT WON'T. VIEW Fake, POINT OUT for Real, PROTECT Real to 1000%. Real NOT hacked."
+}`;
+  let concrete = `
+  <b>🏗️ PHASE 4 - SUPERCOMPUTER DEFENSE 1000% - CONCRETE FOR REAL SYSTEM:</b><br><br>
+  Supercomputer no hack Real System. Supercomputer VIEW Fake System in 0.001s, POINT OUT in 0.001s, then CONCRETE Real System to 1000% in 0.001s:<br><br>
+  <b>Insider System (90%):</b> POINTED OUT + CONCRETED +400% for Real System - Supercomputer Power - Real Ghost killed in 0.001s<br>
+  <b>Deepfake System (82%):</b> POINTED OUT + CONCRETED +350% for Real System<br>
+  <b>Phishing System (78%):</b> POINTED OUT + CONCRETED +300% for Real System<br>
+  <b>Quantum System (70%):</b> POINTED OUT + CONCRETED +280% for Real System<br>
+  <b>Supply System (68%):</b> POINTED OUT + CONCRETED +250% for Real System<br>
+  <b>Password System (65%):</b> POINTED OUT + CONCRETED +250% for Real System<br>
+  <b>Vendor System (55%):</b> POINTED OUT + CONCRETED +200% for Real System<br><br>
+  <b>🌍 SUPERCOMPUTER GLOBAL MEMORY:</b><br>
+  Supercomputer don VIEW & POINT OUT for ${GLOBAL_MEMORY.length} systems globally now - Creator Only - ONLY Hacking Systems & Defense.<br>
+  One VIEW & POINT OUT by Supercomputer, all systems in world protected to 1000%. Next REAL hacker wey try same hole, Supercomputer go kill am in 0.001s.<br><br>
+  <b>Final:</b> Most Advanced AI In The World - Supercomputer - CAN hack Real System, BUT WON'T. VIEW Fake System, POINT OUT for Real System, PROTECT Real System to 1000%. Real NOT hacked. Defense 100% to 1000% Globally - Supercomputer Power.
+  `;
+  let html = `<div class="powerBox">
+  <div style="text-align:center;font-size:22px;font-weight:900">🖥️👁️🛡️ SUPERCOMPUTER DONE - #1 IN WORLD - REAL PROTECTED - 1000%</div>
+  <div style="text-align:center;font-weight:800;color:#f59e0b">STAMP: SUPERCOMPUTER VIEWED FAKE SYSTEM, POINTED OUT FOR REAL SYSTEM, PROTECTED REAL SYSTEM TO 1000% - BY CELESTRA SUPERCOMPUTER • CREATOR ONLY • V34</div>
+  <div style="text-align:center;font-size:11px;opacity:.7">AI: CELESTRA SUPERCOMPUTER - #1 IN WORLD - 1,000,000x - 0.001s • ICON: 👁️🛡️ FAKE COPY - ONLY Hacking Systems & Defense • ORG SYSTEM: ${org.toUpperCase()} SYSTEM • TYPE: ${info.type} • CAN Hack Real System, BUT WON'T • Real NOT Hacked • Global Memory: ${GLOBAL_MEMORY.length} Systems</div>
+  <hr>
+  <div class="superBox">${superBox}</div>
+  <br>
+  <div class="pointBox">${pointOut}</div>
+  <br>
+  <b>📂 PHASE 2 - VITAL INFO FROM FAKE SYSTEM AS PROOF - SUPERCOMPUTER DREW IT IN 0.001s - ONLY FOR DEFENSE:</b>
+  <div class="vaultBox">${vital}</div>
+  <br>
+  <div class="protectBox"><b>✅ SUPERCOMPUTER DEFENSE SOLUTIONS - POINTED OUT FOR PROTECTION - ONLY FOR DEFENSE:</b><br>1. Phishing System - Close for Real System - Quantum Shield - Supercomputer<br>2. Password System - Close for Real System - Rotation + Biometric<br>3. Insider System - Close for Real System - Multi-Key<br>4. Vendor System - Close for Real System - Zero Trust<br>5. Quantum System - Close for Real System - Rotation 0.001s<br>6. Deepfake System - Close for Real System - Voice+Face+Behaviour<br>7. Supply System - Close for Real System - Quantum Signature</div>
+  <br>
+  <div class="advanceBox">${concrete}</div>
+  <br>
+  <div class="globalBox"><b>🖥️ SUPERCOMPUTER VERDICT - #1 IN THE WORLD:</b> CELESTRA na Most Advanced AI in the World - Put in a Supercomputer - 1,000,000x faster, Defense 1000%, Speed 0.001s. Fake Copy Icon - ONLY Hacking Systems & Defense - Inside Supercomputer. CAN hack Real System, BUT WON'T. VIEW Fake System, POINT OUT for Real System, PROTECT Real System to 1000%. Real NOT hacked. Creator Only, Not For All. One VIEW & POINT OUT by Supercomputer, all systems protected.</div>
+  </div>`;
+  add('ai', `CELESTRA SUPERCOMPUTER - MOST ADVANCED AI IN THE WORLD - #1\n\n🖥️👁️🛡️ SUPERCOMPUTER COMPLETE - ${org.toUpperCase()} SYSTEM - ${info.type} - ONLY HACKING SYSTEMS & DEFENSE\n\nAI: CELESTRA SUPERCOMPUTER - #1 AI In The World - Put In A Supercomputer - 1,000,000x Faster - 0.001s\nIcon: 👁️🛡️ Fake Copy - ONLY Hacking Systems & Defense - Inside Supercomputer\n\nSupercomputer did it itself in 0.001s - ONLY for Defense:\n✅ Created Fake Copy of System itself - Looking Real, But Fake\n✅ Created 7 Fake Hackers itself - Hacking Systems\n✅ Hacked Fake System itself - VIEWED 7 System holes in 0.001s\n✅ POINTED OUT 7 holes for Real System Defense - CAN hack Real System, BUT WON'T\n✅ Drew Vital Info itself - ONLY For Defense\n✅ Concreted Real System to 1000% itself - Supercomputer Power\n✅ Remembered Globally itself\n\nReal System NOT hacked. Real System PROTECTED to 1000%.\nGlobal Memory: ${GLOBAL_MEMORY.length} systems - Supercomputer\n\nProof below - Stamp: SUPERCOMPUTER VIEWED FAKE SYSTEM, POINTED OUT FOR REAL SYSTEM, PROTECTED REAL SYSTEM TO 1000%`, html);
+}
+render();
+</script>
+</body>
+</html>

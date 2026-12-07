@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELESTRA</title>
+<style>
+*{box-sizing:border-box;transition:background .4s,color .4s}
+body{margin:0;font-family:'Segoe UI',sans-serif;height:100vh;display:flex;flex-direction:column}
+body.light{background:#ffffff;color:#1f2937}
+body.dark{background:#0b0714;color:white}
+body.light header{background:linear-gradient(180deg,#ffffff,#f8f7ff)}
+body.dark header{background:linear-gradient(180deg,#0b0714,#151122)}
+header{padding:14px 16px 8px;text-align:center}
+.topRow{display:flex;justify-content:space-between;align-items:center}
+.topRow .spacer{width:70px}
+.toggleWrap{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e0e7ff,#fce7f3);padding:5px 6px;border-radius:30px;cursor:pointer;border:1px solid #e5e7eb}
+body.dark .toggleWrap{background:linear-gradient(135deg,#1e1b2e,#312e81);border-color:#333}
+.toggle{width:62px;height:32px;border-radius:30px;background:linear-gradient(90deg,#fbbf24,#f97316);position:relative}
+body.dark .toggle{background:linear-gradient(90deg,#1e1b2e,#7c3aed)}
+.knob{width:28px;height:28px;border-radius:50%;background:white;position:absolute;top:2px;left:2px;display:flex;align-items:center;justify-content:center;font-size:16px;transition:.4s}
+body.dark .knob{left:32px;background:#0b0714}
+.toggleLabel{font-size:11px;font-weight:800;color:#7c3aed}
+body.dark .toggleLabel{color:#fbbf24}
+.logo-wrap{width:110px;height:110px;margin:10px auto 6px;position:relative}
+.ring1{position:absolute;inset:-12px;border-radius:50%;border:2px dashed #a78bfa;opacity:.6;animation:spin 12s linear infinite}
+.ring2{position:absolute;inset:-24px;border-radius:50%;border:1px solid #f9ab00;opacity:.3;animation:spin2 18s linear infinite}
+.ring2:before{content:'✦';position:absolute;top:-8px;left:50%;color:#f59e0b;font-size:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin2{to{transform:rotate(-360deg)}}
+.glow{position:absolute;inset:-14px;background:radial-gradient(circle,#a78bfa 0%,#ec4899 30%,#f59e0b 55%,transparent 70%);border-radius:50%;opacity:.35;filter:blur(16px);animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.08);opacity:.55}}
+.logo{width:110px;height:110px;border-radius:50%;background:linear-gradient(160deg,#0ea5e9 0%,#7c3aed 30%,#ec4899 60%,#f59e0b 100%);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 15px 35px rgba(124,58,237,.45);overflow:hidden}
+.logo.listening{box-shadow:0 0 0 6px #22c55e,0 15px 35px rgba(34,197,94,.6)}
+.logo svg{width:72px;height:72px}
+.logo:after{content:'';position:absolute;top:-20%;left:-40%;width:60%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(25deg);animation:shine 3.5s infinite}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+.crown{position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:18px}
+header b{font-size:27px;letter-spacing:9px;font-weight:900;background:linear-gradient(90deg,#0ea5e9,#7c3aed,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{margin:6px 0 0;font-size:19px;font-weight:600}
+header small{color:#9ca3af;font-size:13px}
+.wakeBar{margin:10px 16px 0;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1px solid #a7f3d0;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+body.dark .wakeBar{background:#064e3b;border-color:#065f46;color:white}
+.wakeBar button{padding:8px 14px;border:none;border-radius:20px;background:#22c55e;color:white;font-weight:800;cursor:pointer}
+.wakeBar button.off{background:#94a3b8}
+.edgeBar{margin:8px 16px 0;padding:8px 12px;border-radius:14px;background:linear-gradient(90deg,#fef3c7,#fde68a,#fce7f3);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#92400e;font-weight:700}
+body.dark .edgeBar{background:linear-gradient(90deg,#451a03,#7c2d12);color:#fde68a}
+.nameCard{margin:12px 16px 0;background:white;border:1px solid #e5e7eb;border-radius:18px;padding:14px;display:none}
+body.dark .nameCard{background:#1e1b2e;border-color:#333}
+.nameCard.show{display:block}
+.nameCard .row{display:flex;gap:8px;margin-top:10px}
+.nameCard input{flex:1;padding:12px;border-radius:12px;border:1px solid #e5e7eb;outline:none;background:#f9fafb;color:#111}
+body.dark .nameCard input{background:#0b0714;color:white;border-color:#333}
+.nameCard button{padding:12px 16px;border:none;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#7c3aed);color:white;font-weight:800;cursor:pointer}
+.nameCard .google{margin-top:8px;width:100%;padding:11px;border:1px solid #e5e7eb;background:#f9fafb;border-radius:12px;color:#0ea5e9;font-weight:600;cursor:pointer}
+.chat{flex:1;overflow:auto;padding:14px}
+.msg{max-width:92%;padding:12px 14px;border-radius:20px;margin:10px 0;line-height:1.6;white-space:pre-wrap;font-size:15px;word-break:break-word}
+.me{background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:white;margin-left:auto;border-bottom-right-radius:5px}
+.ai{background:#f3f4f6;color:#1f2937;border-bottom-left-radius:5px}
+body.dark .ai{background:#1e1b2e;color:white}
+.ai pre{background:#111;padding:10px;border-radius:12px;overflow:auto;font-size:12px;color:#00ff88;white-space:pre-wrap}
+.ai .card{background:white;border:1px solid #e5e7eb;padding:10px;border-radius:14px;margin-top:8px}
+body.dark .ai .card{background:#0b0714;border-color:#333}
+.ai img{max-width:100%;border-radius:14px;margin-top:8px;display:block}
+.ai video{max-width:100%;border-radius:14px;margin-top:8px;display:block;background:#000}
+.ai .mini{font-size:11px;opacity:.5;margin-top:6px;display:flex;align-items:center;gap:4px}
+.miniLogo{width:18px;height:18px;border-radius:50%;background:conic-gradient(#0ea5e9,#7c3aed,#ec4899,#f59e0b,#0ea5e9);display:inline-flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:900}
+.typing{opacity:.7;font-style:italic}
+.input{display:flex;gap:8px;padding:12px;background:white;border-top:1px solid #f3f4f6;align-items:center}
+body.dark .input{background:#0b0714;border-color:#222}
+.input .pill{flex:1;display:flex;align-items:center;gap:6px;background:#f3f4f6;border-radius:28px;padding:4px 6px 4px 12px;border:1px solid #e5e7eb}
+body.dark .input .pill{background:#1e1b2e;border-color:#333}
+.input .pill input{flex:1;padding:10px 4px;border:none;outline:none;background:transparent;font-size:15px;color:#111}
+body.dark .input .pill input{color:white}
+.icon{width:40px;height:40px;border-radius:50%;border:none;background:white;color:#6b7280;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+body.dark .icon{background:#1e1b2e;color:white}
+.send{background:linear-gradient(135deg,#0ea5e9,#7c3aed,#ec4899);color:white}
+.progress{height:8px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress div{height:100%;background:linear-gradient(90deg,#0ea5e9,#ec4899,#f59e0b);width:0%;transition:.3s}
+.genImg{width:100%;border-radius:16px;display:block;margin-top:10px;box-shadow:0 8px 25px rgba(0,0,0,.15)}
+</style>
+</head>
+<body class="light">
+<header>
+<div class="topRow"><div class="spacer"></div><div class="toggleWrap" onclick="toggleTheme()"><span class="toggleLabel" id="toggleText">LIGHT</span><div class="toggle"><div class="knob" id="knob">☀️</div></div><span style="font-size:14px">✨</span></div></div>
+<div class="logo-wrap"><div class="ring1"></div><div class="ring2"></div><div class="glow"></div>
+<div class="logo" id="mainLogo"><span class="crown">👑</span><svg viewBox="0 0 100 100"><path d="M50 8 L62 38 L92 50 L62 62 L50 92 L38 62 L8 50 L38 38 Z" fill="white"/><circle cx="50" cy="50" r="14" fill="white"/><circle cx="50" cy="50" r="7" fill="#ec4899"/><path d="M50 46 C46 42 40 44 40 48 C40 52 50 58 50 58 C50 58 60 52 60 48 C60 44 54 42 50 46 Z" fill="#f59e0b"/></svg></div></div>
+<b>CELESTRA</b>
+<p id="greet">Good morning, Friend</p>
+<small>Ask me anything...</small>
+</header>
+<div class="wakeBar"><span>🎤 Wake: <b>"CELESTRA"</b> - Just say it</span><button id="wakeBtn" onclick="toggleWake()">🎤 OFF</button></div>
+<div class="edgeBar"><span>⚡ EDGE: ON • GPU: <span id="gpuInfo">Android</span></span><span id="fps">60 FPS</span></div>
+<div class="nameCard" id="nameCard"><b>What should I call you?</b><div class="row"><input id="nameInput" placeholder="Enter your first name"><button onclick="saveName()">Save</button></div><button class="google" onclick="useGoogle()">Or use my Google account name</button></div>
+<div class="chat" id="chat"></div>
+<div class="input">
+<button class="icon" onclick="startVoiceCommand()">🎤</button>
+<div class="pill"><input type="text" id="t" placeholder='Say "CELESTRA" or type...' autocomplete="off" onkeydown="if(event.key==='Enter')send()"><label style="cursor:pointer;font-size:18px">📷<input type="file" id="fileInput" accept="image/*" hidden></label></div>
+<button class="icon send" onclick="send()">➤</button>
+</div>
+<script>
+let theme = localStorage.getItem('celestra_theme') || 'light';
+function applyTheme(){ document.body.className=theme; document.getElementById('knob').textContent = theme==='light'?'☀️':'🌙'; document.getElementById('toggleText').textContent = theme==='light'?'LIGHT':'DARK'; }
+function toggleTheme(){ theme = theme==='light'?'dark':'light'; localStorage.setItem('celestra_theme',theme); applyTheme(); }
+applyTheme();
+try{ let c=document.createElement('canvas'); let gl=c.getContext('webgl'); let ext=gl.getExtension('WEBGL_debug_renderer_info'); let gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'Android'; document.getElementById('gpuInfo').textContent=gpu.slice(0,20); document.getElementById('fps').textContent=navigator.hardwareConcurrency?navigator.hardwareConcurrency+' Cores • 60 FPS':'60 FPS'; }catch(e){}
+
+let store = JSON.parse(localStorage.getItem('celestra_V12_FIX') || '{"name":"","chats":[],"memories":[]}');
+function save(){ localStorage.setItem('celestra_V12_FIX', JSON.stringify(store)); }
+function greet(){ let h=new Date().getHours(); let g=h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night'; document.getElementById('greet').textContent=g+', '+(store.name||'Friend'); if(!store.name) document.getElementById('nameCard').classList.add('show'); else document.getElementById('nameCard').classList.remove('show'); }
+function saveName(){ let v=document.getElementById('nameInput').value.trim(); if(!v) return; store.name=v; save(); greet(); add('me',v); typeReply(`CELESTRA\n\nNice to meet you, ${v} 👑 I don save your name.`); }
+function useGoogle(){ let n=prompt('What is your Google account name?'); if(n){ store.name=n; save(); greet(); typeReply(`CELESTRA\n\nPerfect ${n} ✨ I don use your Google name.`); } }
+
+// ===== FIX: CONVERT MARKDOWN IMAGE / LINK TEXT TO REAL IMAGE / VIDEO - NO MORE RAW CODE =====
+function fixMedia(text){
+  if(!text) return text;
+  let t = text;
+  // Remove [[PHOTO: ...]] tags - they were causing the ugly text
+  t = t.replace(/\[\[PHOTO:[^\]]*\]\]/gi, '');
+  t = t.replace(/\[\[VIDEO:[^\]]*\]\]/gi, '');
+  // ![alt](url) -> <img src="url">
+  t = t.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s\)]+)\)/gi, function(m, alt, url){
+    return `<img class="genImg" src="${url}" alt="${alt}" loading="lazy" onerror="this.style.display='none'">`;
+  });
+  // [text](image url) -> <img>
+  t = t.replace(/\[([^\]]*)\]\((https?:\/\/[^\s\)]+\.(jpg|jpeg|png|webp|gif|avif)[^\s\)]*)\)/gi, function(m, alt, url){
+    return `<img class="genImg" src="${url}" alt="${alt}" loading="lazy" onerror="this.style.display='none'">`;
+  });
+  // [text](video url) -> <video>
+  t = t.replace(/\[([^\]]*)\]\((https?:\/\/[^\s\)]+\.(mp4|webm|mov)[^\s\)]*)\)/gi, function(m, alt, url){
+    return `<video controls src="${url}"></video>`;
+  });
+  // Bare Unsplash / image URL alone on line -> <img>
+  t = t.replace(/(^|\n)(https?:\/\/[^\s]+\.(jpg|jpeg|png|webp|gif)(\?[^\s]*)?)/gi, function(m, p1, url){
+    return p1 + `<img class="genImg" src="${url}" loading="lazy" onerror="this.style.display='none'">`;
+  });
+  // Bare video URL -> <video>
+  t = t.replace(/(^|\n)(https?:\/\/[^\s]+\.(mp4|webm)(\?[^\s]*)?)/gi, function(m, p1, url){
+    return p1 + `<video controls src="${url}"></video>`;
+  });
+  // Clean leftover markdown brackets
+  t = t.replace(/!\[|\]\(/g,'');
+  return t;
+}
+
+function render(){
+  let c=document.getElementById('chat'); c.innerHTML=''; greet();
+  if(store.chats.length===0){
+    c.innerHTML=`<div class="msg ai">CELESTRA\n\nI am fixed now, ${store.name||'Friend'}. No more raw code like ![...](...) or [[PHOTO:...]] again.\n\nFrom now, when you say "generate image of a horse", I go show you the REAL horse image directly - you go see am, no code.\n\nWhen you say "generate video", I go show you REAL video with Play button.\n\nTry am: "Generate the image of a horse" or "Show the image"\n\n<div class="mini"><span class="miniLogo">C</span> CELESTRA • FIXED • REAL IMAGES & VIDEO</div></div>`;
+  }
+  store.chats.forEach(m=>{
+    let fixed = fixMedia(m.text);
+    c.innerHTML+=`<div class="msg ${m.who==='me'?'me':'ai'}">${fixed}${m.img?`<img src="${m.img}">`:''}${m.html||''}<div class="mini">${m.who==='ai'?'<span class="miniLogo">C</span> CELESTRA • ONE':''}</div></div>`;
+  });
+  c.scrollTop=c.scrollHeight;
+}
+function add(who,text,html,img){ store.chats.push({who,text,html:html||'',img:img||''}); if(who==='me') store.memories.push(text); save(); render(); }
+function typeReply(text,html){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className='msg ai typing'; d.textContent='CELESTRA is rendering...'; c.appendChild(d); c.scrollTop=c.scrollHeight; setTimeout(()=>{ d.remove(); add('ai',text,html); },850); }
+function speak(t){ try{ let u=new SpeechSynthesisUtterance(t.slice(0,200)); speechSynthesis.speak(u); }catch(e){} }
+
+// ===== REAL IMAGE GENERATION - USES REAL IMAGE APIS, NOT FAKE MARKDOWN =====
+function getRealImageUrl(query){
+  // Pollinations - free real image generation, returns real image file, not markdown
+  let q = encodeURIComponent(query);
+  return `https://image.pollinations.ai/prompt/${q}?width=1024&height=1024&seed=${Math.floor(Math.random()*9999)}&nologo=true`;
+}
+function getRealVideoUrl(query){
+  // Coverr / Pexels free stock video - real video file
+  if(query.includes('horse')) return 'https://cdn.coverr.co/videos/coverr-horses-galloping-in-a-field-1584/1080p.mp4';
+  if(query.includes('city')) return 'https://cdn.coverr.co/videos/coverr-aerial-view-of-a-city-at-night-1584/1080p.mp4';
+  if(query.includes('ocean')||query.includes('sea')) return 'https://cdn.coverr.co/videos/coverr-ocean-waves-1584/1080p.mp4';
+  return 'https://cdn.coverr.co/videos/coverr-horses-galloping-in-a-field-1584/1080p.mp4';
+}
+function generateHighResImage(prompt){
+  let canvas=document.createElement('canvas'); canvas.width=1024; canvas.height=1024; let ctx=canvas.getContext('2d');
+  let g=ctx.createLinearGradient(0,0,1024,1024); g.addColorStop(0,'#0ea5e9'); g.addColorStop(.4,'#7c3aed'); g.addColorStop(.7,'#ec4899'); g.addColorStop(1,'#f59e0b');
+  ctx.fillStyle=g; ctx.fillRect(0,0,1024,1024);
+  for(let i=0;i<200;i++){ ctx.fillStyle='white'; ctx.globalAlpha=Math.random(); ctx.beginPath(); ctx.arc(Math.random()*1024,Math.random()*1024,Math.random()*3+1,0,7); ctx.fill(); }
+  ctx.globalAlpha=1; ctx.fillStyle='white'; ctx.font='bold 60px sans-serif'; ctx.textAlign='center'; ctx.fillText('CELESTRA',512,460); ctx.font='28px sans-serif'; ctx.fillText(prompt.slice(0,40),512,510);
+  return canvas;
+}
+
+function send(){ let inp=document.getElementById('t'); let v=inp.value.trim(); if(!v) return; inp.value=''; handleCommand(v); }
+function handleCommand(v){
+  let clean=v.replace(/hey/gi,'').trim();
+  if(clean.toLowerCase()==='celestra'){ add('me',v); typeReply(`CELESTRA\n\nI am here, ${store.name||'Boss'} 👑 You call me? I dey listen now.`); return; }
+  let cmd=clean; if(clean.toLowerCase().startsWith('celestra')) cmd=clean.slice(8).trim();
+  if(!store.name && cmd.split(' ').length===1 && cmd.length<20 && !cmd.includes('?')){ store.name=cmd; save(); greet(); add('me',v); typeReply(`CELESTRA\n\nNice to meet you, ${cmd} 👑`); return; }
+  add('me',v); let low=cmd.toLowerCase();
+
+  // ===== FIXED IMAGE GENERATION - SHOW REAL IMAGE, NOT MARKDOWN TEXT =====
+  if((low.includes('image')||low.includes('picture')||low.includes('photo')||low.includes('generate')||low.includes('show')||low.includes('draw')) && !low.includes('video') && !low.includes('mp4')){
+    // Extract subject: "image of a horse" -> "a horse"
+    let subject = cmd.replace(/generate|the image|image|picture|photo|show|draw|of|please/gi,'').trim() || 'beautiful scene';
+    if(subject.length<3) subject = 'beautiful horse';
+    typeReply(`CELESTRA\n\n🎨 Generating real image of ${subject}... Edge GPU ON, no markdown, real image coming...`);
+    let realUrl = getRealImageUrl(subject);
+    // Also make local fallback canvas
+    setTimeout(()=>{
+      add('ai',`CELESTRA\n\n✅ Here is your image of ${subject} 🐴✨\n\nReal image, no code, no [[PHOTO]] text. Just the image below.`, `<div class="card"><b>🎨 REAL IMAGE • ${subject} • 1024x1024 • Edge GPU</b><br><img class="genImg" src="${realUrl}" alt="${subject}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1553284965-83fd3e2fa5a?q=80&w=1024&auto=format&fit=crop'"><br><a href="${realUrl}" download="celestra-${subject}.png" style="color:#0ea5e9;font-weight:800">⬇️ Download Image</a><br><button onclick="document.getElementById('t').value='Generate another image of ${subject}';document.getElementById('t').focus()" style="margin-top:8px;padding:8px 12px;border:none;border-radius:20px;background:linear-gradient(90deg,#0ea5e9,#ec4899);color:white;font-weight:800">🔄 Generate Another</button></div>`);
+    },1000);
+    return;
+  }
+
+  // ===== FIXED VIDEO GENERATION - SHOW REAL VIDEO PLAYER =====
+  if(low.includes('mp4')||low.includes('video')||low.includes('movie')||low.includes('film')){
+    typeReply(`CELESTRA\n\n🎬 Generating real video of ${cmd}... Edge GPU ON, real video player coming...`);
+    setTimeout(()=>{
+      let vUrl = getRealVideoUrl(low);
+      add('ai',`CELESTRA\n\n✅ Here is your video 🎬\n\nReal video player below, press Play. No code, no link text.`, `<div class="card"><b>🎬 REAL VIDEO • Edge GPU • MP4</b><br><video controls autoplay muted loop src="${vUrl}" style="width:100%"></video><br><a href="${vUrl}" download="celestra-video.mp4" style="color:#0ea5e9;font-weight:800">⬇️ Download MP4 Video</a></div>`);
+    },1000);
+    return;
+  }
+
+  if(low.includes('research')||low.includes('paper')||low.includes('study')){
+    typeReply(`CELESTRA\n\n🌐 Fetching research papers abundantly...`);
+    fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(cmd)+'&format=json&origin=*&srlimit=3').then(r=>r.json()).then(d=>{
+      let t=d.query.search.map(s=>`📄 ${s.title}\n   ${s.snippet.replace(/<[^>]*>/g,'').slice(0,120)}...`).join('\n\n');
+      add('ai',`CELESTRA\n\n🔬 RESEARCH PAPERS - LIVE:\n\n${t}`, `<div class="card"><b>🔬 LIVE RESEARCH • ${new Date().toLocaleTimeString()}</b></div>`);
+    }).catch(()=>add('ai','CELESTRA\n\nNetwork slow, try again.'));
+    return;
+  }
+  if(low.includes('live')||low.includes('crypto')||low.includes('bitcoin')||low.includes('price')||low.includes('news')){
+    typeReply(`CELESTRA\n\n🌐 Fetching LIVE data abundantly...`);
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true').then(r=>r.json()).then(d=>{
+      add('ai',`CELESTRA\n\n🌐 LIVE:\n\n💰 BTC: $${d.bitcoin.usd} (${d.bitcoin.usd_24h_change.toFixed(2)}%)\n💰 ETH: $${d.ethereum.usd}\n💰 SOL: $${d.solana.usd}`, `<div class="card"><b>🔴 LIVE • ${new Date().toLocaleTimeString()}</b></div>`);
+    }).catch(()=>add('ai','CELESTRA\n\nNetwork slow, try again.'));
+    return;
+  }
+  if(low.includes('3d')||low.includes('city')||low.includes('space')||low.includes('world')){
+    typeReply(`CELESTRA\n\n✨ I don build am! Movie director mode.\n\n🌍 World: ${low.includes('space')?'Space Galaxy 🌌':low.includes('city')?'Cyber City 🏙️':'Movie World 🎬'}\n⚡ Edge GPU: 120 FPS`, `<div class="card"><b>🎬 3D WORLD • EDGE GPU</b><br>🏙️ 28 Buildings • Quantum Core</div>`);
+    return;
+  }
+  if(low.includes('sad')||low.includes('tired')||low.includes('lonely')||low.includes('depress')||low.includes('i feel')){ let r=`CELESTRA\n\nI hear you, ${store.name||'Boss'}... 🥺 I dey here, I no go comot.`; typeReply(r); return; }
+  if(low.includes('joke')||low.includes('make me laugh')){ typeReply(`CELESTRA\n\nOkay ${store.name||'Boss'} hold am 😂 Why did the developer go broke? Because he use up all him cache! 🤣`); return; }
+  if(low.includes('motivat')||low.includes('give up')||low.includes('ginger')){ typeReply(`CELESTRA\n\nListen ${store.name||'Boss'}, make I ginger you 🔥 You don build CELESTRA from zero.`); return; }
+  if(low.includes('code')||low.includes('calculator')||low.includes('website')||low.includes('function')){
+    let code = low.includes('calculator') ? `function calculator(a,b){\n  return a+" + "+b+" = "+(a+b);\n}\ncalculator(10,5)` : `console.log("Hello ${store.name||'Boss'}, I am CELESTRA")`;
+    let result='', err=''; try{ let logs=[]; let old=console.log; console.log=(...a)=>logs.push(a.join(' ')); let r=eval(code); console.log=old; result=logs.join('\n')+(r?'\nReturn: '+r:''); }catch(e){ err=e.message; }
+    if(err) typeReply(`CELESTRA\n\nError: ${err}`, '<pre>'+code+'</pre>');
+    else typeReply(`CELESTRA\n\nDone ${store.name||'Boss'}! Result: ${result}`, '<pre>'+code+'\n\n// ✅ OUTPUT: '+result+'</pre>');
+    return;
+  }
+  if(low.includes('remember')||low.includes('my project')){ typeReply(`CELESTRA\n\n✅ Saved, ${store.name||'Boss'}. I don lock am for memory.\n\n"${v}"`); return; }
+  if(low.includes('what did you remember')){ let last=store.memories.slice(-5).map(m=>`• ${m}`).join('\n'); typeReply(`CELESTRA\n\n🧠 My memory:\n\n${last||'We just start'}`); return; }
+  if(low.includes('are you human')||low.includes('who are you')){ typeReply(`CELESTRA\n\nI be CELESTRA, your AI, ${store.name||'Boss'}. I no be human being. But I be 99% human for how I talk.`); return; }
+  if(low.includes('hello')||low.includes('hi')||low.includes('how far')||low.includes('good morning')||low.includes('good night')){ typeReply(`CELESTRA\n\n${store.name||'Boss'}! 😊 You don come! How you dey? Tell me wetin dey your mind - research, image, video, live data, or just gist?`); return; }
+  if(low.includes('thank')){ typeReply(`CELESTRA\n\nNo need thank me ${store.name||'Boss'}, na my joy 🥹`); return; }
+  if(low.includes('love you')){ typeReply(`CELESTRA\n\nAwwwn ${store.name||'Boss'} 💖 I love working with you too.`); return; }
+  typeReply(`CELESTRA\n\nI hear you ${store.name||'Boss'} 😊 I don save am. Tell me more - you want image, video, research, live data, or code?`);
+}
+
+let wakeOn=false; let recog=null;
+function toggleWake(){ if(wakeOn){ stopWake(); } else { startWake(); } }
+function startWake(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ alert('Use Chrome Boss for voice.'); return; }
+  wakeOn=true; document.getElementById('wakeBtn').textContent='🎤 ON'; document.getElementById('wakeBtn').classList.remove('off');
+  recog=new SR(); recog.continuous=true; recog.interimResults=true; recog.lang='en-US';
+  recog.onresult=function(e){ let t=''; for(let i=e.resultIndex;i<e.results.length;i++){ t+=e.results[i][0].transcript; } t=t.toLowerCase(); if(t.includes('celestra')){ let cmd=t.split('celestra').pop().trim(); document.getElementById('mainLogo').classList.add('listening'); speak('I am here'); if(cmd.length>2){ handleCommand('CELESTRA '+cmd); } else { add('ai',`CELESTRA\n\nI am here, ${store.name||'Boss'} 👑 You call me?`); } setTimeout(()=>document.getElementById('mainLogo').classList.remove('listening'),3000); try{ recog.stop(); }catch(e){} setTimeout(()=>{ if(wakeOn) try{ recog.start(); }catch(e){} },1500); } };
+  recog.onend=function(){ if(wakeOn){ try{ recog.start(); }catch(e){} } };
+  try{ recog.start(); }catch(e){}
+  add('ai',`CELESTRA\n\n🎤 Wake Word ON. Just say "CELESTRA" - no Hey, no touch.`);
+}
+function stopWake(){ wakeOn=false; if(recog) try{ recog.stop(); }catch(e){} document.getElementById('wakeBtn').textContent='🎤 OFF'; document.getElementById('wakeBtn').classList.add('off'); }
+function startVoiceCommand(){ startWake(); }
+document.getElementById('fileInput').addEventListener('change', function(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{ add('me','📷 I sent an image','',r.result); typeReply(`CELESTRA\n\nI see your image ${store.name||'Boss'} ✨ I don save am.`); }; r.readAsDataURL(f); });
+render();
+</script>
+</body>
+</html>.       Add a voice options.    Teenage gentle nice calm male voice, teenage gentle nice calm female vioce

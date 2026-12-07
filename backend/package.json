@@ -1,0 +1,14 @@
+{
+  "name": "celestra-global-control-backend",
+  "version": "2.0.0",
+  "description": "CELESTRA AI Global Control System 2.0 central Node.js cloud backend",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test server.test.js"
+  }
+}

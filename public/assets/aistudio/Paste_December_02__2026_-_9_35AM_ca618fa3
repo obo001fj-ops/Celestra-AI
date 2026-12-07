@@ -1,0 +1,1319 @@
+[12/1, 10:20 PM] starjudefj: /* ============================================================
+   CELESTRA AI
+   UNIVERSAL INTELLIGENCE ORCHESTRATOR 3.0
+
+   ONE ASSISTANT
+   ONE ADVANCED REASONING CORE
+   ALL ENGINES COOPERATE WHEN NECESSARY
+   PERMANENT GPS + GOOGLE MAPS FUSION
+   CONTEXT AND INTENT UNDERSTANDING
+   PARALLEL TASK EXECUTION
+   ONE UNIFIED RESPONSE
+
+   PRESERVES EXISTING ENGINES AND API CONNECTIONS
+============================================================ */
+
+const CELESTRA_UNIVERSAL = (() => {
+
+  "use strict";
+
+  const VERSION = "3.0";
+
+  const MAX_PARALLEL_TASKS = 100;
+
+  let activeTasks = new Map();
+
+  let conversationContext = [];
+
+  let engineRegistry = {};
+
+  let pendingPlans = new Map();
+
+  // ==========================================================
+  // 1. CONNECT EXISTING CELESTRA ENGINES
+  // ==========================================================
+
+  function connectExistingEngines(engines = {}) {
+
+    engineRegistry = {
+      reasoning: engines.reasoning,
+      gps: engines.gps,
+      googleMaps: engines.googleMaps,
+      deviceEcosystem: engines.deviceEcosystem,
+      cyberDefense: engines.cyberDefense,
+      visualIntelligence: engines.visualIntelligence,
+      webIntelligence: engines.webIntelligence,
+      memory: engines.memory,
+      voice: engines.voice,
+      imageGeneration: engines.imageGeneration,
+      videoGeneration: engines.videoGeneration,
+      parallelEngine: engines.parallelEngine
+    };
+
+    return {
+      connected: Object.keys(engineRegistry)
+        .filter(key => typeof engineRegistry[key] === "function"),
+      version: VERSION
+    };
+  }
+
+  // ==========================================================
+  // 2. ALWAYS-ON ADVANCED REASONING
+  // ==========================================================
+
+  async function advancedReasoning(input, context = {}) {
+
+    const reasoningEngine = engineRegistry.reasoning;
+
+    if (typeof reasoningEngine === "function") {
+
+      return await reasoningEngine({
+        instruction: input,
+        context,
+        conversation: conversationContext,
+        mode: "always_on",
+        understandIntent: true,
+        identifyRequirements: true,
+        selectEngines: true,
+        detectDependencies: true,
+        verifyResults: true
+      });
+
+    }
+
+    // Local fallback: never pretend this is equivalent
+    // to the connected advanced AI reasoning model.
+
+    return {
+      instruction: input,
+      fallback: true,
+      message:
+        "Advanced reasoning adapter is not connected. " +
+        "Using basic instruction analysis."
+    };
+  }
+
+  // ==========================================================
+  // 3. CONTEXT AND INTENT RECOGNITION
+  // ==========================================================
+
+  function identifyIntent(text) {
+
+    const t = text.toLowerCase().trim();
+
+    const implementationPatterns = [
+      /\b(implement|integrate|merge permanently|upgrade|install|add to celestra|build into celestra)\b/,
+      /\b(make this part of your system|connect these engines)\b/
+    ];
+
+    const commandPatterns = [
+      /\b(take me|navigate|show me|find me|scan|check my|open|create|generate|search for)\b/
+    ];
+
+    const questionPatterns = [
+      /^(what|why|when|where|who|how|can|does|is|are|should)\b/,
+      /\?$/
+    ];
+
+    const suggestionPatterns = [
+      /\b(you should|you could|it would be better|we should|i suggest)\b/
+    ];
+
+    if (implementationPatterns.some(p => p.test(t))) {
+      return "implementation";
+    }
+
+    if (commandPatterns.some(p => p.test(t))) {
+      return "command";
+    }
+
+    if (suggestionPatterns.some(p => p.test(t))) {
+      return "suggestion";
+    }
+
+    if (questionPatterns.some(p => p.test(t))) {
+      return "question";
+    }
+
+    return "conversation";
+  }
+
+  // ==========================================================
+  // 4. AUTOMATIC ENGINE SELECTION
+  // ==========================================================
+
+  function selectEngines(text, intent) {
+
+    const t = text.toLowerCase();
+
+    const selected = new Set(["reasoning"]);
+
+    const has = (...words) =>
+      words.some(word => t.includes(word));
+
+    if (has(
+      "gps", "location", "navigate", "navigation",
+      "take me", "route", "directions", "nearest",
+      "where am i", "google maps"
+    )) {
+      selected.add("gps");
+      selected.add("googleMaps");
+    }
+
+    if (has(
+      "phone", "device", "fan", "television",
+      "tv", "speaker", "decoder", "smart home",
+      "connected device"
+    )) {
+      selected.add("deviceEcosystem");
+    }
+
+    if (has(
+      "cybersecurity", "cyber defense", "security scan",
+      "network security", "malware", "vulnerability",
+      "protect my device", "threat detection"
+    )) {
+      selected.add("cyberDefense");
+    }
+
+    if (has(
+      "picture", "image", "photo", "camera",
+      "what does this look like", "visualize",
+      "show me visually"
+    )) {
+      selected.add("visualIntelligence");
+    }
+
+    if (has(
+      "internet", "latest", "research", "search online",
+      "current information", "news"
+    )) {
+      selected.add("webIntelligence");
+    }
+
+    if (has(
+      "remember", "previously", "last time",
+      "my preference", "our previous discussion"
+    )) {
+      selected.add("memory");
+    }
+
+    if (has("generate image", "create an image")) {
+      selected.add("imageGeneration");
+    }
+
+    if (has("generate video", "create a video")) {
+      selected.add("videoGeneration");
+    }
+
+    if (intent !== "conversation") {
+      selected.add("voice");
+    }
+
+    return [...selected];
+  }
+
+  // ==========================================================
+  // 5. PERMANENT GPS + GOOGLE MAPS FUSION
+  // ==========================================================
+
+  const navigation = {
+
+    getPosition() {
+
+      return new Promise((resolve, reject) => {
+
+        if (!navigator.geolocation) {
+          reject(new Error("GPS is unavailable."));
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          position => resolve({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: position.coords.accuracy
+          }),
+          reject,
+          {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 5000
+          }
+        );
+
+      });
+
+    },
+
+    async navigate(destination, options = {}) {
+
+      const gpsEngine = engineRegistry.gps;
+      const mapEngine = engineRegistry.googleMaps;
+
+      let location;
+
+      if (typeof gpsEngine === "function") {
+        location = await gpsEngine({
+          action: "get_current_position"
+        });
+      } else {
+        location = await this.getPosition();
+      }
+
+      if (!location) {
+        throw new Error("Current location could not be obtained.");
+      }
+
+      const request = {
+        action: destination ? "navigate" : "show_location",
+        origin: location,
+        destination: destination || null,
+        showMap: true,
+        voiceGuidance: true,
+        assistant: "CELESTRA"
+      };
+
+      // GPS and Google Maps are always paired here.
+
+      if (typeof mapEngine === "function") {
+
+        return await mapEngine({
+          ...request,
+          gpsData: location,
+          routing: true,
+          mapDisplay: true
+        });
+
+      }
+
+      // Google Maps web fallback.
+      // This opens a Google Maps route/search URL.
+      // It is not an embedded in-chat map.
+
+      const destinationQuery = destination
+        ? encodeURIComponent(destination)
+        : `${location.latitude},${location.longitude}`;
+
+      const url = destination
+        ? `https://www.google.com/maps/dir/?api=1&origin=${location.latitude},${location.longitude}&destination=${destinationQuery}&travelmode=driving`
+        : `https://www.google.com/maps/search/?api=1&query=${destinationQuery}`;
+
+      window.dispatchEvent(new CustomEvent(
+        "celestra:navigation",
+        {
+          detail: {
+            ...request,
+            url,
+            embedded: false
+          }
+        }
+      ));
+
+      return {
+        success: false,
+        openedFallback: true,
+        location,
+        url,
+        message:
+          "GPS location obtained. Connect Google Maps SDK " +
+          "to enable integrated in-app navigation."
+      };
+    }
+  };
+
+  // ==========================================================
+  // 6. INTELLIGENT DESTINATION INTERPRETATION
+  // ==========================================================
+
+  async function understandDestination(text, reasoning) {
+
+    const engine = engineRegistry.reasoning;
+
+    if (typeof engine === "function") {
+
+      const result = await engine({
+        instruction: text,
+        task: "extract_navigation_intent",
+        expectedFields: [
+          "destination",
+          "searchQuery",
+          "showCurrentLocation",
+          "needsClarification"
+        ]
+      });
+
+      return result;
+
+    }
+
+    const match = text.match(
+      /\b(?:take me to|navigate to|directions to|go to)\s+(.+?)(?:\s+please)?[.!?]*$/i
+    );
+
+    if (match) {
+      return {
+        destination: match[1].trim(),
+        showCurrentLocation: false
+      };
+    }
+
+    if (/\b(my location|where am i|current location)\b/i.test(text)) {
+      return {
+        destination: null,
+        showCurrentLocation: true
+      };
+    }
+
+    return {
+      destination: null,
+      needsClarification: true
+    };
+  }
+
+  // ==========================================================
+  // 7. TASK COORDINATION AND PARALLEL EXECUTION
+  // ==========================================================
+
+  async function executeEngine(name, input, context) {
+
+    const engine = engineRegistry[name];
+
+    if (typeof engine !== "function") {
+
+      return {
+        engine: name,
+        status: "not_connected",
+        message: `${name} engine is not connected.`
+      };
+
+    }
+
+    const taskId = crypto.randomUUID();
+
+    activeTasks.set(taskId, {
+      engine: name,
+      status: "running"
+    });
+
+    try {
+
+      const result = await engine({
+        instruction: input,
+        context,
+        assistant: "CELESTRA",
+        unifiedExecution: true
+      });
+
+      activeTasks.set(taskId, {
+        engine: name,
+        status: "completed"
+      });
+
+      return {
+        engine: name,
+        status: "completed",
+        result
+      };
+
+    } catch (error) {
+
+      activeTasks.set(taskId, {
+        engine: name,
+        status: "failed"
+      });
+
+      return {
+        engine: name,
+        status: "failed",
+        error: error.message
+      };
+
+    }
+  }
+
+  async function executeParallel(engines, input, context) {
+
+    const selected = engines.slice(0, MAX_PARALLEL_TASKS);
+
+    const results = await Promise.all(
+      selected.map(name =>
+        executeEngine(name, input, context)
+      )
+    );
+
+    return results;
+  }
+
+  // ==========================================================
+  // 8. UNIFIED RESPONSE
+  // ==========================================================
+
+  async function synthesize(input, results, reasoning) {
+
+    const engine = engineRegistry.reasoning;
+
+    if (typeof engine === "function") {
+
+      return await engine({
+        task: "synthesize_results",
+        originalInstruction: input,
+        reasoning,
+        results,
+        responseStyle: "one_unified_assistant",
+        hideInternalEngineNames: true,
+        neverInventSuccessfulActions: true
+      });
+
+    }
+
+    return {
+      message: results.map(item => {
+        if (item.status === "completed") {
+          return "A connected capability completed its task.";
+        }
+
+        return item.message || "A capability needs configuration.";
+      }).join("\n"),
+      results
+    };
+  }
+
+  // ==========================================================
+  // 9. MAIN CELESTRA COMMAND PROCESSOR
+  // ==========================================================
+
+  async function process(input, context = {}) {
+
+    if (!input || typeof input !== "string") {
+      throw new Error("A valid instruction is required.");
+    }
+
+    conversationContext.push({
+      role: "user",
+      content: input,
+      timestamp: Date.now()
+    });
+
+    const intent = identifyIntent(input);
+
+    // Always reason before selecting capabilities.
+
+    const reasoning = await advancedReasoning(input, context);
+
+    const engines = selectEngines(input, intent);
+
+    // General conversation and questions should not
+    // trigger unrelated device or navigation actions.
+
+    if (
+      intent === "conversation" ||
+      intent === "question" ||
+      intent === "suggestion"
+    ) {
+
+      if (intent === "suggestion") {
+        return {
+          intent,
+          responseMode: "discussion",
+          message:
+            "This is a suggestion. Discuss it before treating it as an instruction.",
+          reasoning
+        };
+      }
+
+      return {
+        intent,
+        responseMode: "answer",
+        reasoning,
+        engines
+      };
+
+    }
+
+    // Implementation instructions require a plan.
+    // Code modifications and consequential changes
+    // must be confirmed before execution.
+
+    if (intent === "implementation") {
+
+      const plan = {
+        id: crypto.randomUUID(),
+        instruction: input,
+        engines,
+        reasoning,
+        requiresConfirmation: true,
+        status: "awaiting_confirmation"
+      };
+
+      pendingPlans.set(plan.id, plan);
+
+      return plan;
+    }
+
+    // Navigation gets special paired GPS + Maps handling.
+
+    if (engines.includes("gps") &&
+        engines.includes("googleMaps")) {
+
+      const destination = await understandDestination(
+        input,
+        reasoning
+      );
+
+      if (destination.needsClarification) {
+        return {
+          intent,
+          needsClarification: true,
+          message: "Where would you like to go?"
+        };
+      }
+
+      const result = await navigation.navigate(
+        destination.destination,
+        context
+      );
+
+      return {
+        intent,
+        navigation: result,
+        unified: true
+      };
+    }
+
+    // Independent engines execute concurrently.
+
+    const results = await executeParallel(
+      engines.filter(name => name !== "reasoning"),
+      input,
+      context
+    );
+
+    return await synthesize(input, results, reasoning);
+  }
+
+  // ==========================================================
+  // 10. CONFIRMATION OF IMPLEMENTATION PLANS
+  // ==========================================================
+
+  async function confirmPlan(planId, approved) {
+
+    const plan = pendingPlans.get(planId);
+
+    if (!plan) {
+      throw new Error("Implementation plan not found.");
+    }
+
+    pendingPlans.delete(planId);
+
+    if (!approved) {
+      return {
+        status: "cancelled",
+        message: "No changes were applied."
+      };
+    }
+
+    const implementation = engineRegistry.reasoning;
+
+    if (typeof implementation !== "function") {
+      return {
+        status: "not_connected",
+        message: "Implementation engine is not connected."
+      };
+    }
+
+    return await implementation({
+      task: "execute_approved_implementation",
+      plan,
+      preserveExistingCode: true,
+      preserveExistingFeatures: true,
+      preserveExistingAPIKeys: true,
+      verifyCompatibility: true,
+      rollbackOnFailure: true
+    });
+  }
+
+  // ==========================================================
+  // 11. STATUS AND PUBLIC INTERFACE
+  // ==========================================================
+
+  function getStatus() {
+
+    return {
+      version: VERSION,
+      reasoningAlwaysOn: true,
+      permanentGPSMapsFusion: true,
+      contextAwareness: true,
+      unifiedPersonality: true,
+      maximumParallelTasks: MAX_PARALLEL_TASKS,
+      connectedEngines: Object.keys(engineRegistry)
+        .filter(key => typeof engineRegistry[key] === "function"),
+      activeTasks: [...activeTasks.values()],
+      pendingPlans: pendingPlans.size
+    };
+  }
+
+  return Object.freeze({
+    connectExistingEngines,
+    process,
+    confirmPlan,
+    identifyIntent,
+    selectEngines,
+    advancedReasoning,
+    executeParallel,
+    getStatus,
+    navigation
+  });
+
+})();
+
+// ============================================================
+// 12. INITIALIZE CELESTRA
+// ============================================================
+
+// Map these adapters to your REAL existing functions.
+// Do not invent function names or duplicate API keys.
+
+if (typeof window !== "undefined") {
+
+  window.CELESTRA_UNIVERSAL = CELESTRA_UNIVERSAL;
+
+  window.dispatchEvent(new CustomEvent(
+    "celestra:universal-ready",
+    {
+      detail: {
+        version: "3.0"
+      }
+    }
+  ));
+
+}
+
+// Example:
+// const result = await window.CELESTRA_UNIVERSAL.process(
+//   userMessage,
+//   { conversationId: currentConversationId }
+// );
+[12/1, 10:28 PM] starjudefj: /* ================================================================
+   CELESTRA UNIFIED INTELLIGENCE 2.0
+   ONE CENTRAL INTELLIGENCE
+   ONE PERSONALITY
+   ALL CAPABILITIES
+   AUTOMATIC REASONING AND EXECUTION
+
+   Designed for integration with existing CELESTRA systems.
+================================================================ */
+
+const CELESTRA_UNIFIED = (() => {
+
+  "use strict";
+
+  const capabilities = new Map();
+  const history = [];
+  const activeTasks = new Map();
+
+  const CONFIG = {
+    maxHistory: 50,
+    maxConcurrent: 100,
+    reasoningTimeout: 30000
+  };
+
+  let reasoningEngine = null;
+  let responseComposer = null;
+
+  // ==============================================================
+  // 1. REGISTER CELESTRA'S INTELLIGENCE ENGINES
+  // ==============================================================
+
+  function register(name, config = {}) {
+
+    if (!name || typeof config.run !== "function") {
+      throw new Error("Invalid CELESTRA capability: " + name);
+    }
+
+    capabilities.set(name, {
+      name,
+      description: config.description || name,
+      triggers: config.triggers || [],
+      requires: config.requires || [],
+      run: config.run,
+      enabled: config.enabled !== false,
+      priority: config.priority || 1,
+      category: config.category || "general",
+      parallel: config.parallel !== false,
+      permissions: config.permissions || []
+    });
+
+    return true;
+  }
+
+  function unregister(name) {
+    return capabilities.delete(name);
+  }
+
+  function enable(name, state = true) {
+    const capability = capabilities.get(name);
+
+    if (!capability) return false;
+
+    capability.enabled = Boolean(state);
+    return true;
+  }
+
+  // ==============================================================
+  // 2. SELF-KNOWLEDGE
+  // ==============================================================
+
+  function selfKnowledge() {
+
+    return {
+      identity: "CELESTRA AI",
+      architecture: "Unified Intelligence 2.0",
+
+      capabilities: [...capabilities.values()].map(c => ({
+        name: c.name,
+        description: c.description,
+        category: c.category,
+        enabled: c.enabled,
+        priority: c.priority,
+        requirements: c.requires.map(r => r.name),
+        permissions: c.permissions
+      })),
+
+      totalCapabilities: capabilities.size,
+
+      activeTasks: activeTasks.size,
+
+      memoryRecords: history.length
+    };
+  }
+
+  // ==============================================================
+  // 3. UNDERSTAND USER INTENT
+  // ==============================================================
+
+  function understand(message, context = {}) {
+
+    const original = String(message || "").trim();
+
+    if (!original) {
+      return {
+        valid: false,
+        type: "empty",
+        intent: "none"
+      };
+    }
+
+    const lower = original.toLowerCase();
+
+    const patterns = {
+      navigation:
+        /\b(take me|navigate|directions|route|nearest|near me|my location|go to)\b/i,
+
+      image:
+        /\b(create an image|generate an image|draw|illustrate|picture of)\b/i,
+
+      video:
+        /\b(create a video|generate a video|make a video)\b/i,
+
+      voice:
+        /\b(speak|say aloud|read aloud|talk to me)\b/i,
+
+      web:
+        /\b(search|latest|current|today|news|look up|find online)\b/i,
+
+      memory:
+        /\b(remember|recall|what did i tell you|previously|last time)\b/i,
+
+      camera:
+        /\b(look at this|camera|what is in this picture|identify this)\b/i,
+
+      device:
+        /\b(open my app|turn on|turn off|send a message|control my phone)\b/i,
+
+      reasoning:
+        /\b(analyze|analyse|compare|calculate|solve|explain|why|how)\b/i
+    };
+
+    const detected = Object.entries(patterns)
+      .filter(([key, pattern]) => pattern.test(lower))
+      .map(([key]) => key);
+
+    let type = "conversation";
+
+    if (detected.length) type = "task";
+    else if (/\?/.test(original)) type = "question";
+
+    return {
+      valid: true,
+      original,
+      normalized: original,
+      type,
+      detectedIntents: detected,
+      context,
+      timestamp: Date.now()
+    };
+  }
+
+  // ==============================================================
+  // 4. CENTRAL REASONING ENGINE
+  // ==============================================================
+
+  function setReasoningEngine(engine) {
+
+    if (typeof engine !== "function") {
+      throw new Error("Reasoning engine must be a function");
+    }
+
+    reasoningEngine = engine;
+  }
+
+  async function reason(instruction, context = {}) {
+
+    if (!reasoningEngine) {
+
+      return {
+        selectedAbilities: selectFallback(instruction),
+        explanation: "Fallback capability matching used.",
+        mode: "fallback"
+      };
+    }
+
+    const knowledge = selfKnowledge();
+
+    const decision = await reasoningEngine({
+      instruction,
+      context,
+      availableCapabilities: knowledge.capabilities,
+      recentHistory: history.slice(-10)
+    });
+
+    if (!decision ||
+        !Array.isArray(decision.selectedAbilities)) {
+      throw new Error("Invalid reasoning decision");
+    }
+
+    return {
+      ...decision,
+      mode: "central-reasoning"
+    };
+  }
+
+  // ==============================================================
+  // 5. FALLBACK CAPABILITY SELECTION
+  // ==============================================================
+
+  function selectFallback(instruction) {
+
+    const text = instruction.original.toLowerCase();
+
+    return [...capabilities.values()]
+      .filter(c => {
+        if (!c.enabled) return false;
+
+        return c.triggers.some(trigger =>
+          text.includes(trigger.toLowerCase())
+        );
+      })
+      .sort((a, b) => b.priority - a.priority)
+      .map(c => c.name);
+  }
+
+  // ==============================================================
+  // 6. VERIFY CAPABILITY AVAILABILITY
+  // ==============================================================
+
+  async function checkCapability(capability, context) {
+
+    for (const requirement of capability.requires) {
+
+      if (typeof requirement.check !== "function") {
+        return {
+          ready: false,
+          reason: "Missing requirement checker: " +
+            requirement.name
+        };
+      }
+
+      try {
+
+        const ready = await requirement.check(context);
+
+        if (!ready) {
+          return {
+            ready: false,
+            reason: requirement.name + " unavailable"
+          };
+        }
+
+      } catch (error) {
+
+        return {
+          ready: false,
+          reason: requirement.name + " check failed"
+        };
+      }
+    }
+
+    return { ready: true };
+  }
+
+  // ==============================================================
+  // 7. PERMISSION VERIFICATION
+  // ==============================================================
+
+  async function checkPermissions(capability, context) {
+
+    if (!capability.permissions.length) {
+      return true;
+    }
+
+    if (typeof context.authorize !== "function") {
+      return false;
+    }
+
+    for (const permission of capability.permissions) {
+
+      const allowed = await context.authorize(permission);
+
+      if (!allowed) return false;
+    }
+
+    return true;
+  }
+
+  // ==============================================================
+  // 8. EXECUTE ONE CAPABILITY
+  // ==============================================================
+
+  async function executeCapability(name, instruction, context) {
+
+    const capability = capabilities.get(name);
+
+    if (!capability || !capability.enabled) {
+      return {
+        ability: name,
+        status: "unavailable"
+      };
+    }
+
+    const availability =
+      await checkCapability(capability, context);
+
+    if (!availability.ready) {
+      return {
+        ability: name,
+        status: "unavailable",
+        reason: availability.reason
+      };
+    }
+
+    const authorized =
+      await checkPermissions(capability, context);
+
+    if (!authorized) {
+      return {
+        ability: name,
+        status: "permission_required"
+      };
+    }
+
+    try {
+
+      const result = await capability.run({
+        instruction,
+        context,
+        history: history.slice(-10),
+        knowledge: selfKnowledge()
+      });
+
+      return {
+        ability: name,
+        status: "success",
+        result
+      };
+
+    } catch (error) {
+
+      return {
+        ability: name,
+        status: "failed",
+        error: String(error?.message || error)
+      };
+    }
+  }
+
+  // ==============================================================
+  // 9. UNIFIED RESULT COMPOSER
+  // ==============================================================
+
+  function setResponseComposer(composer) {
+
+    if (typeof composer !== "function") {
+      throw new Error("Invalid response composer");
+    }
+
+    responseComposer = composer;
+  }
+
+  async function compose(output) {
+
+    if (responseComposer) {
+      return responseComposer({
+        instruction: output.instruction,
+        results: output.results,
+        context: output.context,
+        personality: "CELESTRA"
+      });
+    }
+
+    return {
+      personality: "CELESTRA",
+      results: output.results,
+      message: output.results.length
+        ? "Your requested task has been processed."
+        : "I need more information or an available capability to complete that task."
+    };
+  }
+
+  // ==============================================================
+  // 10. MAIN INTELLIGENCE ORCHESTRATOR
+  // ==============================================================
+
+  async function execute(message, context = {}) {
+
+    const instruction = understand(message, context);
+
+    if (!instruction.valid) {
+      return {
+        status: "invalid",
+        message: "Please provide an instruction."
+      };
+    }
+
+    const taskId = globalThis.crypto?.randomUUID?.()
+      || "celestra-" + Date.now() + "-" +
+         Math.random().toString(36).slice(2);
+
+    const task = {
+      id: taskId,
+      status: "reasoning",
+      instruction
+    };
+
+    activeTasks.set(taskId, task);
+
+    try {
+
+      // A. Determine what the user actually wants.
+
+      const decision = await reason(instruction, context);
+
+      const names = [...new Set(
+        decision.selectedAbilities || []
+      )];
+
+      // B. Validate selected abilities.
+
+      const selected = names
+        .filter(name => capabilities.has(name))
+        .map(name => capabilities.get(name))
+        .filter(capability => capability.enabled);
+
+      task.status = "executing";
+
+      // C. Execute independent abilities concurrently.
+      // Dependencies must be handled by the capability itself
+      // or by the reasoning engine's execution plan.
+
+      const results = [];
+
+      for (let i = 0; i < selected.length;
+           i += CONFIG.maxConcurrent) {
+
+        const batch = selected.slice(
+          i,
+          i + CONFIG.maxConcurrent
+        );
+
+        const batchResults = await Promise.all(
+          batch.map(capability =>
+            executeCapability(
+              capability.name,
+              instruction,
+              context
+            )
+          )
+        );
+
+        results.push(...batchResults);
+      }
+
+      // D. Create one unified result.
+
+      const output = {
+        taskId,
+        status: "completed",
+        instruction,
+        reasoning: decision,
+        selectedAbilities: selected.map(c => c.name),
+        results,
+        context
+      };
+
+      task.status = "completed";
+
+      const finalResponse = await compose(output);
+
+      history.push({
+        message: instruction.original,
+        result: finalResponse,
+        timestamp: Date.now()
+      });
+
+      if (history.length > CONFIG.maxHistory) {
+        history.splice(
+          0,
+          history.length - CONFIG.maxHistory
+        );
+      }
+
+      return {
+        ...output,
+        response: finalResponse
+      };
+
+    } catch (error) {
+
+      task.status = "failed";
+
+      return {
+        taskId,
+        status: "failed",
+        error: String(error?.message || error)
+      };
+
+    } finally {
+
+      activeTasks.delete(taskId);
+    }
+  }
+
+  // ==============================================================
+  // 11. PUBLIC CELESTRA INTERFACE
+  // ==============================================================
+
+  return Object.freeze({
+
+    register,
+    unregister,
+    enable,
+
+    understand,
+    reason,
+    execute,
+
+    setReasoningEngine,
+    setResponseComposer,
+
+    selfKnowledge,
+
+    getStatus() {
+      return {
+        identity: "CELESTRA",
+        architecture: "Unified Intelligence 2.0",
+        activeTasks: [...activeTasks.values()],
+        knowledge: selfKnowledge()
+      };
+    }
+
+  });
+
+})();
+
+/* ================================================================
+   12. CONNECT EXISTING CELESTRA SYSTEMS
+
+   IMPORTANT:
+   Replace the example function names below with the actual
+   existing functions in your project.
+
+   Do not create duplicate engines.
+================================================================ */
+
+// Example registration pattern:
+
+/*
+CELESTRA_UNIFIED.register("reasoning", {
+  description: "Advanced reasoning and analysis",
+  category: "intelligence",
+  triggers: ["analyze", "explain", "solve", "why"],
+  priority: 10,
+
+  run: async ({ instruction, context }) => {
+    return EXISTING_CELESTRA_REASONING(
+      instruction.original,
+      context
+    );
+  }
+});
+
+CELESTRA_UNIFIED.register("web", {
+  description: "Current information retrieval",
+  category: "research",
+  triggers: ["search", "latest", "news"],
+  priority: 8,
+
+  run: async ({ instruction }) => {
+    return EXISTING_CELESTRA_WEB_SEARCH(
+      instruction.original
+    );
+  }
+});
+
+CELESTRA_UNIFIED.register("memory", {
+  description: "Shared long-term memory",
+  category: "memory",
+  triggers: ["remember", "recall", "previously"],
+
+  run: async ({ instruction }) => {
+    return EXISTING_CELESTRA_MEMORY_SEARCH(
+      instruction.original
+    );
+  }
+});
+
+CELESTRA_UNIFIED.register("navigation", {
+  description: "Unified GPS and Google Maps navigation",
+  category: "navigation",
+  triggers: ["take me", "navigate", "directions"],
+
+  permissions: ["location"],
+
+  run: async ({ instruction, context }) => {
+    return EXISTING_CELESTRA_NAVIGATION(
+      instruction.original,
+      context
+    );
+  }
+});
+
+*/
+
+// ================================================================
+// 13. MAIN CHAT CONNECTION
+// ================================================================
+
+// Connect your existing chat submit handler to:
+//
+// const result = await CELESTRA_UNIFIED.execute(userMessage, {
+//   conversationId: currentConversationId,
+//   authorize: existingPermissionHandler
+// });
+//
+// Send result.response through CELESTRA's EXISTING
+// personality and chat rendering system.
+//
+// ================================================================
+// END CELESTRA UNIFIED INTELLIGENCE 2.0
+// ================================================================

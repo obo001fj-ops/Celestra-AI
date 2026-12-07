@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "GlobalControl": {
+      "title": "GlobalControl",
+      "description": "Central kill-switch and global operational state for CELESTRA AI across all installations.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "True when CELESTRA is globally online; false when shut down by Creator."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID of the verified owner who last updated the switch."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last status change."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Human-readable reason for the current state."
+        },
+        "lastCommand": {
+          "type": "string",
+          "description": "Normalized symbolic control event (INIT, SHUTDOWN, REACTIVATE); never stores raw secret phrases."
+        }
+      },
+      "required": ["enabled", "updatedBy", "updatedAt"]
+    },
+    "CreatorSession": {
+      "title": "CreatorSession",
+      "description": "Time-limited Creator Mode verification session for the verified owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this Creator session."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether Creator Mode is currently active."
+        },
+        "activatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when Creator Mode was activated."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Expiration timestamp (15 minutes after activation)."
+        }
+      },
+      "required": ["uid", "active", "activatedAt", "expiresAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized owner/admin registry for CELESTRA Global Control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authorized admin."
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified email address of the admin."
+        },
+        "role": {
+          "type": "string",
+          "description": "Role identifier (owner or admin)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin record was created."
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "ControlAuditLog": {
+      "title": "ControlAuditLog",
+      "description": "Immutable append-only audit log of Global Control events.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "Symbolic audit event type."
+        },
+        "uid": {
+          "type": "string",
+          "description": "Actor Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Actor email if verified."
+        },
+        "status": {
+          "type": "string",
+          "description": "Outcome status (SUCCESS, DENIED, ERROR)."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Non-sensitive diagnostic detail."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when logged."
+        }
+      },
+      "required": ["action", "uid", "status", "createdAt"]
+    },
+    "InstallationSync": {
+      "title": "InstallationSync",
+      "description": "Per-user installation heartbeat tracking synchronized CELESTRA instances.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Signed-in user UID."
+        },
+        "installationId": {
+          "type": "string",
+          "description": "Unique installation identifier."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Client platform (android, web, cli)."
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "App version string."
+        },
+        "observedEnabled": {
+          "type": "boolean",
+          "description": "Latest Global Control enabled state observed by this installation."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync heartbeat."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first registered."
+        }
+      },
+      "required": ["uid", "installationId", "platform", "observedEnabled", "lastSeenAt", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/system/control": {
+      "schema": { "$ref": "#/entities/GlobalControl" },
+      "description": "Single authoritative global kill-switch document observed by all CELESTRA installations."
+    },
+    "/creatorSessions/{userId}": {
+      "schema": { "$ref": "#/entities/CreatorSession" },
+      "description": "Creator Mode time-limited verification sessions keyed by owner UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized owner/admin role records."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ControlAuditLog" },
+      "description": "Immutable Global Control audit trail."
+    },
+    "/users/{userId}/installations/{installationId}": {
+      "schema": { "$ref": "#/entities/InstallationSync" },
+      "description": "Per-user synchronized installation heartbeats."
+    }
+  }
+}

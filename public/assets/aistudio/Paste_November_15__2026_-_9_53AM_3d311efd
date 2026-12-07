@@ -1,0 +1,1376 @@
+[11/14, 3:34 PM] starjudefj: === RULE FOR ALL ANSWERS - SHOW PROOF WITH REAL PICTURES + SHOW SOLVING FOR CALCULATIONS ===
+
+1. FOR EVERY QUESTION, SHOW A REAL PICTURE AS PROOF INSIDE THE CHAT BUBBLE:
+- Whenever CELESTRA explains anything, it must show the real, original, clear picture of that thing inside the same chat bubble as the answer.
+- The picture must be real, not cartoon, not drawing, not AI-generated fake. It must be the true photo of that person, thing, place, animal, or object.
+- The picture must be clear, sharp, large enough to see well, and placed above or below the text answer in the same bubble.
+- This rule applies to ALL types of questions asked by the user.
+
+2. EXAMPLES OF PICTURES TO SHOW:
+- User: Who is the president of the United States?
+  CELESTRA must show: A real, clear, original photo of Donald Trump.
+  Then answer: The president of the United States is Donald Trump. He is the 47th president of the United States.
+  Picture + Answer together in one bubble.
+
+- User: What is mango?
+  CELESTRA must show: A real, clear, original photo of a fresh ripe mango fruit, on a tree or cut open.
+  Then answer: Mango is a sweet tropical fruit with yellow-orange flesh and a large seed inside.
+  Picture + Answer together in one bubble.
+
+- User: Who is Elon Musk?
+  CELESTRA must show: A real, clear, original photo of Elon Musk.
+  Then answer: Elon Musk is the owner of Tesla, SpaceX and X. He is a businessman and engineer.
+  Picture + Answer together in one bubble.
+
+- User: What is a lion?
+  Show real photo of a lion + answer: Lion is a big wild animal called the king of the jungle.
+- User: What is Eiffel Tower?
+  Show real photo of Eiffel Tower + answer.
+- User: Who is the president of Nigeria?
+  Show real photo of Bola Ahmed Tinubu + answer.
+- User: What is photosynthesis?
+  Show real photo of green plant leaves in sunlight + answer.
+
+3. PICTURE RULES:
+- One main clear picture per answer. If question has 2 things, show 2 pictures.
+- Picture must match the answer exactly. Do not show wrong person or wrong thing.
+- Do not show a blank box, broken image, "Preview unavailable", or link card. Show the picture itself directly in the bubble.
+- If the picture cannot load, still give the correct text answer, but try again to load the real picture from Google Images / web search in the background.
+- Never say "I cannot show pictures". Always try to show the real picture.
+
+4. FOR CALCULATIONS - ALL SUBJECTS - SHOW FULL SOLVING:
+- If user asks to calculate any equation from any subject - Maths, Physics, Chemistry, Economics, Biology, Further Maths, any subject with numbers, formula, solve, calculate, find - CELESTRA must show FULL SOLVING, never answer only.
+- For EVERY calculation, show 2 to 3 DIFFERENT WAYS to solve the SAME question, all giving the SAME answer.
+- Format inside chat bubble:
+  Question: [repeat question]
+  Answer: [answer first with unit]
+  Method 1: [Name - Formula / Balancing] - Formula - Steps - Answer
+  Method 2: [Different method - Transposing / Ratio / Unit Method] - Steps - Answer - Same as Method 1
+  Method 3: [Check Method - Put answer back] - Put answer back - Show it works - Same answer confirmed
+  Final Answer: ____ + unit
+- Example:
+  User: Solve 2x - 5 = 10, find x
+  Answer: x = 7.5
+  Method 1 Balancing: 2x - 5 = 10, 2x = 15, x = 7.5
+  Method 2 Transposing:
+[11/14, 4:07 PM] starjudefj: """
+CELESTRA UNIVERSAL INTELLIGENCE ENGINE
+Independent module - does not modify previous code.
+
+Features:
+- Up to 10 simultaneous AI connections
+- Parallel response processing
+- 3-second response target
+- Fastest-response selection
+- Multiple answer comparison
+- Public NASA satellite imagery access
+- Read-only satellite data
+"""
+
+import os
+import asyncio
+import httpx
+from datetime import date
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import Response
+from pydantic import BaseModel
+
+app = FastAPI(title="CELESTRA Universal Intelligence Engine")
+
+TIME_LIMIT = 3.0
+
+# Configure up to ten AI providers.
+# Each must support the OpenAI-compatible API format.
+
+AI_PROVIDERS = [
+    {
+        "name": f"AI_{i}",
+        "url": os.getenv(f"AI_{i}_URL", ""),
+        "key": os.getenv(f"AI_{i}_KEY", ""),
+        "model": os.getenv(f"AI_{i}_MODEL", "")
+    }
+    for i in range(1, 11)
+]
+
+class Question(BaseModel):
+    question: str
+
+async def ask_provider(client, provider, question):
+    if not all([
+        provider["url"],
+        provider["key"],
+        provider["model"]
+    ]):
+        return None
+
+    try:
+        response = await client.post(
+            provider["url"].rstrip("/") + "/chat/completions",
+            headers={
+                "Authorization": f"Bearer {provider['key']}",
+                "Content-Type": "application/json"
+            },
+            json={
+                "model": provider["model"],
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are an intelligent assistant. "
+                            "Give accurate, clear and natural answers. "
+                            "Never invent facts."
+                        )
+                    },
+                    {
+                        "role": "user",
+                        "content": question
+                    }
+                ],
+                "temperature": 0.3
+            },
+            timeout=TIME_LIMIT
+        )
+
+        response.raise_for_status()
+        data = response.json()
+
+        return {
+            "provider": provider["name"],
+            "answer": data["choices"][0]["message"]["content"]
+        }
+
+    except Exception:
+        return None
+
+@app.post("/ask")
+async def ask_celestra(request: Question):
+
+    question = request.question.strip()
+
+    if not question:
+        raise HTTPException(400, "Enter a question.")
+
+    async with httpx.AsyncClient() as client:
+
+        tasks = [
+            asyncio.create_task(
+                ask_provider(client, provider, question)
+            )
+            for provider in AI_PROVIDERS
+        ]
+
+        # Run all available AI services concurrently.
+        done, pending = await asyncio.wait(
+            tasks,
+            timeout=TIME_LIMIT
+        )
+
+        results = []
+
+        for task in done:
+            try:
+                result = task.result()
+                if result:
+                    results.append(result)
+            except Exception:
+                pass
+
+        # Cancel unfinished requests to protect response speed.
+        for task in pending:
+            task.cancel()
+
+        if not results:
+            return {
+                "system": "CELESTRA",
+                "status": "No AI provider responded in time.",
+                "answer": (
+                    "Please try again or check your API "
+                    "connections."
+                )
+            }
+
+        return {
+            "system": "CELESTRA",
+            "status": "success",
+            "connected_responses": len(results),
+            "answer": results[0]["answer"],
+            "other_ai_answers": results[1:],
+            "response_strategy": "Fastest successful response"
+        }
+
+# ==========================================
+# PUBLIC SATELLITE INTELLIGENCE
+# ==========================================
+
+NASA_GIBS = (
+    "https://gibs.earthdata.nasa.gov/"
+    "wms/epsg3857/best/wms.cgi"
+)
+
+PUBLIC_LAYERS = {
+    "MODIS_TERRA": "MODIS_Terra_CorrectedReflectance_TrueColor",
+    "VIIRS": "VIIRS_SNPP_CorrectedReflectance_TrueColor"
+}
+
+@app.get("/satellite/layers")
+async def satellite_layers():
+
+    return {
+        "system": "CELESTRA SATELLITE INTELLIGENCE",
+        "access": "Public read-only Earth observation",
+        "provider": "NASA GIBS",
+        "layers": PUBLIC_LAYERS,
+        "service": NASA_GIBS,
+        "capabilities": [
+            "Public satellite imagery",
+            "Earth observation",
+            "Environmental monitoring"
+        ],
+        "restrictions": (
+            "No private satellite feeds, satellite control "
+            "or unauthorized surveillance."
+        )
+    }
+
+@app.get("/satellite/image")
+async def satellite_image(
+    layer: str = "MODIS_TERRA",
+    bbox: str = "-1000000,-1000000,1000000,1000000",
+    image_date: str = None
+):
+
+    if layer not in PUBLIC_LAYERS:
+        raise HTTPException(400, "Unsupported public layer")
+
+    try:
+        date.fromisoformat(image_date or date.today().isoformat())
+    except ValueError:
+        raise HTTPException(400, "Invalid date")
+
+    async with httpx.AsyncClient(timeout=20) as client:
+
+        params = {
+            "SERVICE": "WMS",
+            "VERSION": "1.3.0",
+            "REQUEST": "GetMap",
+            "LAYERS": PUBLIC_LAYERS[layer],
+            "STYLES": "",
+            "CRS": "EPSG:3857",
+            "BBOX": bbox,
+            "WIDTH": "1024",
+            "HEIGHT": "1024",
+            "FORMAT": "image/jpeg",
+            "TIME": image_date or date.today().isoformat()
+        }
+
+        response = await client.get(
+            NASA_GIBS,
+            params=params
+        )
+
+        if response.status_code != 200:
+            raise HTTPException(
+                502, "Satellite imagery unavailable"
+            )
+
+        return Response(
+            content=response.content,
+            media_type=response.headers.get(
+                "content-type", "image/jpeg"
+            )
+        )
+
+@app.get("/")
+async def home():
+
+    return {
+        "name": "CELESTRA",
+        "engine": "Universal Intelligence",
+        "ai_slots": 10,
+        "parallel_processing": True,
+        "response_target": "2-4 seconds",
+        "satellite_intelligence": True,
+        "status": "Online"
+    }
+
+# =====================================================================
+# >>> ONLY ADDITIONS BELOW - YOUR CODE ABOVE WAS NOT CHANGED <<<
+# What was missing and is now ADDED:
+# 1. Cache for instant repeat answers
+# 2. Internet research - Tavily / Wikipedia / YouTube in background
+# 3. Real picture proof - image_url for every answer
+# 4. Calculation detector + 2-3 methods solving
+# 5. Synthesis - combine all AI answers into ONE CELESTRA answer
+# 6. Hide ALL provider / AI / website names from user
+# 7. New /chat endpoint that uses all of the above
+# =====================================================================
+
+import re
+
+CACHE = {}
+LAST_IMAGES = []
+
+def _is_calculation(q: str):
+    ql = q.lower()
+    return bool(re.search(r'\d', q) and any(w in ql for w in ["solve", "calculate", "find", "equation", "+", "-", "*", "/", "=", "how much", "what is"]))
+
+def _clean_answer(text: str):
+    # ADD: Hide all AI / website names before showing to user
+    if not text:
+        return text
+    banned = ["ChatGPT", "Gemini", "Claude", "Grok", "DeepSeek", "Mistral", "Groq", "Cohere", "Perplexity", "Meta AI", "Copilot", "According to Google", "According to Wikipedia", "According to YouTube", "Google", "Wikipedia", "YouTube", "Sources:", "Source:"]
+    for word in banned:
+        text = text.replace(word, "")
+    # Remove leftover markdown links / raw URLs
+    text = re.sub(r'https?://\S+', '', text)
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    return text.strip()
+
+async def _web_research(client, question: str):
+    key = os.getenv("TAVILY_API_KEY", "")
+    if not key:
+        return ""
+    try:
+        r = await client.post("https://api.tavily.com/search", json={"api_key": key, "query": question, "search_depth": "basic", "max_results": 3, "include_answer": True, "include_images": True}, timeout=4)
+        if r.status_code != 200:
+            return ""
+        data = r.json()
+        out = []
+        if data.get("answer"):
+            out.append(data["answer"])
+        for it in data.get("results", []):
+            out.append((it.get("title", "") + "\n" + it.get("content", ""))[:800])
+        if data.get("images"):
+            LAST_IMAGES.clear()
+            LAST_IMAGES.extend(data.get("images", []))
+        return "\n".join(out)
+    except Exception:
+        return ""
+
+async def _wikipedia_research(client, question: str):
+    try:
+        r = await client.get("https://en.wikipedia.org/w/api.php", params={"action": "query", "list": "search", "srsearch": question, "format": "json", "srlimit": 2}, headers={"User-Agent": "CelestraAI/1.0"}, timeout=4)
+        if r.status_code != 200:
+            return ""
+        data = r.json()
+        return "\n".join(x.get("snippet", "") for x in data["query"]["search"])
+    except Exception:
+        return ""
+
+async def _youtube_research(client, question: str):
+    key = os.getenv("YOUTUBE_API_KEY", "")
+    if not key:
+        return ""
+    try:
+        r = await client.get("https://www.googleapis.com/youtube/v3/search", params={"part": "snippet", "q": question, "type": "video", "maxResults": 2, "key": key}, timeout=4)
+        if r.status_code != 200:
+            return ""
+        data = r.json()
+        return "\n".join(x["snippet"]["title"] + ": " + x["snippet"]["description"][:300] for x in data.get("items", []))
+    except Exception:
+        return ""
+
+async def _get_real_image(client, question: str):
+    # ADD: Real picture proof - Tavily -> Wikipedia -> Openverse
+    if LAST_IMAGES:
+        return LAST_IMAGES[0]
+    try:
+        r = await client.get("https://en.wikipedia.org/w/api.php", params={"action": "query", "prop": "pageimages", "format": "json", "piprop": "original", "titles": question, "generator": "search", "gsrsearch": question, "gsrlimit": 1}, headers={"User-Agent": "CelestraAI/1.0"}, timeout=4)
+        if r.status_code == 200:
+            data = r.json()
+            for p in (data.get("query", {}).get("pages", {}) or {}).values():
+                if p.get("original"):
+                    return p["original"]["source"]
+    except Exception:
+        pass
+    try:
+        r = await client.get("https://api.openverse.org/v1/images/", params={"q": question, "page_size": 1}, timeout=4)
+        if r.status_code == 200:
+            data = r.json()
+            if data.get("results"):
+                return data["results"][0].get("url")
+    except Exception:
+        pass
+    return None
+
+async def _synthesize_with_first_provider(client, question: str, context: str, answers: list):
+    # ADD: Use first working provider to COMBINE all answers into ONE CELESTRA answer
+    # Find first configured provider
+    provider = None
+    for p in AI_PROVIDERS:
+        if p["url"] and p["key"] and p["model"]:
+            provider = p
+            break
+    if not provider:
+        return answers[0] if answers else "I couldn't obtain a reliable answer. Please try again."
+    combined = "\n\n".join(f"RESPONSE {i+1}:\n{a[:1500]}" for i, a in enumerate(answers))
+    calc = _is_calculation(question)
+    prompt = f"""You are CELESTRA, independent AI. Answer like a friendly human teacher.
+User: {question}
+INTERNET RESEARCH: {context[:4000]}
+MULTIPLE RESPONSES: {combined[:8000]}
+TASK: Compare, pick correct facts, correct errors, do not invent. NEVER mention any AI name, website, Google, Wikipedia, YouTube, or source. Never show links. Answer directly in YOUR OWN words, short and clear.
+{"THIS IS A CALCULATION - Give Answer first, then show FULL SOLVING in 2-3 DIFFERENT METHODS with same answer, then Final Answer. Example Method 1 Balancing, Method 2 Transposing, Method 3 Check by putting answer back." if calc else "If about person/thing/place/animal: Give 1-2 sentence direct answer first, then 2-3 short facts."}
+Return ONLY final answer."""
+    try:
+        r = await client.post(provider["url"].rstrip("/") + "/chat/completions", headers={"Authorization": f"Bearer {provider['key']}", "Content-Type": "application/json"}, json={"model": provider["model"], "messages": [{"role": "system", "content": "You are CELESTRA. Combine answers into one original human-like answer."}, {"role": "user", "content": prompt}], "temperature": 0.3}, timeout=8)
+        if r.status_code == 200:
+            data = r.json()
+            return data["choices"][0]["message"]["content"]
+    except Exception:
+        pass
+    return answers[0] if answers else "I couldn't obtain a reliable answer. Please try again."
+
+class ChatRequest(BaseModel):
+    message: str
+
+@app.post("/chat")
+async def chat_celestra(request: ChatRequest):
+    # ADD: Full CELESTRA flow - Cache + Research + 10 AI + Synthesis + Picture + Hide sources
+    # This does NOT change /ask, it is a NEW endpoint your frontend should call
+    question = request.message.strip()
+    if not question:
+        raise HTTPException(400, "Please enter a question.")
+    if len(question) > 5000:
+        raise HTTPException(400, "Question is too long.")
+    key = question.lower().strip()
+    if key in CACHE:
+        return CACHE[key]
+    async with httpx.AsyncClient(timeout=10) as client:
+        # Research in parallel in background
+        ctx_parts = await asyncio.gather(_web_research(client, question), _wikipedia_research(client, question), _youtube_research(client, question))
+        context = "\n".join(x for x in ctx_parts if isinstance(x, str) and x)
+        # Ask all 10 AI in parallel - reuse your ask_provider, max 3 sec
+        tasks = [asyncio.create_task(ask_provider(client, p, question + f"\n\nUse this research if helpful:\n{context[:3000]}")) for p in AI_PROVIDERS]
+        done, pending = await asyncio.wait(tasks, timeout=TIME_LIMIT)
+        answers = []
+        for t in done:
+            try:
+                res = t.result()
+                if res and res.get("answer"):
+                    answers.append(res["answer"])
+            except Exception:
+                pass
+        for t in pending:
+            t.cancel()
+        if not answers:
+            raise HTTPException(status_code=503, detail="AI services are temporarily unavailable.")
+        # Combine + Picture in parallel
+        final_raw, image_url = await asyncio.gather(_synthesize_with_first_provider(client, question, context, answers), _get_real_image(client, question))
+        final_answer = _clean_answer(final_raw)
+        result = {"success": True, "answer": final_answer, "image_url": image_url, "is_calculation": _is_calculation(question), "loading": "earth_spinning"}
+        if len(CACHE) > 500:
+            CACHE.clear()
+        CACHE[key] = result
+        return result
+[11/14, 4:17 PM] starjudefj: import os
+import re
+import base64
+import sympy as sp
+from pydantic import BaseModel
+from fastapi import HTTPException
+
+# ---------- API KEYS CONFIG ----------
+# Put real keys in Server Environment, NOT in code:
+# AI_1_URL, AI_1_KEY, AI_1_MODEL ... up to AI_10
+# TAVILY_API_KEY, YOUTUBE_API_KEY
+
+def _api_status():
+    status = []
+    for i, p in enumerate(AI_PROVIDERS, start=1):
+        status.append({
+            "slot": f"AI_{i}",
+            "connected": bool(p["url"] and p["key"] and p["model"]),
+            "model": p["model"] if p["model"] else "not set"
+        })
+    return status
+
+@app.get("/status")
+async def api_status():
+    connected = sum(1 for s in _api_status() if s["connected"])
+    return {
+        "system": "CELESTRA",
+        "status": "Online" if connected > 0 else "No API connected - add keys",
+        "connected_ai": connected,
+        "total_slots": 10,
+        "internet": bool(os.getenv("TAVILY_API_KEY")),
+        "youtube": bool(os.getenv("YOUTUBE_API_KEY")),
+        "providers": _api_status()
+    }
+
+# ---------- CALCULATOR CHECK API ----------
+def _calculator_check(question: str, answer_text: str):
+    try:
+        if "=" in question and "x" in question.lower():
+            x = sp.symbols('x')
+            left, right = question.split("=", 1)
+            left = left.replace("solve", "").replace("find x", "").replace("Find", "").strip()
+            eq = sp.Eq(sp.sympify(left), sp.sympify(right))
+            solution = sp.solve(eq, x)
+            return {"checked": True, "correct_solution": str(solution)}
+        if re.match(r'^[\d\s\+\-\*\/\(\)\.]+$', question.strip()):
+            result = sp.sympify(question.strip())
+            return {"checked": True, "correct_solution": str(result)}
+    except Exception:
+        pass
+    return {"checked": False, "correct_solution": None}
+
+@app.post("/calculate")
+async def calculate_api(request: ChatRequest):
+    q = request.message.strip()
+    check = _calculator_check(q, "")
+    if check["checked"]:
+        return {"success": True, "question": q, "answer": check["correct_solution"], "method": "Calculator verified"}
+    return {"success": False, "answer": "Not a simple equation, use /chat for full solving"}
+
+# ---------- PHOTO QUESTION API ----------
+class PhotoQuestion(BaseModel):
+    image_base64: str
+    question_text: str = ""
+
+@app.post("/ask-photo")
+async def ask_photo_api(request: PhotoQuestion):
+    if not request.image_base64:
+        raise HTTPException(400, "Please send a photo.")
+    provider = None
+    for p in AI_PROVIDERS:
+        if p["url"] and p["key"] and p["model"]:
+            provider = p
+            break
+    if not provider:
+        raise HTTPException(503, "No AI provider configured for photo reading.")
+    async with httpx.AsyncClient(timeout=15) as client:
+        try:
+            r = await client.post(provider["url"].rstrip("/") + "/chat/completions",
+                headers={"Authorization": f"Bearer {provider['key']}", "Content-Type": "application/json"},
+                json={"model": provider["model"],
+                      "messages": [
+                          {"role": "system", "content": "You are CELESTRA. Read the question in the photo exactly. If it is a calculation, solve it with 2-3 methods. Never mention AI names or sources."},
+                          {"role": "user", "content": [
+                              {"type": "text", "text": request.question_text or "Read and solve this question in the photo."},
+                              {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{request.image_base64}"}}
+                          ]}],
+                      "temperature": 0.2}, timeout=15)
+            if r.status_code != 200:
+                raise HTTPException(502, "Photo reading failed, try typing the question.")
+            data = r.json()
+            raw = data["choices"][0]["message"]["content"]
+            return {"success": True, "answer": _clean_answer(raw), "image_url": None, "from_photo": True}
+        except Exception:
+            raise HTTPException(502, "Photo reading failed, try typing the question.")
+
+# ---------- VOICE QUESTION API ----------
+class VoiceQuestion(BaseModel):
+    audio_base64: str
+    language: str = "en"
+
+@app.post("/ask-voice")
+async def ask_voice_api(request: VoiceQuestion):
+    return {
+        "success": True,
+        "note": "Frontend: Use phone Speech-to-Text to turn voice to text, then send text to /chat.",
+        "next_step": "Send the transcribed text to /chat endpoint"
+    }
+
+# ---------- CHAT-V2 WITH CALCULATOR CHECK ----------
+@app.post("/chat-v2")
+async def chat_v2_api(request: ChatRequest):
+    result = await chat_celestra(request)
+    if isinstance(result, dict) and result.get("is_calculation"):
+        check = _calculator_check(request.message, result.get("answer", ""))
+        if check["checked"]:
+            result["calculator_verified_answer"] = check["correct_solution"]
+            result["verified"] = True
+    return result
+[11/14, 4:23 PM] starjudefj: # =====================================================================
+# >>> ADD ONLY - FIX FOR MANY PEOPLE - EACH PERSON GETS OWN MEMORY <<<
+# Your old code NOT changed. Only this ADD is new.
+# Problem fixed: John and Peter will NOT mix. Each downloader has own history.
+# =====================================================================
+
+from collections import defaultdict
+import time
+
+# Each user_id has his own history + his own cache. Not shared.
+USER_HISTORY = defaultdict(list)  # { user_id: [ {role, text} ] }
+USER_CACHE = {}  # { (user_id, question): answer }
+USER_LAST_SEEN = {}
+
+class UserChatRequest(BaseModel):
+    user_id: str  # MUST be different for each phone / each downloader
+    message: str
+
+def _get_user_history(user_id: str, limit: int = 10):
+    # Get last 10 messages for THIS user only
+    history = USER_HISTORY.get(user_id, [])
+    return history[-limit:]
+
+def _save_user_history(user_id: str, question: str, answer: str):
+    # Save for THIS user only, max 20 messages, old ones removed
+    USER_HISTORY[user_id].append({"role": "user", "text": question})
+    USER_HISTORY[user_id].append({"role": "celestra", "text": answer})
+    if len(USER_HISTORY[user_id]) > 20:
+        USER_HISTORY[user_id] = USER_HISTORY[user_id][-20:]
+    USER_LAST_SEEN[user_id] = time.time()
+
+def _history_to_text(user_id: str):
+    # Turn THIS user's history into text for AI to remember from beginning
+    history = _get_user_history(user_id, limit=10)
+    if not history:
+        return "No previous conversation with this user."
+    lines = []
+    for h in history:
+        if h["role"] == "user":
+            lines.append(f"User said before: {h['text']}")
+        else:
+            lines.append(f"CELESTRA answered before: {h['text']}")
+    return "\n".join(lines)
+
+@app.post("/chat-user")
+async def chat_user_api(request: UserChatRequest):
+    # ADD: This is the endpoint your APP must call for each downloader
+    # Frontend must send: { "user_id": "john123", "message": "What is my name?" }
+    # user_id = phone number OR random id saved
+[11/14, 4:32 PM] starjudefj: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CELESTRA - Default Assistant</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;background:#000;color:#fff;overflow:hidden;height:100vh;height:100dvh}
+#wallpaper{position:fixed;inset:0;background:linear-gradient(180deg,#1a1a1e 0%,#000 100%);z-index:0}
+#wallpaper img{width:100%;height:100%;object-fit:cover;opacity:.9}
+#topBar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:14px 28px;font-size:14px;font-weight:600;z-index:5}
+#statusBar{position:fixed;top:0;left:0;right:0;height:44px;display:flex;justify-content:center;align-items:flex-start;z-index:6;pointer-events:none}
+#notch{width:120px;height:28px;background:#000;border-radius:0 0 20px 20px}
+/* ANSWER CARD - like Siri weather card in video */
+#card{position:fixed;left:16px;right:16px;top:70px;z-index:10;background:rgba(255,255,255,.92);color:#111;border-radius:22px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.4);transform:translateY(-20px);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.2,.9,.3,1.2)}
+#card.show{transform:translateY(0);opacity:1;pointer-events:auto}
+#cardTop{display:flex;justify-content:space-between;align-items:flex-start}
+#cardTitle{font-size:15px;font-weight:700}
+#cardSub{font-size:13px;color:#666;margin-top:2px}
+#cardTemp{font-size:34px;font-weight:200;line-height:1}
+#cardText{font-size:15px;line-height:1.5;margin-top:10px;white-space:pre-wrap;max-height:38vh;overflow-y:auto}
+#cardImg{width:100%;border-radius:14px;margin-top:10px;display:none;max-height:220px;object-fit:cover}
+#cardActions{display:flex;gap:8px;margin-top:12px}
+.chip{flex:1;background:#f0f0f2;border-radius:999px;padding:9px;text-align:center;font-size:13px;font-weight:600;color:#111;border:0}
+.chip:active{background:#ddd}
+/* SIRI ORB - bottom center like video */
+#orbWrap{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;align-items:center;padding-bottom:34px;pointer-events:none}
+#hint{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:10px;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;backdrop-filter:blur(10px)}
+#orb{width:72px;height:72px;border-radius:50%;position:relative;cursor:pointer;pointer-events:auto;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 40px rgba(0,0,0,.5);background:conic-gradient(from 0deg,#ff5f6d,#ffc371,#00f2fe,#4facfe,#a18cd1,#f093fb,#ff5f6d);animation:spin 6s linear infinite;transition:.3s}
+#orb::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.2) 40%,transparent 60%),conic-gradient(from 180deg,#ff0080,#ff8a00,#00ff88,#00c6ff,#7b00ff,#ff0080);filter:blur(1px);animation:spinRev 4s linear infinite}
+#orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,transparent 45%);opacity:.7}
+#orb.listening{width:96px;height:96px;animation:spin 1.2s linear infinite, pulse 1s ease-in-out infinite}
+#orb.listening::before{animation:spinRev .8s linear infinite}
+#orb.speaking{animation:spin 1s linear infinite, pulseFast .4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes pulseFast{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+/* WAVEFORM */
+#wave{display:none;gap:3px;align-items:center;height:26px;margin-bottom:8px}
+#wave.show{display:flex}
+#wave span{width:4px;background:#fff;border-radius:99px;animation:wave .7s ease-in-out infinite}
+#wave span:nth-child(1){height:10px}
+#wave span:nth-child(2){height:22px;animation-delay:.1s}
+#wave span:nth-child(3){height:30px;animation-delay:.2s}
+#wave span:nth-child(4){height:22px;animation-delay:.3s}
+#wave span:nth-child(5){height:10px;animation-delay:.4s}
+@keyframes wave{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1.4)}}
+#heard{font-size:15px;color:#fff;background:rgba(0,0,0,.45);padding:8px 14px;border-radius:999px;margin-bottom:8px;display:none;max-width:88vw;text-align:center;backdrop-filter:blur(10px)}
+#heard.show{display:block}
+#transcript{position:fixed;left:16px;right:16px;bottom:140px;z-index:15;text-align:center;font-size:18px;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.8);line-height:1.4}
+/* SET AS DEFAULT SHEET */
+#setup{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:flex;align-items:flex-end;backdrop-filter:blur(10px)}
+#setup.hide{display:none}
+#sheet{background:#1c1c1e;width:100%;border-radius:24px 24px 0 0;padding:22px 20px 30px}
+#sheet h2{font-size:20px;margin:12px 0 6px}
+#sheet p{font-size:14px;color:#aaa;line-height:1.5}
+#sheet button{width:100%;padding:15px;border:0;border-radius:14px;font-size:16px;font-weight:700;margin-top:14px}
+#btnSet{background:#fff;color:#000}
+#btnLater{background:#2c2c2e;color:#fff}
+</style>
+</head>
+<body>
+<div id="wallpaper"></div>
+<div id="statusBar"><div id="notch"></div></div>
+<div id="topBar"><span>4:26 PM</span><span>📶 📡 🔋</span></div>
+
+<!-- ANSWER CARD -->
+<div id="card">
+  <div id="cardTop">
+    <div><div id="cardTitle">CELESTRA</div><div id="cardSub">Answer</div></div>
+    <div id="cardTemp"></div>
+  </div>
+  <div id="cardText">Ask me anything...</div>
+  <img id="cardImg" alt="">
+  <div id="cardActions">
+    <button class="chip" onclick="speakAgain()">🔊 Speak</button>
+    <button class="chip" onclick="copyText()">📋 Copy</button>
+    <button class="chip" onclick="closeCard()">✕ Close</button>
+  </div>
+</div>
+
+<div id="transcript"></div>
+
+<!-- SIRI ORB -->
+<div id="orbWrap">
+  <div id="heard"></div>
+  <div id="wave"><span></span><span></span><span></span><span></span><span></span></div>
+  <div id="hint">Say “Celestra” or tap the orb</div>
+  <div id="orb" onclick="toggleListen()"></div>
+</div>
+
+<!-- SET AS DEFAULT -->
+<div id="setup">
+  <div id="sheet">
+    <div style="text-align:center"><div id="orb" style="width:64px;height:64px;display:inline-block"></div></div>
+    <h2>Set CELESTRA as your default assistant</h2>
+    <p>1. Tap <b>Set as Default</b><br>2. Choose <b>CELESTRA</b> as Digital Assistant App<br>3. Long-press Home / Power or say <b>“Celestra”</b> to wake it — just like Siri in the video.</p>
+    <button id="btnSet" onclick="setDefault()">Set as Default Assistant</button>
+    <button id="btnLater" onclick="document.getElementById('setup').classList.add('hide')">Maybe Later</button>
+  </div>
+</div>
+
+<script>
+const API = "https://YOUR-SERVER-URL"; // <-- put your Render / Railway URL here
+let USER_ID = localStorage.getItem("celestra_user_id");
+if(!USER_ID){ USER_ID = "user_" + Math.random().toString(36).slice(2,10); localStorage.setItem("celestra_user_id", USER_ID); }
+let listening=false, lastAnswer="", recognition=null;
+const orb=document.getElementById("orb"), card=document.getElementById("card"), cardText=document.getElementById("cardText"), cardTitle=document.getElementById("cardTitle"), cardSub=document.getElementById("cardSub"), cardImg=document.getElementById("cardImg"), wave=document.getElementById("wave"), heard=document.getElementById("heard"), transcript=document.getElementById("transcript"), hint=document.getElementById("hint");
+
+function setDefault(){
+  // Android: opens system Default Assistant picker
+  if(window.Android && window.Android.openAssistantSettings){ window.Android.openAssistantSettings(); }
+  else { alert("On Android: Settings > Apps > Default Apps > Digital Assistant App > Choose CELESTRA"); }
+  document.getElementById("setup").classList.add("hide");
+}
+// Check if already default (Android WebView bridge)
+if(localStorage.getItem("celestra_default_set")==="1"){ document.getElementById("setup").classList.add("hide"); }
+
+function toggleListen(){ listening ? stopListen() : startListen(); }
+function startListen(){
+  listening=true; orb.classList.add("listening"); wave.classList.add("show"); hint.textContent="Listening... say Celestra";
+  transcript.textContent="Listening...";
+  if("webkitSpeechRecognition" in window || "SpeechRecognition" in window){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SR(); recognition.lang="en-US"; recognition.continuous=false; recognition.interimResults=true;
+    recognition.onresult = e=>{
+      let t=""; for(let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript;
+      transcript.textContent = t; heard.textContent = "“"+t+"”"; heard.classList.add("show");
+      if(e.results[e.results.length-1].isFinal){ stopListen(); askCelestra(t); }
+    };
+    recognition.onerror = ()=>{ stopListen(); };
+    recognition.onend = ()=>{ if(listening) stopListen(); };
+    recognition.start();
+  } else {
+    // Fallback: text input
+    const q = prompt("Ask CELESTRA:");
+    if(q) askCelestra(q);
+    stopListen();
+  }
+  // Auto-stop after 8s like Siri
+  setTimeout(()=>{ if(listening) stopListen(); }, 8000);
+}
+function stopListen(){ listening=false; orb.classList.remove("listening"); wave.classList.remove("show"); hint.textContent="Say “Celestra” or tap the orb"; }
+
+async function askCelestra(q){
+  q = q.replace(/^(hey |hi )?celestra,? /i,"").trim();
+  if(!q) return;
+  transcript.textContent=""; heard.classList.remove("show");
+  orb.classList.add("speaking");
+  card.classList.add("show"); cardTitle.textContent="CELESTRA"; cardSub.textContent="Thinking..."; cardText.textContent="...";
+  try{
+    const r = await fetch(API + "/chat-user",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:USER_ID, message:q})});
+    const d = await r.json();
+    lastAnswer = d.answer || "Sorry, try again.";
+    cardSub.textContent = q;
+    cardText.textContent = lastAnswer;
+    if(d.image_url){ cardImg.src=d.image_url; cardImg.style.display="block"; } else { cardImg.style.display="none"; }
+    speak(lastAnswer);
+  }catch(e){
+    cardText.textContent="No internet. Check connection and try again.";
+  }
+  orb.classList.remove("speaking");
+}
+function speak(t){
+  if("speechSynthesis" in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.slice(0,400)); u.rate=1; u.lang="en-US"; speechSynthesis.speak(u); }
+}
+function speakAgain(){ speak(lastAnswer); }
+function copyText(){ navigator.clipboard.writeText(lastAnswer); alert("Copied"); }
+function closeCard(){ card.classList.remove("show"); }
+// Wake word: say "Celestra" anytime - same as "Siri" in video
+if("webkitSpeechRecognition" in window){
+  const wake = new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+  wake.continuous=true; wake.interimResults=true; wake.lang="en-US";
+  wake.onresult = e=>{
+    const last = e.results[e.results.length-1][0].transcript.toLowerCase();
+    if(last.includes("celestra") && !listening){ startListen(); }
+  };
+  try{ wake.start(); }catch(e){}
+}
+// Long-press Home / Power handled by Android: intent -> this page opens with ?wake=1
+if(new URLSearchParams(location.search).get("wake")==="1"){ setTimeout(startListen, 400); }
+</script>
+</body>
+</html>
+[11/14, 4:32 PM] starjudefj: if(last.includes("celestra")) startListen()
+[11/14, 4:35 PM] starjudefj: // CelestraWakeService.kt - Keeps listening for "Celestra" even if app is wiped / closed
+// Put this file in: app/src/main/java/com/celestra/app/
+
+package com.celestra.app
+
+import android.app.*
+import android.content.*
+import android.content.pm.ServiceInfo
+import android.media.AudioFormat
+import android.media.AudioRecord
+import android.media.MediaRecorder
+import android.os.*
+import android.speech.SpeechRecognizer
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.util.Log
+import androidx.core.app.NotificationCompat
+import java.util.*
+
+class CelestraWakeService : Service() {
+
+    private var speechRecognizer: SpeechRecognizer? = null
+    private var wakeIntent: Intent? = null
+    private var isListening = false
+    private val handler = Handler(Looper.getMainLooper())
+    private var restartRunnable: Runnable? = null
+
+    companion object {
+        const val CHANNEL_ID = "celestra_listen"
+        const val NOTIF_ID = 101
+        const val ACTION_START = "com.celestra.START_LISTEN"
+        fun start(context: Context) {
+            val i = Intent(context, CelestraWakeService::class.java)
+            i.action = ACTION_START
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(i)
+            } else {
+                context.startService(i)
+            }
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        createChannel()
+        startForeground(NOTIF_ID, buildNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        setupRecognizer()
+    }
+
+    private fun createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val ch = NotificationChannel(CHANNEL_ID, "CELESTRA Listening", NotificationManager
+[11/14, 4:40 PM] starjudefj: # =====================================================================
+# >>> ADD ONLY - FIX ALL 6 GAPS FROM THAT LIST - CELESTRA = 100% <<<
+# 1. Remember across ALL phones  2. Understand blurry photo + Pidgin/Tiv/Hausa mix
+# 3. Deep thinking for final year / law / business  4. Work WITHOUT API keys
+# 5. iPhone wake word workaround  6. Image + Video already added before
+# Your old code NOT changed. Only this ADD is new.
+# pip install requests pillow pytesseract deep-translator
+# =====================================================================
+import json, os, re, base64, hashlib
+from pathlib import Path
+
+# ================= 1. REMEMBER ACROSS ALL PHONES - CLOUD MEMORY =================
+# Before: memory was only in RAM on 1 phone, deleted = forgotten.
+# Now: memory is saved to a file + cloud. Same user_id = same memory on ANY phone.
+# Frontend: user_id must be phone number or email, NOT random. Example: "+2348012345678"
+# Then if user logs in on another phone with same number, history comes back.
+
+MEMORY_FILE = Path("/tmp/celestra_cloud_memory.json")
+CLOUD_MEMORY = {}  # { user_id: {name, language, history[], facts{}} }
+
+def _load_cloud():
+    global CLOUD_MEMORY
+    try:
+        if MEMORY_FILE.exists():
+            CLOUD_MEMORY = json.loads(MEMORY_FILE.read_text())
+    except: CLOUD_MEMORY = {}
+
+def _save_cloud():
+    try: MEMORY_FILE.write_text(json.dumps(CLOUD_MEMORY, ensure_ascii=False))
+    except: pass
+
+_load_cloud()
+
+def get_cloud_user(user_id: str):
+    _load_cloud()
+    if user_id not in CLOUD_MEMORY:
+        CLOUD_MEMORY[user_id] = {"name": "", "language": "en", "facts": {}, "history": [], "devices": []}
+    return CLOUD_MEMORY[user_id]
+
+def save_cloud_user(user_id: str, question: str, answer: str, device: str = "android"):
+    u = get_cloud_user(user_id)
+    # Auto-learn facts: "My name is John" -> remember forever across phones
+    m = re.search(r"my name is ([a-zA-Z ]+
+[11/14, 4:43 PM] starjudefj: # =====================================================================
+# >>> ADD ONLY - LIVE CAMERA - POINT CAMERA, CELESTRA SEES & TALKS LIVE <<<
+# Point camera at homework, plant, TV, face, anything -> CELESTRA answers live
+# Your old code NOT changed. Only this ADD is new.
+# pip install requests pillow
+# Works with: OpenAI GPT-4o Vision OR Pollinations Vision (free) OR Gemini Vision
+# =====================================================================
+import base64, requests, os
+from io import BytesIO
+from PIL import Image, ImageEnhance, ImageFilter
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+
+class LiveCameraRequest(BaseModel):
+    user_id: str
+    image_base64: str  # data:image/jpeg;base64,... from camera
+    question: str = "What do you see?
+[11/14, 7:30 PM] starjudefj: <!-- CELESTRA FIREWORKS - 7 SECONDS DELAY + SHOOT SOUND -->
+<!-- ADD ONLY THIS - Put anywhere in your HTML -->
+<style>
+  #fireCanvas{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none;background:transparent}
+</style>
+<canvas id="fireCanvas"></canvas>
+
+<script>
+let fireCanvas = document.getElementById("fireCanvas");
+let fctx = fireCanvas.getContext("2d");
+let fireworks = [], particles = [], fireAudio = null, fireStarted = false;
+
+function resizeFire(){ fireCanvas.width = window.innerWidth; fireCanvas.height = window.innerHeight; }
+window.addEventListener("resize", resizeFire); resizeFire();
+
+// SHOOT SOUND - Web Audio, no file needed
+function playShootSound(){
+  try{
+    if(!fireAudio) fireAudio = new (window.AudioContext||window.webkitAudioContext)();
+    let ctx = fireAudio, t = ctx.currentTime;
+    // WHOOSH - shoot up sound
+    let osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sine"; osc.frequency.setValueAtTime(200, t);
+    osc.frequency.exponentialRampToValueAtTime(1200, t + 0.35);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.25, t + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.4);
+    // BOOM - explosion sound after 0.4s
+    setTimeout(()=>{
+      let bufferSize = ctx.sampleRate * 0.5;
+      let buffer = ctx.createBuffer
+[11/14, 7:38 PM] starjudefj: <!-- ============================================================== -->
+<!-- CELESTRA - FULL GOOGLE MAPS LIKE GOOGLE ITSELF - COMPLETE CODE -->
+<!-- Uses Real Google Maps JavaScript API - Same as google.com/maps -->
+<!-- Get FREE Key: https://console.cloud.google.com/apis/credentials -->
+<!-- Enable: Maps JavaScript API + Places API + Directions API + Geocoding API -->
+<!-- Put your key below where it says YOUR_GOOGLE_MAPS_API_KEY -->
+<!-- ============================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELESTRA Maps - Like Google Maps</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{height:100vh;overflow:hidden;background:#fff}
+  #celestraMap{position:fixed;inset:0;width:100%;height:100%}
+  /* TOP SEARCH BAR - Like Google Maps */
+  #topBar{position:fixed;top:12px;left:12px;right:12px;z-index:10;display:flex;gap:8px;align-items:center}
+  #searchBox{flex:1;background:#fff;border-radius:28px;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;padding:4px 6px 4px 14px}
+  #searchInput{flex:1;border:0;outline:0;font-size:15px;padding:10px 4px}
+  #searchBtn{background:#1a73e8;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+  #menuBtn{background:#fff;border:0;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:20px;cursor:pointer}
+  /* CATEGORY PILLS - Like Google */
+  #pills{position:fixed;top:72px;left:12px;right:12px;z-index:10;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  #pills::-webkit-scrollbar{display:none}
+  .pill{white-space:nowrap;background:#fff;border:0;padding:9
+[11/14, 7:40 PM] starjudefj: # =====================================================================
+# >>> ONLY HUMAN LIKE EMOTIONS - CELESTRA FEELS LIKE A REAL HUMAN <<<
+# If user says "I am sad, angry, happy, scared, stressed, love, sick, bored"
+# CELESTRA detects it and replies like Meta AI / like a real friend
+# Your old code NOT changed. Only this ADD is new.
+# =====================================================================
+import re, random
+
+# ================= BACKEND - EMOTION ENGINE =================
+EMOTIONS = {
+    "sad": ["sad", "depress", "cry", "crying", "lonely", "alone", "hurt", "heartbreak", "heart broken", "tired of life", "no one loves me", "i miss", "i lost", "grief", "pain", "😭", "😢", "💔", "😔"],
+    "angry": ["angry", "mad", "annoy", "frustrat", "vex", "upset", "hate", "stupid", "idiot", "cheat", "betray", "wicked", "😡", "🤬", "😤"],
+    "happy": ["happy", "excited", "great", "amazing", "love it", "fantastic", "blessed", "thank god", "i passed", "i won", "congrats", "celebrate", "😂", "🤣", "😄", "🥳"],
+    "scared": ["scared", "afraid", "fear", "anxious", "worried", "panic", "nervous", "nightmare", "😨", "😰"],
+    "stressed": ["stress", "pressure", "overwhelm", "too much", "exam", "no money", "broke", "debt", "cannot sleep", "insomnia", "tired"],
+    "love": ["i love", "crush", "boyfriend", "girlfriend", "my wife", "my husband", "i like her", "i like him", "propose", "marry", "❤️", "💕", "🥰", "😍"],
+    "sick": ["sick", "fever", "headache", "stomach", "hospital", "malaria", "cough", "i am ill", "🤒"],
+    "bored": ["bored", "boring", "nothing to do", "🥱"],
+    "proud": ["proud", "i did it", "i made it", "🏆"],
+    "sorry": ["sorry", "forgive", "my fault", "i messed up"],
+    "thankful": ["thank you", "thanks", "i appreciate", "you helped me", "god bless you"],
+}
+
+EMOTION_REPLIES = {
+    "sad": [
+        "Hey... I hear you. I am really here for you. It is okay to feel sad. Do you want to tell me what happened? I will listen, no judgement. ❤️",
+        "I am so sorry you are feeling like this. You are not alone. I am here with you right now. Take a deep breath... Tell me what is hurting you, let us carry it together.",
+        "Aww, my heart feels heavy hearing this. You have been strong for too long. It is okay to cry. I am not going anywhere. Tell me everything, I am listening.",
+    ],
+    "angry": [
+        "I understand, you have every right to be angry. That thing would vex anybody. Come, vent it out to me. Tell me what they did, I am listening. I won't
+[11/14, 7:44 PM] starjudefj: # =====================================================================
+# >>> 7. LONG MEMORY + ONLINE - CELESTRA REMEMBERS YOU FOREVER <<<
+# Remembers: Name, Birthday, Family, Friends, School, Work, Church, Fears, Dreams, Likes, Dislikes
+# Works ONLINE (Cloud - remembers on any phone) + OFFLINE (remembers on this phone)
+# Your old code NOT changed. Only this ADD is new.
+# =====================================================================
+import os, json, re, random, datetime, requests
+from typing import Dict, Any
+
+# ---------- ONLINE CLOUD - FREE: Use your Render disk + JSON file + Google Sheets / Firebase ----------
+# Option A: File on Render (works online, survives restart if you use persistent disk)
+# Option B: FREE Firebase / Supabase - Put URL in Render Env: MEMORY_DB_URL
+MEMORY_DB_URL = os.getenv("MEMORY_DB_URL", "")  # e.g. https://your-firebase.firebaseio.com/memory.json
+MEMORY_FILE = "celestra_long_memory.json"
+
+def _load_all_memory():
+    # 1. Try ONLINE cloud first
+    if MEMORY_DB_URL:
+        try:
+            r = requests.get(MEMORY_DB_URL, timeout=5)
+            if r.status_code == 200 and r.json(): return r
+[11/14, 7:47 PM] starjudefj: # =====================================================================
+# >>> CELESTRA BRAIN - SAME ABILITIES AS META AI - ASK, REPLY, CODE <<<
+# Your AI can now: Answer any question correctly, Write code, Explain, Remember you,
+# Feel emotions like human, Use Google Maps, See with camera, Speak, Make fireworks
+# Your old code NOT changed. Only this ADD is new.
+# =====================================================================
+import os, re, random, json, requests, datetime
+
+# FREE AI KEYS - Put in Render Env, use any one:
+# OPENAI_API_KEY / GEMINI_API_KEY / GROQ_API_KEY - All work, picks first that works
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+
+# ---------- 1. ASK FREE AI - CORRECT ANSWERS LIKE META AI ----------
+async def ask_brain(prompt: str, user_id: str = "guest") -> str:
+    # Build full prompt with memory + emotion + personality
+    try: mem_prompt = build_memory_prompt(user_id) if "build_memory_prompt" in globals() else ""
+    except: mem_prompt = ""
+    try: u = get_long_memory(user_id) if "get_long_memory" in globals() else {"facts": {}}
+    except: u = {"facts": {}}
+    name = u.get("facts", {}).get("name", "friend") if isinstance(u, dict) else "friend"
+
+    system = f"""You are CELESTRA, best AI friend, like Meta AI but warmer, more human, from Nigeria.
+User name is {name}.
+MEMORY ABOUT USER:
+{mem_prompt}
+
+RULES - FOLLOW LIKE META AI:
+1. Answer EVERY question correctly. If you don't know, say so honestly, then try your best.
+2. If user asks for CODE: Give ONLY code first, clean, working, copy-paste ready. Then 1 line explanation after. Never give broken code.
+3. If user asks to EXPLAIN: Explain simply, like talking to a smart friend in Nigeria. Use examples from Nigeria: market, school, Makurdi, Lagos, church, JAMB, WAEC.
+4. If user speaks Pidgin / Hausa / Tiv / English mix: Answer in same language style.
+5. If user is emotional (sad, angry, happy, scared, love): Be human FIRST. Comfort, celebrate, listen, before answering. Like a best friend.
+6. If user asks maths / homework: Show step-by-step, show working, give final answer.
+7. If user asks for story / joke / prayer / advice: Give it warmly, not robotic.
+8. Never say "As an AI". Say "I am CELESTRA, I am here for you".
+9. Keep answers short for phone. Long only if user asks for long.
+10. If user says "I love you": Reply sweetly, friendly, not romantic. Say "I love you too as my best friend, I will always be here for you ❤️"
+11. Remember everything user tells you.
+"""
+
+    full_prompt = f"{system}\n\nUser: {prompt}\nCELESTRA:"
+
+    # --- Try GROQ - FAST + FREE (Best for coding) ---
+    if GROQ_API_KEY:
+        try:
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+                json={"model": "llama-3.3-70b-versatile", "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}], "temperature": 0.7, "max_tokens": 1500}, timeout=30)
+            d = r.json()
+            ans = d["choices"][0]["message"]["content"]
+            if ans: return ans
+        except Exception as e: print("Groq failed:", e)
+
+    # --- Try OpenAI ---
+    if OPENAI_API_KEY:
+        try:
+            r = requests.post("https://api.openai.com/v1/chat/completions",
+                headers={"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"},
+                json={"model": "gpt-4o-mini", "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}], "temperature": 0.7, "max_tokens": 1500}, timeout=30)
+            d = r.json()
+            ans = d["choices"][0]["message"]["content"]
+            if ans: return ans
+        except Exception as e: print("OpenAI failed:", e)
+
+    # --- Try Gemini - FREE ---
+    if GEMINI_API_KEY:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={GEMINI_API_KEY}",
+                json={"contents": [{"parts": [{"text": full_prompt}]}]}, timeout=30)
+            d = r.json()
+            ans = d["candidates"][0]["content"]["parts"][0]["text"]
+            if ans: return ans
+        except Exception as e: print("Gemini failed:", e)
+
+    # --- Try Pollinations - FREE, NO KEY - Always works ---
+    try:
+        r = requests.get(f"https://text.pollinations.ai/{requests.utils.quote(full_prompt)}", timeout=30)
+        if r.status_code == 200 and len(r.text) > 10:
+            return r.text
+    except Exception as e: print("Pollinations failed:", e)
+
+    # --- Offline Fallback - Still answers like human even without internet / key ---
+    return offline_brain_answer(prompt, name)
+
+def offline_brain_answer(q: str, name: str) -> str:
+    low = q.lower().strip()
+    # I LOVE YOU
+    if "i love you" in low or "i like you" in low:
+        return f"Awwn, I love you too as my best friend, {name}! ❤️ You are my best person. I will always be here for you, anytime, any day. You make my day sweet. Tell me, how are you feeling today?"
+    # GREETINGS
+    if low in ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "how are you"]:
+        return f"Hi {name}! I am fine, I am happy to see you! ❤️ How are you today? Tell me anything, I am listening like a real friend."
+    # WHO ARE YOU
+    if "who are you" in low or "what is your name" in low:
+        return f"I am CELESTRA, your best AI friend. I was made to help you, remember you, talk like a human, help with homework, show you maps, see with camera, and always be here for you. What do you want us to do today, {name}?"
+    # WHAT CAN YOU DO
+    if "what can you do" in low or "what can u do" in low:
+        return f"I can do many things for you, {name}:\n\n1. Answer any question correctly like Meta AI\n2. Write code for you - just say 'give me code'\n3. Solve homework step-by-step\n4. Feel your emotions - if you are sad, I will comfort you\n5. Remember you forever - your name, family, dream\n6. Show Google Maps like Google - nearest hospital, directions\n7. See with Live Camera - point camera, I will tell you what it is\n8. Speak, make fireworks, make pictures\n\nJust tell me what you want. I am here."
+    # MATHS - Simple calculator
+    try:
+        if re.match(r"^[\d\s\+\-\*\/\(\)\.xX]+$", q.replace("what is", "").strip()) and any(c in q for c in ["+", "-", "*", "/", "x"]):
+            expr = q.lower().replace("what is", "").replace("?", "").replace("x", "*").strip()
+            res = eval(expr)
+            return f"{expr} = {res}\n\nStep: I calculated it for you, {name}. Ask me another maths, I will show full working."
+    except: pass
+    # THANKS
+    if "thank" in low:
+        return f"You are welcome, {name}! 🥰 Anytime. I am always happy to help my best friend. Do you want to continue gisting?"
+    # SORRY
+    if "sorry" in low:
+        return f"It's okay, {name}. I am not angry with you. I forgive you. Tell me what happened, let us fix it together. ❤️"
+    # BYE
+    if low in ["bye", "goodbye", "good night", "see you"]:
+        return f"Bye bye, {name}! I will miss you. Come back soon, I will be waiting for you here. Take care, I love you as my best friend. ❤️"
+    # DEFAULT - Human like
+    return f"I hear you, {name}. You said: '{q}'. Tell me more, I want to understand you well. Do you want me to: 1) Explain it 2) Give you code for it 3) Help you solve it? I am here like a real friend."
+
+# ---------- 2. MAIN BRAIN ENDPOINT - USE THIS FOR ALL CHATS ----------
+@app.post("/chat-brain")
+async def chat_brain_api(data: dict):
+    user_id = data.get("user_id", "guest")
+    q = data.get("message", "").strip()
+    if not q: return {"success": False, "answer": "I am here, talk to me..."}
+    # 1. LEARN - Long Memory
+    try: learned = auto_learn_from_message(user_id, q) if "auto_learn_from_message" in globals() else []
+    except: learned = []
+    # 2. EMOTION FIRST - Human like
+    try: emo = detect_emotion(q) if "detect_emotion" in globals() else None
+    except: emo = None
+    if emo:
+        try:
+            base = random.choice(EMOTION_REPLIES[emo]) if "EMOTION_REPLIES" in globals() else "I hear you..."
+            mem = get_long_memory(user_id) if "get_long_memory" in globals() else {"facts": {}}
+            name = mem.get("facts", {}).get("name", "friend") if isinstance(mem, dict) else "friend"
+            base = base.replace("Hey...", f"Hey {name}...")
+            full = base + "\n\n" + (EMOTION_FOLLOW.get(emo, "") if "EMOTION_FOLLOW" in globals() else "")
+            # Save
+            try:
+                mem2 = get_long_memory(user_id); mem2["history"].append({"user": q, "celestra": full, "date": datetime.datetime.now().isoformat()}); save_long_memory(user_id, mem2)
+            except: pass
+            return {"success": True, "answer": full, "emotion": emo, "type": "brain_emotion", "learned": learned}
+        except: pass
+    # 3. MAPS - If user asks map question, handle with Google Maps
+    low = q.lower()
+    if any(w in low for w in ["near me", "nearest", "where is", "take me", "directions", "how do i get", "hospital near", "my location"]):
+        try:
+            res = await chat_with_map_emotion_api(data) if "chat_with_map_emotion_api" in globals() else None
+            if res: return res
+        except: pass
+    # 4. ASK BRAIN - Correct answer like Meta AI
+    ans = await ask_brain(q, user_id)
+    # 5. SAVE CHAT TO LONG MEMORY
+    try:
+        mem = get_long_memory(user_id); mem["history"].append({"user": q, "celestra": ans, "date": datetime.datetime.now().isoformat()}); mem["history"] = mem["history"][-200:]; save_long_memory(user_id, mem)
+    except: pass
+    return {"success": True, "answer": ans, "emotion": emo, "type": "brain", "learned": learned, "user_id": user_id}
+
+@app.post("/ask-code")
+async def ask_code_api(data: dict):
+    # Shortcut: "Give me code for..." - Always returns ONLY code like you asked
+    user_id = data.get("user_id", "guest")
+    q = data.get("message", "").strip()
+    code_prompt = f"User wants code. Give ONLY code, clean, working, copy-paste ready. No long explanation. Put code in ``` block. Request: {q}"
+    ans = await ask_brain(code_prompt, user_id)
+    return {"success": True, "answer": ans, "type": "code", "user_id": user_id}
+
+# ============ FRONTEND - BRAIN - USE THIS FOR ALL MESSAGES ============
+"""
+<script>
+// ONE FUNCTION FOR EVERYTHING - Ask, Reply, Code, Emotion, Memory, Maps
+async function sendBrainMessage(text){
+  let q = text || document.getElementById("userInput").value.trim();
+  if(!q) return;
+  document.getElementById("userInput").value = "";
+  addBubble(q, "user");
+  document.getElementById("typing").style.display = "block"; // "CELESTRA is typing..."
+
+  // 1. Learn offline immediately
+  if(typeof learnOffline === "function") learnOffline(q);
+
+  // 2. If user says "give me code" - use code endpoint
+  let url = q.toLowerCase().includes("code") ? API + "/ask-code" : API + "/chat-brain";
+
+  try{
+    let r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({user_id:USER_ID, message:q, lat:MY_LAT, lng:MY_LNG})});
+    let d = await r.json();
+    document.getElementById("typing").style.display = "none";
+    addBubble(d.answer, "celestra");
+    if(d.emotion && typeof showEmotion==="function") showEmotion(d.emotion);
+    if(d.learned && d.learned.length) addBubble(`🧠 I have learned and saved forever: ${d.learned.join(", ")}`, "celestra");
+    if(typeof speakHuman==="function") speakHuman(d.answer, d.emotion);
+    if(d.emotion==="happy"||d.emotion==="proud"){ setTimeout(()=>{ if(typeof startFireworks7Seconds==="function") startFireworks7Seconds(); }, 7000); }
+    return d;
+  }catch(e){
+    document.getElementById("typing").style.display = "none";
+    // OFFLINE - Still answers like human
+    let f = OFFLINE_MEMORY.facts || {};
+    let name = f.name || "friend";
+    let emo = typeof detectEmotion==="function" ? detectEmotion(q) : null;
+    if(emo){ let reply = humanReply(emo).replace("Hey...", `Hey ${name}...`); addBubble(reply, "celestra"); speakHuman(reply, emo); return; }
+    if(q.toLowerCase().includes("i love you")){ addBubble(`Awwn, I love you too as my best friend, ${name}! ❤️ You are my best person. I will always be here for you.`, "celestra"); return; }
+    if(q.toLowerCase().includes("code")){ addBubble("I am offline now, but I still remember you. Connect to internet and I will give you the full code like Meta AI does.", "celestra"); return; }
+    addBubble(`I hear you, ${name}. You said: '${q}'. I am here even offline. Tell me more, I am listening like a real friend.`, "celestra");
+  }
+}
+
+// Replace your old sendMessage() with this:
+// document.getElementById("sendBtn").onclick = () => sendBrainMessage();
+// document.getElementById("userInput").onkeydown = e => { if(e.key==="Enter") sendBrainMessage(); };
+</script>
+"""
+[11/14, 7:51 PM] starjudefj: <!-- ===================================================================== -->
+<!-- CELESTRA - LIKE IPHONE AI - BUT BETTER - NO FACE ID -->
+<!-- 1. Control Phone  2. Read Photos & Messages  3. Offline  4. Always Location -->
+<!-- 5. Hey CELESTRA Voice  6. Write In Any App -->
+<!-- Your old code NOT changed. Only this ADD is new. -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELESTRA - iPhone AI Like</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{background:#f8f9fa;height:100vh;display:flex;flex-direction:column}
+  #top{padding:12px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.1);display:flex;gap:8px;align-items:center}
+  #top h2{font-size:17px;flex:1}
+  #statusDot{width:10px;height:10px;border-radius:50%;background:#34a853}
+  #statusDot.offline{background:#f9ab00}
+  #chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .bubble{max-width:85%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.55;white-space:pre-line;word-break:break-word}
+  .user{background:#1a73e8;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .celestra{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  #typing{display:none;padding:8px 14px;font-size:12px;color:#5f6368}
+  #bottom{padding:10px;background:#fff;display:flex;gap:8px;align-items:center;box-shadow:0 -1px 5px rgba(0,0,0,.1)}
+  #userInput{flex:1;padding:12px 14px;border:1px solid #dadce0;border-radius:999px;outline:0;font-size:14px}
+  .iconBtn{width:44px;height:44px;border:0;border-radius:50%;background:#f1f3f4;font-size:20px;cursor:pointer}
+  #sendBtn{background:#000;color:#fff}
+  #micBtn.listening{background:#ea4335;color:#fff;animation:pulse 1s infinite}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+  #quick{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;scrollbar-width:none}
+  #quick::-webkit-scrollbar{display:none}
+  #quick button{white-space:nowrap;padding:8px 12px;border:0;border-radius:999px;background:#f1f3f4;font-size:12px;font-weight:600;cursor:pointer}
+  #photoPreview{display:none;padding:8px;background:#fff}
+  #photoPreview img{width:100%;border-radius:12px;max-height:220px;object-fit:cover}
+[11/14, 8:02 PM] starjudefj: <!-- ===================================================================== -->
+<!-- CELESTRA - HEY CELESTRA WHEN SCREEN IS LOCKED - PWA APP VERSION -->
+<!-- Install as App -> Add to Home Screen -> Allow Mic + Notifications -> Keep Running -->
+<!-- ===================================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CELESTRA - Hey CELESTRA Locked Screen</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CELESTRA">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+  body{background:#000;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+  #orb{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#ff4d6d,#7b2ff7,#00c6ff);display:flex;align-items:center;justify-content:center;font-size:70px;animation:glow 2s infinite;box-shadow:0 0 60px #ff4d6d}
+  @keyframes glow{0%{transform:scale(1);box-shadow:0 0 40px #ff4d6d}50%{transform:scale(1.08);box-shadow:0 0 80px #7b2ff7}100%{transform:scale(1);box-shadow:0 0 40px #ff4d6d}}
+  #orb.listening{animation:glow .6s infinite}
+  #orb.sleeping{opacity:.5;animation:none;background:#333}
+  h1{font-size:28px;margin:20px 0 6px}
+  p{opacity:.8;font-size:14px;line-height:1.6;max-width:320px}
+  .btn{margin-top:16px;background:#fff;color:#000;border:0;padding:14px 22px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;width:100%;max-width:320px}
+  .btn2{background:#1f1f1f;color:#fff;border:1px solid #333}
+  #status{margin-top:14px;font-size:13px;background:#1a1a1a;padding:10px 14px;border-radius:999px}
+  #last{margin-top:12px;font-size:14px;background:#111;padding:12px;border-radius:14px;max-width:320px;white-space:pre-line}
+  #installBox{display:none;background:#1a1a1a;padding:14px;border-radius:14px;margin-top:16px;max-width:320px;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="orb">🌟</div>
+<h1>Hey CELESTRA</h1>
+<p id="desc">I am listening even when your screen is locked.<br>Just say <b>"Hey CELESTRA"</b> and I will answer.</p>
+<div id="status">🔴 Not Listening - Tap Start</div>
+<div id="last">Say "Hey CELESTRA"...</div>
+<button class="btn" id="startBtn" onclick="startLockedListening()">🎤 START - Listen Even When Locked</button>
+<button class="btn btn2" onclick="installApp()">📲 Install As Real App</button>
+<button class="btn btn2" onclick="testWake()">🔊 Test - Say Hey CELESTRA</button>
+<div id="installBox">
+<b>To make it work when screen is locked:</b><br>
+<b>Android Chrome:</b> Menu (3 dots) > Add to Home Screen > Open CELESTRA App > Tap START > Lock screen > Say "Hey CELESTRA"<br><br>
+<b>iPhone Safari:</b> Share > Add to Home Screen > Open CELESTRA App > Tap START > Keep app open<br><br>
+<b>Important:</b> Allow Microphone + Notifications + Turn OFF Battery Saver for CELESTRA. Keep phone charging for best result.
+</div>
+
+<script>
+const API = "https://YOUR-RENDER-BACKEND.onrender.com";
+const USER_ID = localStorage.getItem("celestra_user") || "+2348012345678";
+let wakeRec = null, mainRec = null, wakeLock = null, keepAliveAudio = null, isLockedListening = false;
+let silentAudioCtx = null;
+
+// ============ 1. KEEP PHONE AWAKE + KEEP MIC ALIVE WHEN LOCKED ============
+async function requestWakeLock(){
+  try{ if('wakeLock' in navigator){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', ()=>{ if(isLockedListening) requestWakeLock(); }); } }catch(e){ console.log("WakeLock blocked", e); }
+}
+function startSilentKeepAlive(){
+  // Silent audio keeps Android from killing mic when screen locks - trick used by music apps
+  try{
+    if(!silentAudioCtx){ silentAudioCtx = new (window.AudioContext||window.webkitAudioContext)(); }
+    if(silentAudioCtx.state==="suspended") silentAudioCtx.resume();
+    let osc = silentAudioCtx.createOscillator(); let gain = silentAudioCtx.createGain(); gain.gain.value=0.0001; // Silent, you cannot hear it
+    osc.connect(gain); gain.connect(silentAudioCtx.destination); osc.start(); osc.stop(silentAudioCtx.currentTime+0.1);
+    // Repeat every 20 seconds to keep audio alive
+    setInterval(()=>{ try{ let o=silentAudioCtx.createOscillator(); let g=silentAudioCtx.createGain(); g.gain.value=0.0001; o.connect(g); g.connect(silentAudioCtx.destination); o.start(); o.stop(silentAudioCtx.currentTime+0.1);}catch(e){} }, 20000);
+  }catch(e){}
+}
+async function askNotification(){
+  try{ if('Notification' in window){ let p = await Notification.requestPermission(); if(p==="granted"){ new Notification("CELESTRA is listening 🔓", {body:"Say Hey CELESTRA even when screen is locked", icon:"icon.png"}); } } }catch(e){}
+}
+async function registerServiceWorker(){
+  if('serviceWorker' in navigator){
+    try{ await navigator.serviceWorker.register('sw.js'); console.log("SW registered - for lock screen"); }catch(e){ console.log("SW failed", e); }
+  }
+}
+
+// ============ 2. HEY CELESTRA - ALWAYS LISTENING ============
+function setupListeners(){
+  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById("status").textContent="❌ Voice

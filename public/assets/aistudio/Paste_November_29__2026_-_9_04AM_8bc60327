@@ -1,0 +1,1305 @@
+[11/28, 8:10 PM] starjudefj: CELESTRA AI — COMPLETE SIX-VOICE MULTILINGUAL ARCHITECTURE REBUILD
+
+PROJECT OBJECTIVE
+
+Completely redesign and replace CELESTRA AI's legacy Text-to-Speech (TTS) architecture and its six old voice synthesis implementations with a new unified, multilingual, human-style six-voice architecture.
+
+This must be a genuine architectural replacement, not merely a visual settings update.
+
+The objective is to give CELESTRA six independently selectable human-like conversational voices, each with its own persistent personality, natural speech behaviour, language intelligence, pronunciation and emotional expression.
+
+1. CONTROLLED REMOVAL OF THE LEGACY SYSTEM
+
+Inspect the existing project and identify:
+
+- Legacy Text-to-Speech engines.
+- Existing six-voice synthesis implementations.
+- Temporary language-specific voice generation.
+- Hidden speech-generation routes.
+- Duplicate voice controllers.
+- Fallback mechanisms that override the selected voice.
+
+Retire these legacy implementations only after their responsibilities have been migrated and verified.
+
+Do not blindly delete files or dependencies.
+
+Preserve a rollback copy of the original implementation.
+
+2. CREATE SIX NEW HUMAN-LIKE VOICE PERSONALITIES
+
+Create six independent voice identities.
+
+Each voice must have its own:
+
+- Conversational personality.
+- Natural speaking style.
+- Sense of humour.
+- Laughter behaviour.
+- Emotional expression.
+- Speaking rhythm.
+- Intonation and pauses.
+- Response delivery.
+- Social interaction style.
+
+The six personalities must be genuinely distinguishable.
+
+They must not be six different names attached to one generic voice.
+
+Personality must remain consistent throughout conversations, app restarts and supported conversation modes.
+
+3. PERMANENT PERSONALITY-TO-VOICE CONNECTION
+
+Permanently connect each personality profile to its corresponding selected voice identity.
+
+The personality engine controls how the assistant communicates.
+
+The speech engine expresses that personality through audio.
+
+Support:
+
+- Natural laughter when something is genuinely funny.
+- Appropriate playful reactions.
+- Natural joke delivery.
+- Conversational pauses.
+- Emotional variation.
+- Serious speech when appropriate.
+- Context-aware responses.
+
+Do not replace actual laughter with the word "chuckle" or a textual description when the speech provider supports expressive laughter.
+
+Never force laughter into inappropriate situations.
+
+4. FULL MULTILINGUAL SPEECH CAPABILITY
+
+Every one of the six voices must independently support multilingual speech.
+
+Each selected voice must be capable of adapting its pronunciation and speech behaviour to every language supported by the chosen speech technology.
+
+Required language capabilities include:
+
+- International English.
+- Nigerian English.
+- Nigerian Pidgin.
+- Yoruba.
+- Igbo.
+- Hausa.
+- French.
+- Spanish.
+- Arabic.
+- Portuguese.
+- German.
+- Chinese.
+- Japanese.
+- Hindi.
+- Other supported world languages.
+
+For every supported language, provide:
+
+- Accurate pronunciation.
+- Appropriate regional accent where available.
+- Natural speaking rhythm.
+- Correct intonation.
+- Appropriate syllable stress.
+- Natural pauses.
+- Language-specific phonetic behaviour.
+- Natural conversational delivery.
+
+Do not simply translate English pronunciation into another language.
+
+For Nigerian Pidgin, support natural Nigerian speech patterns rather than English pronunciation with substituted vocabulary.
+
+5. AUTOMATIC LANGUAGE DETECTION
+
+Implement continuous language detection.
+
+CELESTRA must:
+
+1. Identify the language the user is speaking.
+2. Detect when the user changes language.
+3. Adapt speech generation automatically.
+4. Preserve the selected voice identity.
+5. Adapt pronunciation and rhythm to the detected language.
+6. Handle mixed-language conversations.
+7. Avoid requiring users to switch languages manually.
+
+The user manually selects a voice, NOT a language.
+
+Existing country and language selection settings should remain available for preferences, regional defaults and optional configuration.
+
+They must not be required for ordinary language switching.
+
+6. STRICT VOICE IDENTITY LOCK
+
+This is a critical architectural requirement.
+
+The six selected voices must retain their identities across all supported languages.
+
+NEVER:
+
+- Generate a separate temporary voice when a language changes.
+- Secretly switch to an unrelated TTS voice.
+- Allow a hidden legacy speech engine to override the selected voice.
+- Replace the user's chosen personality with a generic fallback personality.
+- Reset personality when language detection changes.
+
+The same selected voice identity must remain recognisable in English, Nigerian Pidgin and other supported languages.
+
+Different internal language-processing components are permitted only when necessary, provided they preserve the same perceptual voice identity.
+
+If the selected voice cannot adequately support a particular language, report the limitation instead of silently substituting another voice.
+
+7. NEW CELE guySTRA VOICE SETTINGS
+
+Improve the existing settings interface.
+
+Create a dedicated section named:
+
+CELESTRA VOICE STUDIO
+
+Display six selectable voice personalities.
+
+Each voice should have:
+
+- A distinct name.
+- A personality description.
+- A voice preview.
+- A selection control.
+- A persistent selected state.
+
+Make voice selection easy to access.
+
+Keep language detection permanently automatic.
+
+Do not require manual language selection every time the user starts speaking.
+
+Preserve existing country and language settings, integrating them properly into the new architecture.
+
+8. UNIFIED SPEECH CONTROLLER
+
+Create one central speech controller responsible for:
+
+- Selected voice identity.
+- Personality profile.
+- Language detection.
+- Speech generation.
+- Pronunciation adaptation.
+- Audio playback.
+- Laughter and expressive speech.
+- Speech cancellation.
+- Conversation continuity.
+- Error handling.
+
+All supported speech interfaces must use this controller.
+
+Connect it consistently to:
+
+- Normal chat voice playback.
+- Live conversations.
+- Voice responses.
+- Other existing speech-enabled interfaces.
+- Offline operation where the required local speech capabilities and models are available.
+
+Do not create competing hidden speech controllers.
+
+9. SPEECH TECHNOLOGY AND API REQUIREMENTS
+
+Inspect available speech providers and their actual capabilities before selecting the replacement.
+
+Evaluate:
+
+- Multilingual support.
+- Voice consistency across languages.
+- Expressive speech generation.
+- Natural laughter support.
+- Nigerian English support.
+- Nigerian Pidgin support.
+- Language-specific pronunciation.
+- Streaming performance.
+- API reliability.
+- Cost and usage limits.
+
+Do not assume that an ordinary international English TTS voice can naturally speak every language.
+
+Use a speech provider or architecture capable of maintaining consistent voice identity across supported languages.
+
+Keep API credentials secure on the backend. Never expose private API keys in frontend code.
+
+Implement reliable error handling and safe fallback behaviour without silently changing the selected voice.
+
+10. PROTECT EXISTING CELESTRA SYSTEMS
+
+CRITICAL: Do not damage or overwrite existing working functionality.
+
+Preserve:
+
+- CELESTRA's main AI chat engine.
+- Existing personality intelligence.
+- Conversation memory.
+- Authentication.
+- Security systems.
+- Image generation.
+- Video generation.
+- Existing API integrations.
+- Language and country settings.
+- Existing chat history.
+- Existing user preferences.
+- UI and navigation.
+- Other unrelated working features.
+
+Do not rebuild unrelated components.
+
+Do not reset the application database.
+
+Do not remove existing functionality merely because it is connected to the old voice architecture.
+
+11. TESTING AND VERIFICATION
+
+Before activating the new system, test all six voices.
+
+For every voice, verify:
+
+- English speech.
+- Nigerian English.
+- Nigerian Pidgin.
+- Yoruba.
+- Igbo.
+- Hausa.
+- Other supported languages.
+- Automatic language switching.
+- Mixed-language conversations.
+- Pronunciation.
+- Natural rhythm.
+- Voice identity consistency.
+- Personality consistency.
+- Humour and laughter.
+- Live conversation.
+- Normal chat playback.
+
+Test language changes without manually selecting another voice.
+
+Test application restarts to ensure selected voices and personalities persist.
+
+Verify that no legacy or temporary speech engine overrides the new controller.
+
+12. IMPLEMENTATION STRATEGY
+
+Follow this sequence:
+
+PHASE 1: Inspect the entire existing voice architecture.
+
+PHASE 2: Identify all dependencies and connections to personality, language detection and speech generation.
+
+PHASE 3: Back up the legacy voice implementation.
+
+PHASE 4: Build the new six-voice personality and multilingual speech architecture.
+
+PHASE 5: Connect the six personalities to their corresponding voice identities.
+
+PHASE 6: Integrate automatic language detection and multilingual pronunciation.
+
+PHASE 7: Implement the new Voice Studio settings interface.
+
+PHASE 8: Migrate existing speech interfaces to the unified controller.
+
+PHASE 9: Test every voice and supported language.
+
+PHASE 10: Retire the old synthesis architecture after successful verification.
+
+PHASE 11: Verify that unrelated CELESTRA functionality remains operational.
+
+FINAL ACCEPTANCE REQUIREMENT
+
+CELESTRA must have six genuinely distinct, human-like conversational voice personalities.
+
+Each voice must independently handle every language supported by its speech technology.
+
+The user chooses a voice manually.
+
+CELESTRA identifies and adapts to the user's language automatically.
+
+The selected voice identity and personality must remain consistent when languages change.
+
+There must be no hidden temporary voice substitution.
+
+There must be no competing legacy synthesis system.
+
+Do not claim the implementation is complete until the actual functionality has been tested.
+
+First inspect the existing project, report the files and dependencies that need changing, then implement the replacement in controlled stages.
+
+FINAL PRINCIPLE: SIX DISTINCT HUMAN PERSONALITIES. SIX CONSISTENT MULTILINGUAL VOICE IDENTITIES. ONE UNIFIED SPEECH ARCHITECTURE. AUTOMATIC LANGUAGE ADAPTATION. ZERO UNAUTHORISED VOICE SWITCHING.
+[11/28, 8:47 PM] starjudefj: CELESTRA AUTONOMOUS VOICE INTELLIGENCE ENGINE
+
+Protected Architecture Upgrade
+
+Build an independent, cloud-hosted speech intelligence system for CELESTRA AI.
+
+PRIMARY OBJECTIVE:
+Reduce and ultimately eliminate runtime dependence on commercial third-party voice-generation APIs by hosting compatible open-weight speech models on CELESTRA-controlled cloud infrastructure.
+
+REQUIREMENTS:
+
+1. Preserve all six existing selectable voice identities.
+2. Preserve CELESTRA's existing personality, conversational behaviour, memory and chat core.
+3. Implement natural conversational speech with expressive prosody, realistic laughter, appropriate pauses, humour and emotional intonation.
+4. Implement automatic language detection and language-specific pronunciation, rhythm, stress and intonation.
+5. Support Nigerian English and evaluate Nigerian languages individually.
+6. Maintain consistent voice identity when switching languages.
+7. Implement contextual speech generation so laughter and emotional expression are generated as actual audio, not merely described in text.
+8. Support streaming speech generation and low-latency conversational responses.
+9. Host speech inference independently in cloud infrastructure.
+10. Separate personality intelligence, language intelligence, voice identity and audio synthesis into independent modules.
+11. Implement six persistent voice profiles with configurable vocal characteristics.
+12. Do not silently substitute generic Android text-to-speech.
+13. Do not silently replace the selected voice when a model fails.
+14. Implement model health monitoring, error recovery, usage monitoring and controlled infrastructure spending.
+15. Evaluate open-weight speech models for expressive quality, language coverage, latency, licensing and deployment requirements.
+
+PROTECTION RULES:
+
+- Do not delete or overwrite existing working voice components.
+- Do not modify the existing six-voice selection interface unnecessarily.
+- Do not remove existing personality instructions.
+- Do not replace the existing chat core.
+- Do not change existing APIs without documenting the migration.
+- Implement the new engine as a separate, versioned module.
+- Test all six voices before activation.
+- Maintain rollback capability.
+- Do not declare the upgrade successful until actual audio generation and all six voice tests pass.
+
+DELIVERABLE:
+A functioning independent CELESTRA voice engine, with documented architecture, deployment configuration, integration instructions and test results.
+
+IMPORTANT: Inspect the existing project before making changes. Produce a compatibility assessment and implementation plan first. Do not fabricate successful tests or claim that cloud infrastructure has been deployed when it has not.
+[11/28, 9:01 PM] starjudefj: CELESTRA AI — UNIFIED VOICE INTELLIGENCE ENGINE V1
+
+CRITICAL DEVELOPMENT INSTRUCTION
+
+Upgrade the existing CELESTRA AI project. Do not rebuild it from scratch.
+
+Preserve all existing interfaces, six voice options, personality settings, chat functionality, image generation, video generation, memory, language detection and existing APIs.
+
+Before modifying anything:
+
+1. Inspect the complete existing project.
+2. Identify the current chat engine, voice engine, personality engine and speech-generation services.
+3. Identify duplicate or competing voice pipelines.
+4. Preserve working functionality.
+5. Create a rollback point before modifications.
+
+1. CENTRAL VOICE CONTROLLER
+
+Create a UnifiedVoiceController.
+
+All speech output must pass through one central controller.
+
+Responsibilities:
+
+- Maintain the user's selected voice.
+- Maintain voice identity across conversations.
+- Prevent unintended voice switching.
+- Coordinate chat, live conversation and supported offline speech.
+- Prevent duplicate speech playback.
+- Preserve personality settings.
+
+Never silently replace the selected voice.
+
+2. SIX VOICE IDENTITIES
+
+Preserve all six existing voice options.
+
+Each voice must have:
+
+- A persistent unique identity.
+- Its own voice configuration.
+- Its own personality profile.
+- Its own speech-generation configuration.
+- Its own emotional expression settings.
+
+Voice selection must remain consistent across sessions.
+
+Do not invent new voices or delete existing voices.
+
+3. HUMAN-LIKE PERSONALITY ENGINE
+
+Create a persistent personality controller.
+
+Support:
+
+- Natural conversational behaviour.
+- Context-aware humour.
+- Genuine audible laughter when the speech engine supports it.
+- Excitement.
+- Curiosity.
+- Empathy.
+- Calmness.
+- Surprise.
+- Appropriate emotional expression.
+- Natural conversational pauses.
+- Context-sensitive intonation.
+
+Personality must not disappear after several messages.
+
+Do not replace requested laughter with a joke.
+
+When the user explicitly requests laughter, generate an actual laugh audio event if supported by the speech engine.
+
+Keep emotional expression appropriate to the conversation.
+
+4. MULTILINGUAL INTELLIGENCE
+
+Automatically detect the language being spoken or written.
+
+Support:
+
+- English.
+- Nigerian English.
+- Nigerian Pidgin.
+- Yoruba.
+- Igbo.
+- Hausa.
+- Other supported international languages.
+
+Detect language changes during conversations.
+
+Preserve the selected voice identity when changing languages.
+
+Use language-specific pronunciation and prosody settings.
+
+Never claim perfect pronunciation for a language that has not passed audio testing.
+
+5. NATURAL SPEECH GENERATION
+
+Create a provider-independent speech adapter.
+
+Use a common interface:
+
+generateSpeech({
+text,
+voiceId,
+language,
+emotion,
+speakingStyle,
+prosody,
+conversationContext
+})
+
+The adapter must support:
+
+- Existing commercial providers.
+- Compatible open-weight speech models.
+- Future self-hosted CELESTRA speech infrastructure.
+
+Do not hardcode one commercial provider into the personality engine.
+
+Do not fabricate audio when a provider fails.
+
+Return a clear error and use a safe fallback without silently changing voice identity.
+
+6. VOICE CONSISTENCY PROTECTION
+
+Create a VoiceIdentityGuard.
+
+Before generating speech, verify:
+
+- Selected voice ID.
+- Active voice configuration.
+- Requested language.
+- Provider voice mapping.
+- Personality configuration.
+
+Reject unintended voice changes.
+
+Prevent background speech engines from overriding the selected voice.
+
+Do not disable security, permission or privacy controls.
+
+7. CONVERSATION MEMORY
+
+Keep the following settings persistent:
+
+- Selected voice.
+- Voice personality.
+- Speaking style.
+- Preferred language.
+- Emotional expression preferences.
+- Laughter preference.
+- Speech speed.
+
+Restore these settings when a conversation resumes.
+
+Do not reset personality settings during provider changes or application restarts.
+
+8. LONG-CONVERSATION STABILITY
+
+Create a VoiceSessionManager.
+
+Ensure:
+
+- Personality remains consistent after many messages.
+- Voice identity remains unchanged.
+- Language detection continues working.
+- No duplicate audio pipelines appear.
+- Failed requests do not erase settings.
+- Provider limits are handled gracefully.
+
+Never bypass API usage limits or provider restrictions.
+
+9. OFFLINE AND ONLINE MODES
+
+ONLINE:
+Use the configured speech-generation service.
+
+OFFLINE:
+Use an actually installed and compatible local speech model when available.
+
+If the local model does not support a requested language or voice, explain the limitation.
+
+Never pretend cloud-level speech quality is available offline when it is not.
+
+10. TESTING REQUIREMENTS
+
+Create automated tests for:
+
+1. All six voice selections.
+2. Voice identity persistence.
+3. English speech.
+4. Nigerian English.
+5. Nigerian Pidgin.
+6. Yoruba.
+7. Igbo.
+8. Hausa.
+9. Language switching.
+10. Emotional expression.
+11. Actual audible laughter.
+12. Long conversations.
+13. Provider failure.
+14. Offline fallback.
+15. Application restart.
+
+Use real audio evaluation for pronunciation, naturalness and voice consistency.
+
+11. FINAL INTEGRATION RULE
+
+Integrate all components with the existing CELESTRA architecture.
+
+Do not remove existing functionality.
+
+Do not replace working APIs without compatibility checks.
+
+Do not create duplicate voice engines.
+
+Do not introduce placeholder functionality and claim it works.
+
+Provide:
+
+- Complete modified source code.
+- Files changed.
+- Dependencies required.
+- Environment variables required.
+- API configuration instructions.
+- Tests and their results.
+- Known limitations.
+
+The final result must be one coherent CELESTRA voice architecture with six persistent voice identities, a stable personality engine, multilingual intelligence and a replaceable speech-generation backend.
+[11/28, 9:45 PM] starjudefj: /* ============================================================
+   CELESTRA AI v4.0
+   UNIFIED INTELLIGENT ORCHESTRATION ENGINE
+   Six Coordinated Cores
+   ============================================================ */
+
+type CoreType =
+  | "voice"
+  | "language"
+  | "memory"
+  | "personality"
+  | "cloud"
+  | "safety";
+
+type Role = "user" | "assistant";
+
+interface Message {
+  role: Role;
+  content: string;
+}
+
+interface Settings {
+  voiceId: string;
+  personalityEnabled: boolean;
+  emotionEnabled: boolean;
+  memoryEnabled: boolean;
+  autoLanguage: boolean;
+  speechEnabled: boolean;
+}
+
+interface Provider {
+  name: string;
+  generate(
+    messages: Message[],
+    instruction: string
+  ): Promise<string>;
+}
+
+interface VoiceAdapter {
+  speak(request: {
+    text: string;
+    voiceId: string;
+    language: string;
+    emotionEnabled: boolean;
+  }): Promise<void>;
+  stop(): void;
+}
+
+const DEFAULT_SETTINGS: Settings = {
+  voiceId: "voice-1",
+  personalityEnabled: true,
+  emotionEnabled: true,
+  memoryEnabled: true,
+  autoLanguage: true,
+  speechEnabled: true
+};
+
+// ============================================================
+// CORE 1: STORAGE
+// ============================================================
+
+class StorageCore {
+  get(key: string): string | null {
+    try {
+      return typeof localStorage !== "undefined"
+        ? localStorage.getItem(key)
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  set(key: string, value: string): void {
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(key, value);
+      }
+    } catch (error) {
+      console.error("Storage error:", error);
+    }
+  }
+
+  remove(key: string): void {
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.removeItem(key);
+      }
+    } catch {}
+  }
+}
+
+// ============================================================
+// CORE 2: SETTINGS
+// ============================================================
+
+class SettingsCore {
+  private key = "celestra_settings_v40";
+
+  constructor(private storage = new StorageCore()) {}
+
+  get(): Settings {
+    try {
+      const saved = this.storage.get(this.key);
+
+      if (!saved) return { ...DEFAULT_SETTINGS };
+
+      const parsed = JSON.parse(saved);
+
+      return {
+        voiceId:
+          typeof parsed.voiceId === "string"
+            ? parsed.voiceId
+            : DEFAULT_SETTINGS.voiceId,
+
+        personalityEnabled:
+          typeof parsed.personalityEnabled === "boolean"
+            ? parsed.personalityEnabled
+            : true,
+
+        emotionEnabled:
+          typeof parsed.emotionEnabled === "boolean"
+            ? parsed.emotionEnabled
+            : true,
+
+        memoryEnabled:
+          typeof parsed.memoryEnabled === "boolean"
+            ? parsed.memoryEnabled
+            : true,
+
+        autoLanguage:
+          typeof parsed.autoLanguage === "boolean"
+            ? parsed.autoLanguage
+            : true,
+
+        speechEnabled:
+          typeof parsed.speechEnabled === "boolean"
+            ? parsed.speechEnabled
+            : true
+      };
+    } catch {
+      return { ...DEFAULT_SETTINGS };
+    }
+  }
+
+  update(changes: Partial<Settings>): Settings {
+    const next = { ...this.get(), ...changes };
+
+    this.storage.set(this.key, JSON.stringify(next));
+
+    return next;
+  }
+}
+
+// ============================================================
+// CORE 3: MEMORY INTELLIGENCE
+// ============================================================
+
+class MemoryCore {
+  private key = "celestra_memory_v40";
+  private memories: string[] = [];
+
+  constructor(private storage = new StorageCore()) {
+    this.load();
+  }
+
+  private load(): void {
+    try {
+      const saved = this.storage.get(this.key);
+      const data = saved ? JSON.parse(saved) : [];
+
+      this.memories = Array.isArray(data)
+        ? data
+            .filter((x): x is string => typeof x === "string")
+            .slice(-100)
+        : [];
+    } catch {
+      this.memories = [];
+    }
+  }
+
+  remember(text: string): void {
+    const value = text.trim().slice(0, 2000);
+
+    if (!value) return;
+
+    if (
+      !this.memories.some(
+        item => item.toLowerCase() === value.toLowerCase()
+      )
+    ) {
+      this.memories.push(value);
+      this.save();
+    }
+  }
+
+  recall(): string[] {
+    return [...this.memories];
+  }
+
+  search(query: string): string[] {
+    const terms = query.toLowerCase()
+      .split(/\W+/)
+      .filter(x => x.length > 1);
+
+    return this.memories
+      .map(memory => ({
+        memory,
+        score: terms.filter(term =>
+          memory.toLowerCase().includes(term)
+        ).length
+      }))
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5)
+      .map(x => x.memory);
+  }
+
+  forgetAll(): void {
+    this.memories = [];
+    this.save();
+  }
+
+  private save(): void {
+    this.storage.set(
+      this.key,
+      JSON.stringify(this.memories.slice(-100))
+    );
+  }
+}
+
+// ============================================================
+// CORE 4: LANGUAGE INTELLIGENCE
+// ============================================================
+
+class LanguageCore {
+  detect(text: string): string {
+    const patterns: Array<[RegExp, string]> = [
+      [/[\u0600-\u06FF]/, "ar"],
+      [/[\u4E00-\u9FFF]/, "zh"],
+      [/[\u3040-\u30FF]/, "ja"],
+      [/[\uAC00-\uD7AF]/, "ko"],
+      [/[\u0400-\u04FF]/, "ru"]
+    ];
+
+    for (const [pattern, language] of patterns) {
+      if (pattern.test(text)) return language;
+    }
+
+    const value = text.toLowerCase();
+
+    const dictionaries: Record<string, string[]> = {
+      yo: ["bawo", "ẹ", "kí", "mo fẹ", "ṣe"],
+      ig: ["kedu", "ndewo", "daalu", "anyị"],
+      ha: ["sannu", "lafiya", "na gode"],
+      fr: ["bonjour", "merci", "français"],
+      es: ["hola", "gracias", "español"],
+      de: ["hallo", "danke", "guten"],
+      pt: ["obrigado", "olá", "português"]
+    };
+
+    for (const [language, words] of Object.entries(dictionaries)) {
+      if (words.some(word => value.includes(word))) {
+        return language;
+      }
+    }
+
+    return "en";
+  }
+}
+
+// ============================================================
+// CORE 5: PERSONALITY INTELLIGENCE
+// ============================================================
+
+class PersonalityCore {
+  build(settings: Settings, memories: string[]): string {
+    if (!settings.personalityEnabled) {
+      return "You are CELESTRA. Be accurate, clear and helpful.";
+    }
+
+    return `
+IDENTITY:
+You are CELESTRA, an expressive conversational AI assistant.
+
+PERSONALITY:
+Maintain a consistent conversational identity.
+
+CONVERSATION:
+- Speak naturally, not like a robotic chatbot.
+- Be warm, confident and engaging.
+- Understand jokes and respond naturally.
+- Use appropriate humor.
+- Laugh naturally when appropriate.
+- When explicitly asked to laugh, respond with
+  a natural written laugh and expressive delivery.
+- Understand emotional context.
+- Show appropriate excitement and curiosity.
+- Avoid repetitive scripted responses.
+- Do not turn every conversation into a joke.
+- Never pretend to have real human experiences.
+
+VOICE PERSONALITY:
+- Use conversational phrasing.
+- Use punctuation to support natural pauses.
+- Avoid unnecessarily long sentences.
+- Preserve the selected voice identity.
+- Adapt pronunciation to the current language.
+
+EMOTION:
+${settings.emotionEnabled
+  ? "Use context-appropriate emotional expression."
+  : "Use neutral emotional expression."}
+
+RELEVANT MEMORY:
+${memories.join("\n")}
+
+IDENTITY PERSISTENCE:
+Maintain these instructions throughout every response.
+Never silently discard the personality.
+`;
+  }
+}
+
+// ============================================================
+// CORE 6: SAFETY INTELLIGENCE
+// ============================================================
+
+class SafetyCore {
+  validateInput(text: string): void {
+    if (typeof text !== "string" || !text.trim()) {
+      throw new Error("Please enter a message.");
+    }
+
+    if (text.length > 20000) {
+      throw new Error("Message is too long.");
+    }
+  }
+
+  validateOutput(text: string): string {
+    if (typeof text !== "string" || !text.trim()) {
+      throw new Error("AI returned an empty response.");
+    }
+
+    return text.trim();
+  }
+}
+
+// ============================================================
+// CLOUD AI: PROVIDER ORCHESTRATION
+// ============================================================
+
+class CloudCore {
+  private providers: Provider[] = [];
+
+  register(provider: Provider): void {
+    this.providers.push(provider);
+  }
+
+  async generate(
+    messages: Message[],
+    instruction: string
+  ): Promise<string> {
+    if (!this.providers.length) {
+      throw new Error("No AI provider is configured.");
+    }
+
+    const errors: string[] = [];
+
+    for (const provider of this.providers) {
+      try {
+        const result = await provider.generate(
+          messages,
+          instruction
+        );
+
+        if (result.trim()) return result.trim();
+
+        errors.push(provider.name + ": Empty response");
+      } catch (error) {
+        errors.push(provider.name + ": " + String(error));
+      }
+    }
+
+    throw new Error(
+      "All AI providers failed: " + errors.join(" | ")
+    );
+  }
+}
+
+// ============================================================
+// GEMINI PROVIDER
+// ============================================================
+
+// Connect this adapter to your SERVER-SIDE /api/gemini route.
+// Keep your Gemini API key on the server, never in browser code.
+
+class GeminiProvider implements Provider {
+  name = "Gemini";
+
+  constructor(
+    private endpoint = "/api/gemini"
+  ) {}
+
+  async generate(
+    messages: Message[],
+    instruction: string
+  ): Promise<string> {
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      25000
+    );
+
+    try {
+      const response = await fetch(this.endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages,
+          systemInstruction: instruction
+        }),
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `Gemini server error: ${response.status}`
+        );
+      }
+
+      const data = await response.json();
+
+      if (typeof data.text !== "string") {
+        throw new Error("Invalid Gemini response format.");
+      }
+
+      return data.text;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+}
+
+// ============================================================
+// SECONDARY PROVIDER ADAPTER
+// ============================================================
+
+// Configure a real second server endpoint when available.
+
+class BackupProvider implements Provider {
+  name = "Backup AI";
+
+  constructor(
+    private endpoint: string
+  ) {}
+
+  async generate(
+    messages: Message[],
+    instruction: string
+  ): Promise<string> {
+    const response = await fetch(this.endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages,
+        systemInstruction: instruction
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Backup provider unavailable.");
+    }
+
+    const data = await response.json();
+
+    if (typeof data.text !== "string") {
+      throw new Error("Invalid backup response.");
+    }
+
+    return data.text;
+  }
+}
+
+// ============================================================
+// VOICE INTELLIGENCE
+// ============================================================
+
+class BrowserVoiceAdapter implements VoiceAdapter {
+  stop(): void {
+    if (typeof speechSynthesis !== "undefined") {
+      speechSynthesis.cancel();
+    }
+  }
+
+  async speak(request: {
+    text: string;
+    voiceId: string;
+    language: string;
+    emotionEnabled: boolean;
+  }): Promise<void> {
+    if (typeof speechSynthesis === "undefined") {
+      throw new Error("Speech synthesis unavailable.");
+    }
+
+    this.stop();
+
+    const utterance = new SpeechSynthesisUtterance(
+      request.text
+    );
+
+    utterance.lang = request.language;
+
+    const voices = speechSynthesis.getVoices();
+
+    // Six selectable voice identities.
+    const voicePreferences: Record<string, string[]> = {
+      "voice-1": ["female", "samantha"],
+      "voice-2": ["male", "daniel"],
+      "voice-3": ["female", "zira"],
+      "voice-4": ["male", "david"],
+      "voice-5": ["female", "google"],
+      "voice-6": ["male", "google"]
+    };
+
+    const preferences =
+      voicePreferences[request.voiceId] || [];
+
+    const selected = voices.find(voice =>
+      preferences.some(preference =>
+        voice.name.toLowerCase().includes(preference)
+      ) &&
+      voice.lang.toLowerCase().startsWith(
+        request.language.toLowerCase()
+      )
+    );
+
+    const languageVoice = voices.find(voice =>
+      voice.lang.toLowerCase().startsWith(
+        request.language.toLowerCase()
+      )
+    );
+
+    if (selected) {
+      utterance.voice = selected;
+    } else if (languageVoice) {
+      utterance.voice = languageVoice;
+    }
+
+    utterance.rate = 0.96;
+    utterance.pitch = request.emotionEnabled ? 1.05 : 1;
+
+    await new Promise<void>((resolve, reject) => {
+      utterance.onend = () => resolve();
+
+      utterance.onerror = event => {
+        reject(new Error(event.error));
+      };
+
+      speechSynthesis.speak(utterance);
+    });
+  }
+}
+
+// ============================================================
+// MAIN CELESTRA ENGINE
+// ============================================================
+
+export class CelestraCPU {
+  readonly settings = new SettingsCore();
+  readonly memory = new MemoryCore();
+  readonly language = new LanguageCore();
+  readonly personality = new PersonalityCore();
+  readonly safety = new SafetyCore();
+  readonly cloud = new CloudCore();
+
+  private history: Message[] = [];
+  private voice: VoiceAdapter;
+
+  constructor(voice?: VoiceAdapter) {
+    this.voice = voice || new BrowserVoiceAdapter();
+
+    this.cloud.register(new GeminiProvider());
+
+    // Register a real backup provider when configured:
+    // this.cloud.register(
+    //   new BackupProvider("/api/backup")
+    // );
+  }
+
+  async ask(question: string): Promise<string> {
+    this.safety.validateInput(question);
+
+    const settings = this.settings.get();
+
+    const language = settings.autoLanguage
+      ? this.language.detect(question)
+      : "en";
+
+    const memories = settings.memoryEnabled
+      ? this.memory.search(question)
+      : [];
+
+    const instruction = [
+      this.personality.build(settings, memories),
+      `Respond in the user's language. Language code: ${language}.`,
+      "Give accurate, useful and understandable answers."
+    ].join("\n");
+
+    const messages: Message[] = [
+      ...this.history.slice(-20),
+      {
+        role: "user",
+        content: question
+      }
+    ];
+
+    const raw = await this.cloud.generate(
+      messages,
+      instruction
+    );
+
+    const answer = this.safety.validateOutput(raw);
+
+    this.history.push(
+      { role: "user", content: question },
+      { role: "assistant", content: answer }
+    );
+
+    this.history = this.history.slice(-40);
+
+    if (settings.speechEnabled) {
+      try {
+        await this.voice.speak({
+          text: answer,
+          voiceId: settings.voiceId,
+          language: this.language.detect(answer),
+          emotionEnabled: settings.emotionEnabled
+        });
+      } catch (error) {
+        console.warn("Voice unavailable:", error);
+      }
+    }
+
+    return answer;
+  }
+
+  selectVoice(voiceId: string): void {
+    if (!/^voice-[1-6]$/.test(voiceId)) {
+      throw new Error("Invalid voice selection.");
+    }
+
+    this.settings.update({ voiceId });
+  }
+
+  remember(text: string): void {
+    if (this.settings.get().memoryEnabled) {
+      this.memory.remember(text);
+    }
+  }
+
+  stopSpeaking(): void {
+    this.voice.stop();
+  }
+
+  clearHistory(): void {
+    this.history = [];
+  }
+
+  getHistory(): Message[] {
+    return [...this.history];
+  }
+
+  getStatus() {
+    return {
+      version: "4.0",
+      cores: [
+        "voice",
+        "language",
+        "memory",
+        "personality",
+        "cloud",
+        "safety"
+      ],
+      providerCount: 1,
+      settings: this.settings.get()
+    };
+  }
+}
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+
+export const CELESTRA = new CelestraCPU();
+
+export default CELESTRA;

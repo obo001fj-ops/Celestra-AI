@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">CELESTRA AI</string>
+    <string name="celestra_accessibility_description">Optional user-enabled assistant to read visible labels, scroll, and open actions on non-sensitive screens for CELESTRA.</string>
+</resources>
